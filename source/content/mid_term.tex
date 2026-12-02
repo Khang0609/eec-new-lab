@@ -1,0 +1,163 @@
+\chap{24 Hour Project for Midterm Exam}
+
+
+\section{Equivalent Resistance 1}
+Simulate this circuit in PSPICE, with the \textbf{voltage supply between A and B is 24V}.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm0.png}
+    \caption{\textit{Equivalent Resistance}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\textbf{\textit{Your image goes here}}
+
+From the simulation results, what is the equivalent resistance of the circuit?\\
+
+\textbf{\textit{Your answer goes here}}
+
+\subsection{Theory calculation}
+In order to confirm with the simulations above, your calculations are required to present in this part.
+
+
+\section{Equivalent Resistance 2}
+Simulate this circuit in PSPICE, with the \textbf{voltage supply between A and B is 24V and all resistances in the circuit are 1k (R=1K)}.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm1.png}
+    \caption{\textit{Equivalent Resistance}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\textbf{\textit{Your image goes here}}
+
+From the simulation results, what is the equivalent resistance of the circuit?\\
+
+\textbf{\textit{Your answer goes here}}
+
+\subsection{Theory calculation}
+In order to confirm with the simulations above, your calculations are required to present in this part.
+
+\section{Current calculation}
+
+Simulate this circuit in PSPICE, and find all the currents in the circuit. Hint: Delta-wye transform can be used to simplify the circuit.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm2.png}
+    \caption{\textit{Current calculations}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\textbf{\textit{Your image goes here}}
+
+From the simulation results, what is the equivalent resistance of the whole circuit?\\
+
+\textbf{\textit{Your answer goes here}}
+
+\subsection{Theory calculation}
+In order to confirm with the simulations above, your calculations are required to determine \textbf{all the current passing through resistors}.
+
+\section{Diode exercise 1}
+Simulate this circuit in PSPICE to determine the current passing through the diode.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=2in]{source/picture/mid_term/Midterm4.png}
+    \caption{\textit{Diode current}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+
+\subsection{Theory calculation}
+In order to confirm with the simulations above, your calculations are required to determine the current passing through the diode. Please use the practical diode ($V_F = 0.7V$) model to evaluate.
+
+\section{Diode exercise 2}
+Simulate this circuit in PSPICE to determine the current passing through the diode.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm5.png}
+    \caption{\textit{Diode current}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+
+\subsection{Theory calculation}
+In order to confirm with the simulations above, your calculations are required to determine the current passing through the diode. Please use the practical diode ($V_F = 0.7V$) model to evaluate.
+
+\section{Zener Diode}
+In the circuit shown bellow,the voltage across the load is to be maintained at 12 V. Simulate this circuit with two different values of $R_L$, including 1k and 10k
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm6.png}
+    \caption{\textit{Diode current}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\subsection{Theory calculation}
+Only $R_L =  10k$ is required to calculate in this part, to confirm the current passing through the diode with your simulation results.
+
+
+\section{BJT simulation circuit}
+Implement the following circuit in PSPICE. The component used in this circuit is \textbf{QBreakN NPN}, which can be found in the Favorites list. The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65V$
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm7.png}
+    \caption{\textit{BJT simulation}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\subsection{Theory calculation}
+Determine $I_B$, $I_C$ and $I_E$ in the circuit by your calculation.
+
+\subsection{DC Sweep simulation}
+Run the simulation again with DC Sweep mode. The source V1 is start from 2V to 10V, with step size is 0.1V. Present the simulation results to show $V_C$ in the Y axis and $V_1$ in the X axis.\\
+
+
+\textbf{\textit{Your image goes here}}\\
+
+\textbf{From the simulation, it can be estimated that when $V_1 = ??$, the transistor is in saturation mode}.
+
+\subsection{Theory calculation}
+Your calculations are required here to confirm the value of V1, which is the point that the BJT starts saturation.
+
+
+\section{BJT and Zener}
+Implement the circuit bellow in PSPICE. The Zener diode has a regulated voltage at 1.7V.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm8.png}
+    \caption{\textit{BJT and Zener}}
+    \label{bai_pic1}
+\end{figure}
+
+\subsection{PSPICE Simulation}
+Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+
+\subsection{Theory calculation}
+Your calculations are required here to confirm the value of $I_B$, $I_C$ and $I_E$.

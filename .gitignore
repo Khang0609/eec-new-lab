@@ -1,0 +1,34 @@
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ind
+*.ilg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# LTSpice temporary files
+*.raw
+*.op.raw
+*.net
+*.fft
+
+# OS & Editor temp files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
