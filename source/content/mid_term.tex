@@ -192,10 +192,20 @@ In the circuit shown bellow,the voltage across the load is to be maintained at 1
 
 \subsection{LTspice Simulation}
 Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
-
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm6_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Zener Diode Current}}
+    \label{midterm6_sim}
+\end{figure}
 \subsection{Theory calculation}
 Only $R_L =  10k$ is required to calculate in this part, to confirm the current passing through the diode with your simulation results.
-
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm6_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm6_theory}
+\end{figure}
 
 \section{BJT simulation circuit}
 Implement the following circuit in LTspice. The NPN transistor can be modeled using \texttt{.model QBreakN NPN(Bf=100)} with $\beta = 100$ and $V_{CE(Sat)} = 0.65V$.
@@ -204,7 +214,7 @@ Implement the following circuit in LTspice. The NPN transistor can be modeled us
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm7.png}
     \caption{\textit{BJT simulation}}
-    \label{bai_pic1}
+    \label{bjt_template}
 \end{figure}
 
 \subsection{LTspice Simulation}
@@ -214,10 +224,10 @@ Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the 
 Determine $I_B$, $I_C$ and $I_E$ in the circuit by your calculation.
 
 \subsection{DC Sweep simulation}
-Run the simulation again with DC Sweep mode. The source V1 is start from 2V to 10V, with step size is 0.1V. Present the simulation results to show $V_C$ in the Y axis and $V_1$ in the X axis.\\
+Run the simulation again with DC Sweep mode. The source V1 is start from 2V to 10V, with step size is 0.1V. Present the simulation results to show $V_C$ in the Y axis and $V_1$ in the X axis.
 
 
-\textbf{\textit{Your image goes here}}\\
+\textbf{\textit{Your image goes here}}
 
 \textbf{From the simulation, it can be estimated that when $V_1 = ??$, the transistor is in saturation mode}.
 
