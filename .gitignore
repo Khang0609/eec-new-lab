@@ -19,6 +19,7 @@
 *.snm
 *.vrb
 *.xdv
+*.synctex(busy)
 
 # LTSpice temporary files
 *.raw
