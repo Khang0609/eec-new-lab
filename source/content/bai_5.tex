@@ -730,9 +730,71 @@ Students are proposed to implement this precision half-wave rectifier in LTspice
 
 The Time Domain simulation (\texttt{.tran 10ms}) confirms that $V_{OUT}$ accurately tracks the positive half-cycles up to $500\text{ mV}$ ($0.5\text{ V}$) with zero threshold loss, while cleanly clipping the negative half-cycles at $0\text{ V}$.
 
-\subsection{Sensor Signal Conditioning Amplifier (Advanced)}
-In practical instrumentation systems, resistive sensors (such as a thermistor or LDR) are often placed in a Wheatstone bridge to convert small resistance changes into a differential voltage. Because this differential voltage is small and may sit on a common-mode DC offset, an Op-amp difference amplifier is used to amplify only the differential signal.
+\subsection{Differential Amplifier with Cascaded Low-Pass Filter (Advanced)}
+In analog signal conditioning, a differential input signal often requires both amplification and high-frequency noise rejection. By cascading a differential amplifier with an active low-pass filter stage (using parallel $RC$ feedback networks in both stages), the circuit achieves a second-order low-pass frequency response while preserving the differential signal.
 
-Students are proposed to implement a Wheatstone bridge connected to an Op-amp difference amplifier in PSPICE (with $V_{CC} = 5\text{ V}$, bridge resistors $R = 10\text{ k}\Omega$, and a variable sensor resistor $R_{sensor}$ swept from $8\text{ k}\Omega$ to $12\text{ k}\Omega$). Run a \textbf{DC Sweep} simulation (or Bias Point analysis at multiple $R_{sensor}$ values) to plot $V_{OUT}$ versus $R_{sensor}$ and explain the linearity of the output.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/diff_amp_lpf_template.png}
+    \caption{Differential amplifier with cascaded low-pass filter template in LTspice}
+    \label{lab05_diff_amp_lpf_template}
+\end{figure}
 
-\textbf{\textit{Your image goes here}}
+Students are proposed to implement this two-stage circuit in LTspice using Op-amps ($U_{18}$ and $U_{19}$ powered by $V_{26} = V_{27} = 12\text{ V}$ or $\pm 12\text{ V}$ dual supply) with the following component values:
+\begin{itemize}
+    \item \textbf{Input Source:} $V_{25} = \texttt{SINE(0 3 1k)}$ with $\texttt{AC 1}$ for frequency-domain analysis, and $C_7 = 100\text{ nF}$.
+    \item \textbf{Stage 1 ($U_{18}$):} $R_{24} = R_{25} = 10\text{ k}\Omega$, $R_{26} = R_{27} = 20\text{ k}\Omega$, $C_{10} = 10\text{ nF}$.
+    \item \textbf{Stage 2 ($U_{19}$):} $R_{28} = R_{29} = 10\text{ k}\Omega$, $R_{30} = 5\text{ k}\Omega$ (bias compensation), $C_8 = 10\text{ nF}$.
+\end{itemize}
+Run both a \textbf{Time Domain} simulation (\texttt{.tran 5ms}) and an \textbf{AC Analysis} (\texttt{.ac dec 100 10 100k}) to verify the DC gain, phase, and $-40\text{ dB/decade}$ roll-off.
+
+\subsubsection*{Theoretical Analysis}
+\begin{itemize}
+    \item \textbf{Stage 1 (Differential Amplifier with Low-Pass Filter, $U_{18}$):} \\
+          The feedback impedance is $Z_{f1}(s) = R_{26} \parallel \frac{1}{s C_{10}} = \frac{R_{26}}{1 + s R_{26} C_{10}}$. With $R_{24} = R_{25}$ and $R_{26} = R_{27}$, the transfer function is:
+          \[
+              H_1(s) = \frac{V_{o1}(s)}{V_{25}(s)} \approx -\frac{R_{26}}{R_{24}} \cdot \frac{1}{1 + s R_{26} C_{10}}
+          \]
+          This gives a DC gain of $A_{v1}(0) = -\frac{20\text{ k}\Omega}{10\text{ k}\Omega} = -2$ and a cutoff frequency:
+          \[
+              f_{c1} = \frac{1}{2\pi R_{26} C_{10}} = \frac{1}{2\pi \cdot 20\text{ k}\Omega \cdot 10\text{ nF}} \approx 795.8\text{ Hz}
+          \]
+    \item \textbf{Stage 2 (Inverting Low-Pass Filter, $U_{19}$):} \\
+          The feedback impedance is $Z_{f2}(s) = R_{29} \parallel \frac{1}{s C_8} = \frac{R_{29}}{1 + s R_{29} C_8}$, giving:
+          \[
+              H_2(s) = \frac{V_{o2}(s)}{V_{o1}(s)} = -\frac{R_{29}}{R_{28}} \cdot \frac{1}{1 + s R_{29} C_8}
+          \]
+          This gives a DC gain of $A_{v2}(0) = -\frac{10\text{ k}\Omega}{10\text{ k}\Omega} = -1$ and a cutoff frequency:
+          \[
+              f_{c2} = \frac{1}{2\pi R_{29} C_8} = \frac{1}{2\pi \cdot 10\text{ k}\Omega \cdot 10\text{ nF}} \approx 1.59\text{ kHz}
+          \]
+    \item \textbf{Overall Response:} \\
+          Cascading both inverting stages yields a non-inverting second-order low-pass filter:
+          \[
+              H(s) = H_1(s) \cdot H_2(s) = \frac{R_{26} R_{29}}{R_{24} R_{28}} \cdot \frac{1}{(1 + s R_{26} C_{10})(1 + s R_{29} C_8)}
+          \]
+          The overall DC gain is $A_v(0) = (-2)(-1) = 2$ ($6\text{ dB}$), with a $-40\text{ dB/decade}$ attenuation slope above $f_{c2}$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/diff_amp_lpf_schematic.jpg}
+    \caption{LTspice schematic of the differential amplifier with cascaded low-pass filter (\texttt{.tran 5ms} and \texttt{.ac dec 100 10 100k})}
+    \label{lab05_diff_amp_lpf_schematic}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 5.2in]{source/picture/bai_5/assignment/diff_amp_lpf_transient.png}
+    \caption{Time Domain simulation results (\texttt{.tran 5ms}) showing a clean, unclipped $3\text{ V}$ peak sinusoidal output}
+    \label{lab05_diff_amp_lpf_transient}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 5.2in]{source/picture/bai_5/assignment/diff_amp_lpf_ac.jpg}
+    \caption{AC Analysis simulation results (\texttt{.ac dec 100 10 100k}) showing the second-order low-pass frequency response}
+    \label{lab05_diff_amp_lpf_ac}
+\end{figure}
+
+The Time Domain simulation (\texttt{.tran 5ms}) confirms a clean, unclipped sinusoidal output at $1\text{ kHz}$ with a peak amplitude of approximately $3.0\text{ V}$. The AC Analysis (\texttt{.ac dec 100 10 100k}) verifies the low-frequency gain of approximately $2\text{ V/V}$ and the second-order low-pass roll-off above the cutoff frequencies ($f_{c1} \approx 795.8\text{ Hz}$ and $f_{c2} \approx 1.59\text{ kHz}$).

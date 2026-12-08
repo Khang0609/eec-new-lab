@@ -2,105 +2,184 @@
 
 
 \section{Equivalent Resistance 1}
-Simulate this circuit in PSPICE, with the \textbf{voltage supply between A and B is 24V}.
+Simulate this circuit in LTspice, with the \textbf{voltage supply between A and B is 24V}.
 
 \begin{figure}[!htp]
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm0.png}
     \caption{\textit{Equivalent Resistance}}
-    \label{bai_pic1}
+    \label{midterm_pic1}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
-\textbf{\textit{Your image goes here}}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm1_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Equivalent Resistance 1}}
+    \label{midterm1_sim}
+\end{figure}
 
-From the simulation results, what is the equivalent resistance of the circuit?\\
+From the simulation results, what is the equivalent resistance of the circuit?
 
-\textbf{\textit{Your answer goes here}}
+From the \texttt{.op} result, the total current supplied by source $V_1$ is $|I(V_1)| = 2.5\text{ A}$ with $V_{AB} = 24\text{ V}$. Therefore, the equivalent resistance is:
+\[
+    R_{eq} = \frac{V_{AB}}{|I(V_1)|} = \frac{24}{2.5} = 9.6\text{ }\Omega
+\]
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to present in this part.
 
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm1_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm1_theory}
+\end{figure}
+
+Based on the labeled circuit:
+\begin{itemize}
+    \item $R_1$ and $R_2$ are connected in parallel between node A and the upper-middle node:
+          \[
+              R_{12} = R_1 \parallel R_2 = \frac{30 \times 20}{30 + 20} = 12\text{ }\Omega
+          \]
+    \item $R_{12}$ is connected in series with $R_5$ between node A and node B:
+          \[
+              R_{125} = R_{12} + R_5 = 12 + 4 = 16\text{ }\Omega
+          \]
+    \item $R_3$ and $R_4$ are connected in parallel between node A and node B:
+          \[
+              R_{34} = R_3 \parallel R_4 = \frac{60 \times 40}{60 + 40} = 24\text{ }\Omega
+          \]
+    \item Finally, $R_{125}$ and $R_{34}$ are connected in parallel across A and B:
+          \[
+              R_{eq} = R_{125} \parallel R_{34} = \frac{16 \times 24}{16 + 24} = 9.6\text{ }\Omega
+          \]
+\end{itemize}
+The theoretical result ($9.6\text{ }\Omega$) matches the LTspice simulation result.
+
 
 \section{Equivalent Resistance 2}
-Simulate this circuit in PSPICE, with the \textbf{voltage supply between A and B is 24V and all resistances in the circuit are 1k (R=1K)}.
+Simulate this circuit in LTspice, with the \textbf{voltage supply between A and B is 24V and all resistances in the circuit are 1k (R=1K)}.
 
 \begin{figure}[!htp]
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm1.png}
     \caption{\textit{Equivalent Resistance}}
-    \label{bai_pic1}
+    \label{Midterm1_template}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
-\textbf{\textit{Your image goes here}}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm2_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Equivalent Resistance 2}}
+    \label{midterm2_sim}
+\end{figure}
 
-From the simulation results, what is the equivalent resistance of the circuit?\\
+From the simulation results, what is the equivalent resistance of the circuit?
 
 \textbf{\textit{Your answer goes here}}
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to present in this part.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm2_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm2_theory}
+\end{figure}
 
 \section{Current calculation}
 
-Simulate this circuit in PSPICE, and find all the currents in the circuit. Hint: Delta-wye transform can be used to simplify the circuit.
+Simulate this circuit in LTspice, and find all the currents in the circuit. Hint: Delta-wye transform can be used to simplify the circuit.
 
 \begin{figure}[!htp]
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm2.png}
     \caption{\textit{Current calculations}}
-    \label{bai_pic1}
+    \label{current_template}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
-\textbf{\textit{Your image goes here}}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm3_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Current Calculation}}
+    \label{midterm3_sim}
+\end{figure}
 
-From the simulation results, what is the equivalent resistance of the whole circuit?\\
+From the simulation results, what is the equivalent resistance of the whole circuit?
 
 \textbf{\textit{Your answer goes here}}
 
+\newpage
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to determine \textbf{all the current passing through resistors}.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm3_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm3_theory}
+\end{figure}
 
 \section{Diode exercise 1}
-Simulate this circuit in PSPICE to determine the current passing through the diode.
+Simulate this circuit in LTspice to determine the current passing through the diode.
 \begin{figure}[!htp]
     \centering
     \includegraphics[width=2in]{source/picture/mid_term/Midterm4.png}
     \caption{\textit{Diode current}}
-    \label{bai_pic1}
+    \label{diode_current_template}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\newpage
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm4_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Diode Current}}
+    \label{midterm4_sim}
+\end{figure}
 
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to determine the current passing through the diode. Please use the practical diode ($V_F = 0.7V$) model to evaluate.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm4_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm4_theory}
+\end{figure}
 
 \section{Diode exercise 2}
-Simulate this circuit in PSPICE to determine the current passing through the diode.
+Simulate this circuit in LTspice to determine the current passing through the diode.
 \begin{figure}[!htp]
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm5.png}
     \caption{\textit{Diode current}}
-    \label{bai_pic1}
+    \label{diode_current_2_template}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm4_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Diode Current 2}}
+    \label{midterm4_sim}
+\end{figure}
 
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to determine the current passing through the diode. Please use the practical diode ($V_F = 0.7V$) model to evaluate.
 
+\newpage
 \section{Zener Diode}
 In the circuit shown bellow,the voltage across the load is to be maintained at 12 V. Simulate this circuit with two different values of $R_L$, including 1k and 10k
 
@@ -108,18 +187,18 @@ In the circuit shown bellow,the voltage across the load is to be maintained at 1
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm6.png}
     \caption{\textit{Diode current}}
-    \label{bai_pic1}
+    \label{zener_diode_template}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
 \subsection{Theory calculation}
 Only $R_L =  10k$ is required to calculate in this part, to confirm the current passing through the diode with your simulation results.
 
 
 \section{BJT simulation circuit}
-Implement the following circuit in PSPICE. The component used in this circuit is \textbf{QBreakN NPN}, which can be found in the Favorites list. The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65V$
+Implement the following circuit in LTspice. The NPN transistor can be modeled using \texttt{.model QBreakN NPN(Bf=100)} with $\beta = 100$ and $V_{CE(Sat)} = 0.65V$.
 
 \begin{figure}[!htp]
     \centering
@@ -128,8 +207,8 @@ Implement the following circuit in PSPICE. The component used in this circuit is
     \label{bai_pic1}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
 \subsection{Theory calculation}
 Determine $I_B$, $I_C$ and $I_E$ in the circuit by your calculation.
@@ -147,7 +226,7 @@ Your calculations are required here to confirm the value of V1, which is the poi
 
 
 \section{BJT and Zener}
-Implement the circuit bellow in PSPICE. The Zener diode has a regulated voltage at 1.7V.
+Implement the circuit below in LTspice. The Zener diode has a regulated voltage at 1.7V.
 
 \begin{figure}[!htp]
     \centering
@@ -156,8 +235,8 @@ Implement the circuit bellow in PSPICE. The Zener diode has a regulated voltage 
     \label{bai_pic1}
 \end{figure}
 
-\subsection{PSPICE Simulation}
-Run the bias simulation in PSPICE and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.\\
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
 \subsection{Theory calculation}
 Your calculations are required here to confirm the value of $I_B$, $I_C$ and $I_E$.
