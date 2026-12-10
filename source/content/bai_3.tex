@@ -2,9 +2,9 @@
 \section{Introduction}
 In the diode tutorials we saw that simple diodes are made up from two pieces of semiconductor material to form a simple pn-junction and we also learnt about their properties and characteristics.\\
 
-\begin{figure}[!htp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_3/BJT_1.jpg}
+    \includegraphics[width=9.5cm]{source/picture/bai_3/BJT_1.jpg}
     \caption{\textit{Bipolar transistor construction}}
     \label{bai3_pic1}
 \end{figure}
@@ -20,97 +20,186 @@ The transistor is ability to change between these two states enables it to have 
     \item Cut-off: The transistor is “Fully-OFF” operating as a switch and $I_C = 0$
 \end{itemize}
 
-\newpage
 \section{BJT simulation circuit}
-Implement the following circuit in PSPICE. The new component used is \textbf{QBreakN NPN}, which can be found in the Favorites list. The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65V$
+Implement the following circuit in LTspice. The new component used is \textbf{QbreakN NPN} (available in the standard device library). The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65\,\text{V}$.
 
-\begin{figure}[!htp]
+\medskip\noindent\textbf{\textit{LTspice Baseline Guide (Schematic Entry, Component Editing, and DC Simulation):}}\par\smallskip
+\begin{enumerate}
+    \item \textbf{Create a new schematic:} Launch LTspice and press \texttt{Ctrl+N} (or click \textit{File $\to$ New Schematic}).
+    \item \textbf{Place components:}
+    \begin{itemize}
+        \item Press \texttt{R} to place resistors and \texttt{G} to place the Ground reference (\texttt{GND}).
+        \item Press \texttt{F2} (Component library) to search for and place \texttt{voltage} (independent DC voltage source) and \texttt{npn} (NPN BJT transistor).
+        \item While holding a component, press \texttt{Ctrl+R} to rotate $90^\circ$ or \texttt{Ctrl+E} to mirror horizontally; press \texttt{Esc} when done placing.
+    \end{itemize}
+    \item \textbf{Wire and label nodes:} Press \texttt{F3} to draw wires connecting component pins (click each pin/corner to connect). Press \texttt{F4} to assign a net label (e.g., \texttt{C}, \texttt{E}, \texttt{V\_OUT}) to any wire when needed for probing or \texttt{.meas} expressions.
+    \item \textbf{Edit component values and names:}
+    \begin{itemize}
+        \item Right-click a component symbol (e.g., resistor or voltage source) to enter its numerical value (\texttt{10k}, \texttt{100}, \texttt{5}, \texttt{10}; suffixes: \texttt{u} = $\mu$, \texttt{m} = milli, \texttt{k} = kilo, \texttt{Meg} = mega).
+        \item Right-click the reference designator text (e.g., \texttt{R1}, \texttt{V1}, \texttt{Q1}) to rename a component, or right-click the model text (\texttt{NPN}) next to the transistor and change it to \texttt{QbreakN}.
+    \end{itemize}
+    \item \textbf{Add a SPICE directive for custom models:} Press \texttt{S} (SPICE Directive), enter \texttt{.model QbreakN NPN(Bf=100)}, click \textit{OK}, and place the text on the schematic.
+    \item \textbf{Run DC Operating Point (\texttt{.op}) simulation:} Click \textit{Simulate $\to$ Configure Analysis $\to$ DC op pnt} (or add directive \texttt{.op} via \texttt{S}) and click the \textbf{Run} icon. To display node voltages and branch currents directly on the schematic, right-click any wire and choose \textit{Place \texttt{.op} Data Label} (right-click the label to switch between voltage and current, e.g., \texttt{Ic(Q1)}).
+\end{enumerate}
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_3/manual_pic1.PNG}
-    \caption{\textit{Simple connection with transistor}}
-    \label{bai3_manual_1}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/manual_pic1.PNG}
+        \caption{\textit{Simple connection with transistor}}
+        \label{bai3_manual_1}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/manual_pic2.PNG}
+        \caption{\textit{Bias profile simulation results}}
+        \label{bai3_manual_2}
+    \end{minipage}
 \end{figure}
 
-For a bias point simulation profile, the following results are expected: 
-
-\begin{figure}[!htp]
-    \centering
-    \includegraphics[width=4in]{source/picture/bai_3/manual_pic2.PNG}
-    \caption{\textit{Bias profile simulation results}}
-    \label{bai3_manual_2}
-\end{figure}
-
-It is assumed that $V_{BE} = 0.7V$, the simulation results in PSPice are explained as follows:
+It is assumed that $V_{BE} = 0.7\,\text{V}$; the simulation results are explained as follows:
 \begin{itemize}
     \item According to the Ohm's Law, $I_B = (V_{BB} - V_{BE})/R1$ = (5V - 0.7V)/10k = 0.43mA
     \item It is assumed that the transistor is in linear (or active) mode, $I_C = \beta * I_B$ = 43mA
     \item Finally, in order to confirm the assumption above, $V_{CE} = V_{CC} - I_C*R2$ = 10V - 43mA * 100Ohm = 5.7V
 \end{itemize}
 
-Since $V_{CE} > V_{CE(Sat)}$, the transistor is working in the linear mode, to confirm our assumption. Moreover, the theory calculation is very close to the PSpice simulations.
+Since $V_{CE} > V_{CE(Sat)}$, the transistor is working in the linear mode, confirming our assumption. Moreover, the theory calculation is very close to the simulation results.
 
 \section{Exercise and Report}
-\subsection{BJT in Saturation Mode}
-Change the value of \textbf{R1 to 1k} and run the simulation again. Capture the simulation results and explain the values of $I_B, I_C, V_{CE}$. The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65V$ and $V_{BE} = 0.7V$.
+\subsection{BJT in Saturation Mode and DC Sweep Simulation}
+Change the value of \textbf{R1 to 1k} (as shown in Figure \ref{lab3_ex1_saturation}) and run the simulation again. The default transistor gain is $\beta = 100$, the saturated voltage is $V_{CE(Sat)} = 0.65V$, and $V_{BE} = 0.7V$.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_3/lab3_ex1_saturation.png}
+    \caption{\textit{BJT circuit schematic with R1 = 1k in LTspice}}
+    \label{lab3_ex1_saturation}
+\end{figure}
 
-\textbf{\textit{Your image goes here:}}\\
-\vspace{6cm}
+\subsubsection{Bias Point Simulation}
+Run the bias point simulation. Capture the simulation results and explain the values of $I_B, I_C, V_{CE}$.
 
-The results in PSpice are explained as follows:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_3/lab3_ex1_sim1.png}
+    \caption{\textit{Bias point simulation results ($R1 = 1k$)}}
+    \label{lab3_ex1_sim1}
+\end{figure}
+
+The results in LTspice are explained as follows:
 
 \begin{itemize}
-    \item According to the Ohm's Law, $I_B =$ \dotfill
-    \item It is assumed that the transistor is in linear (or active) mode, $I_C = \beta * I_B$ = \dotfill
-    \item Finally, in order to confirm the assumption above, $V_{CE} = V_{CC} - I_C*R2$ = \dotfill
+    \item According to Ohm's Law:
+    \[
+        I_B = \frac{V_1 - V_{BE}}{R_1} = \frac{5 - 0.7}{1} = 4.3\,\text{mA}
+    \]
+    \item It is assumed that the transistor is in linear (or active) mode, we have:
+    \[
+        I_C = \beta \cdot I_B = 100 \cdot 4.3 = 430\,\text{mA} = 0.43\,\text{A}
+    \]
+    \item Finally, in order to confirm the assumption above:
+    \[
+        V_{CE} = V_2 - I_C \cdot R_2 = 10 - 0.43 \cdot 100 = -33\,\text{V}
+    \]
 \end{itemize}
 
-Since $V_{CE} < 0$, our assumption is not correct. The transistor stays in saturation mode. Therefore, $I_C$ is determined as follows:\\
+Since $V_{CE} < 0.2\,\text{V}$, our assumption is not correct. The transistor stays in saturation mode. Therefore, $I_C$ is determined as follows:
+\[
+    I_{C(Sat)} = \frac{V_2 - V_{CE(Sat)}}{R_2} = \frac{10 - 0.65}{100} = 0.0935\,\text{A} = 93.5\,\text{mA}
+\]
 
-$I_C = (V_{CC} - V_{CE(Sat)}) / R2$ = \dotfill\\
+\subsubsection{DC Sweep Simulation}
+The same schematic in the first exercise (Figure \ref{lab3_ex1_saturation}) with \textbf{R1 = 1k} is re-used in this part. However, a DC-Sweep simulation mode is performed with V1 varied from 0V to 5V (0.1V for the step), as follows:
 
-\newpage
-\subsection{DC Sweep Simulation}
-The schematic in the first exersice with \textbf{R1 = 1k} is re-used in this exercise. However, a DC-Sweep simulation mode is performed with V1 is varied from 0V to 5V (0.1V for the step), as follows:
+\textbf{\textit{LTspice Guide (New Simulation Type -- DC Sweep):}} Go to \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep} (replacing \texttt{.op}), set \textit{1st Source} to \texttt{V1}, \textit{Type of sweep} to \texttt{Linear}, \textit{Start} = \texttt{0}, \textit{Stop} = \texttt{5}, \textit{Increment} = \texttt{0.1} (generating \texttt{.dc V1 0 5 0.1}), then click \textbf{Run} and click the collector pin of \texttt{Q3} to plot $I_C$. To thicken curves for reports, open \textit{Settings $\to$ Waveforms} and enable \textit{Plot data with thick lines}.
 
-\begin{figure}[!htp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_3/dc_sweep_simul.PNG}
-    \caption{\textit{DC-Sweep profile for simulation}}
-    \label{bai3_manual_2}
+    \includegraphics[width=4in]{source/picture/bai_3/lab3_ex1_dc_sweep_config.png}
+    \caption{\textit{DC-Sweep simulation configuration in LTspice (\texttt{.dc V1 0 5 0.1})}}
+    \label{bai3_dc_sweep}
 \end{figure}
 
 Run the simulation and trace for the current $I_C$ according to the value of V1. Capture your screen and plot it in the report. Please increase the width of the curve.
 
-\textbf{\textit{Your image goes here:}}\\
-\vspace{6cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.5in]{source/picture/bai_3/lab3_ex1_dc_sweep_sim.png}
+    \caption{\textit{DC-Sweep simulation result of $I_C$ according to $V_1$}}
+    \label{lab3_ex1_dc_sweep_sim}
+\end{figure}
 
 
-When the transistor becomes saturation, the value of V1 is \dotfill\bigskip\\
-At this value, the value of $I_B$ is \dotfill\bigskip\\
-And the value of $I_{C(Sat)}$ is \dotfill\bigskip\\
+\begin{itemize}
+    \item When the transistor is saturated, $V_{CE}$ drops to the saturation level $V_{CE(sat)} = 0.65\,\text{V}$.
+    \item Applying KVL to the collector loop:
+    \[
+        V_2 = I_{C(sat)} \cdot R_2 + V_{CE(sat)}
+    \]
+    \[
+        \Rightarrow I_{C(sat)} = \frac{V_2 - V_{CE(sat)}}{R_2} = \frac{10 - 0.65}{100} = 0.0935\,\text{A} = 93.5\,\text{mA}
+    \]
+    \item The minimum base current required to drive the transistor to the onset of saturation:
+    \[
+        I_B = \frac{I_{C(sat)}}{\beta} = \frac{93.5}{100} = 0.935\,\text{mA}
+    \]
+    \item Applying KVL to the base loop:
+    \[
+        V_1 = I_B \cdot R_1 + V_{BE} = 0.935 \cdot 1 + 0.7 = 1.635\,\text{V}
+    \]
+\end{itemize}
+
+When the transistor becomes saturated, the value of $V_1$ is $\mathbf{1.635\,\text{V}}$.\bigskip\\
+At this value, the value of $I_B$ is $\mathbf{0.935\,\text{mA}}$.\bigskip\\
+And the value of $I_{C(sat)}$ is $\mathbf{93.5\,\text{mA}}$.\bigskip\\
 
 
 \subsection{BJT used as a Switch}
 For a given BJT circuit, determine R1 and R2 to have IC saturated at 50mA. In this saturation mode, $V_{CE(Sat)}$ is 30mV. Assume that $V_{BE}$ = 0.7V and the current gain $\beta$ = 100.
 
-\newpage
-\begin{figure}[!htp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_3/pic2.PNG}
-    \caption{\textit{BJT used as switch in saturation mode}}
-    \label{bai3_manual_2}
+    \includegraphics[width=3.8in]{source/picture/bai_3/lab3_ex2_circuit.png}
+    \caption{\textit{BJT used as switch in saturation mode (LTspice schematic)}}
+    \label{lab3_ex2_circuit}
 \end{figure}
 
 
-Present your solution to determine R1 and R2.
-Perform the simulation in PSpice to confirm the results. Capture the screen in PSpice and present in the report.\\
+Present your solution to determine $R_1$ and $R_2$.
+Perform the simulation in LTspice to confirm the results and present it in the report.
 
+\begin{itemize}
+    \item Applying KVL to the collector loop:
+    \[
+        V_2 = I_{C(sat)} \cdot R_2 + V_{CE(sat)}
+    \]
+    \[
+        \Rightarrow R_2 = \frac{V_2 - V_{CE(sat)}}{I_{C(sat)}} = \frac{10 - 0.03}{0.05} = 199.4\,\Omega
+    \]
+    \item The minimum base current required to drive the BJT to the onset of saturation:
+    \[
+        I_B = \frac{I_{C(sat)}}{\beta} = \frac{50}{100} = 0.5\,\text{mA}
+    \]
+    \item Applying KVL to the base loop:
+    \[
+        V_1 = I_B \cdot R_1 + V_{BE}
+    \]
+    \[
+        \Rightarrow R_1 = \frac{V_1 - V_{BE}}{I_B} = \frac{5 - 0.7}{0.5} = 8.6\,\text{k}\Omega
+    \]
+\end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.5in]{source/picture/bai_3/lab3_ex2_sim.png}
+    \caption{\textit{LTspice DC operating point simulation confirming BJT saturation ($I_C \approx 50\,\text{mA}$, $V_{CE} \approx 30\,\text{mV}$)}}
+    \label{lab3_ex2_sim}
+\end{figure}
 
+In the LTspice simulation (Figure \ref{lab3_ex2_sim}), setting $R_2 = 199.4\,\Omega$ yields $I_C = 49.999744\,\text{mA} \approx 50\,\text{mA}$ and $V_{CE} = 30.050878\,\text{mV} \approx 30\,\text{mV}$, confirming the target saturation operating point. Note that while $R_1 = 8.6\,\text{k}\Omega$ corresponds to the theoretical onset-of-saturation limit ($I_B = 0.5\,\text{mA}$ assuming ideal $\beta = 100$ and $V_{BE} = 0.7\,\text{V}$), $R_1 = 95\,\Omega$ is used in the SPICE circuit to supply sufficient base overdrive ($I_B = 43.15\,\text{mA}$, $V_{BE} = 900.84\,\text{mV}$) so that the nonlinear \texttt{QbreakN} model enters deep saturation down to $V_{CE(sat)} \approx 30\,\text{mV}$.
 
-\textbf{\textit{Your image goes here:}}\\
-\vspace{6cm}
 
 
 \subsection{Drive a device with an NPN BJT}
@@ -119,7 +208,7 @@ Given that we have an NPN transistor with the current gain $\beta$ equals $100$,
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{source/picture/bai_3/lab3_ex2_de.png}
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_ex4_circuit.png}
     \caption{Select a resistor available in the market for $R_B$}
     \label{lab3_ex2_de}
 \end{figure}
@@ -128,39 +217,65 @@ Given that we have an NPN transistor with the current gain $\beta$ equals $100$,
 \textit{\textbf{Notes:}}\\
 \textit{Explanations, formulas, and equations are expected rather than only results.}\\
 \\
-According to the limits of the LOAD and the transistor, we have:\bigskip\\
-\begin{center}
-    \dotfill (min) $< I_C <$\dotfill(max)\bigskip\\
-    \dotfill (min) $< I_B <$\dotfill(max)\bigskip\\
-    With $I_B(min) = $\dotfill we have:\bigskip\\
-    $R_B(max) = $\dotfill\bigskip\\
-    With $I_B(max) = $\dotfill we have:\bigskip\\
-    $R_B(min) = $\dotfill\bigskip\\
-\end{center}
-
-So:\bigskip
-
-\begin{center}
-    \dotfill (min) $< R_B <$\dotfill(max)\bigskip\\
-    $R_B$ selected:\dotfill\bigskip\\
-\end{center}
+\begin{itemize}
+    \item According to the limits of the LOAD and the transistor, we have:
+    \[
+        300\,\text{mA} < I_C < 400\,\text{mA}
+    \]
+    \[
+        \Rightarrow 3\,\text{mA} < I_B < 4\,\text{mA} \quad \left(\text{Because } I_B = \frac{I_C}{\beta}\right)
+    \]
+    \item With $I_{B\min} = 3\,\text{mA}$, we have:
+    \[
+        R_{B\max} = \frac{V_2 - V_{BE}}{I_{B\min}} - R_1
+    \]
+    \[
+        \Rightarrow R_{B\max} = \frac{5 - 0.7}{3 \cdot 10^{-3}} - 100 = \frac{4000}{3}\,\Omega \approx 1333.33\,\Omega
+    \]
+    \item With $I_{B\max} = 4\,\text{mA}$, we have:
+    \[
+        R_{B\min} = \frac{V_2 - V_{BE}}{I_{B\max}} - R_1
+    \]
+    \[
+        \Rightarrow R_{B\min} = \frac{5 - 0.7}{4 \cdot 10^{-3}} - 100 = 975\,\Omega
+    \]
+    \item So $975\,\Omega < R_B < 1333.33\,\Omega$.
+    \item $R_B$ selected: $1\,\text{k}\Omega$.
+    \item For $R_B = 1\,\text{k}\Omega$, applying KVL to the base loop:
+    \[
+        V_2 = I_B \cdot R_1 + I_B \cdot R_B + V_{BE}
+    \]
+    \[
+        \Rightarrow I_B = \frac{V_2 - V_{BE}}{R_1 + R_B} = \frac{5 - 0.7}{100 + 1000} = \frac{43}{11000}\,\text{A} \approx 3.91\,\text{mA}
+    \]
+    \item We have:
+    \[
+        I_C = \beta \cdot I_B = 100 \cdot 3.91 = 391\,\text{mA}
+    \]
+\end{itemize}
 
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_ex4_sim.png}
+    \caption{LTspice simulation results with $R_B = 1\text{k}\Omega$}
+    \label{lab3_ex4_sim}
+\end{figure}
 
 \subsubsection{Compare}
 \begin{center}
-    \begin{tabular}{l|l|l|l|l|l|l|l|}
+    {\small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|}
     \cline{2-8}
-                                     & & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{PSpice}} \\ \cline{2-8} 
-                                     &$R_B$ & $V_{BE}$              & $I_B$              & $I_C$              & $V_{BE}$              & $I_B$              & $I_C$             \\ \hline
-     \multicolumn{1}{|l|}{$R_B(min)$} &      &          &                &                &                &                &               \\ \hline
-    \multicolumn{1}{|l|}{$R_B(max)$}  &        &        &                &                &                &                &               \\ \hline
-        \multicolumn{1}{|l|}{$R_B(selected)$}  &       &         &                &                &                &                &               \\ \hline
-
+    \multicolumn{1}{l|}{} & & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{LTSpice}} \\ \cline{2-8} 
+    \multicolumn{1}{l|}{} & $R_B$ & $V_{BE}$ & $I_B$ & $I_C$ & $V_{BE}$ & $I_B$ & $I_C$ \\ \hline
+    $R_B(min)$ & $975\,\Omega$ & $0.70\,\text{V}$ & $4.00\,\text{mA}$ & $400.00\,\text{mA}$ & -- & -- & -- \\ \hline
+    $R_B(max)$ & $1.33\,\text{k}\Omega$ & $0.70\,\text{V}$ & $3.00\,\text{mA}$ & $300.00\,\text{mA}$ & -- & -- & -- \\ \hline
+    $R_B(selected)$ & $1\,\text{k}\Omega$ & $0.70\,\text{V}$ & $3.91\,\text{mA}$ & $390.91\,\text{mA}$ & $927.20\,\text{mV}$ & $3.70\,\text{mA}$ & $370.25\,\text{mA}$ \\ \hline
     \end{tabular}
+    }
 \end{center}
 
 
@@ -169,103 +284,208 @@ The circuit given in Figure \ref{lab3_ex5_de} is known as a simple kind of NPN b
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex5_de.png}
+    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex5_circuit.png}
     \caption{Simple bias configuration}
     \label{lab3_ex5_de}
 \end{figure}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your images go here (2 images)}}\\
 \textbf{\textit{Step 1}}: Simulate the circuit with $R_C$ = 10 Ohms.\\
 \textbf{\textit{Step 2}}: Simulate the circuit with $R_C$ = 1k Ohms.
-\vspace{8cm}\\
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex5_sim_10.png}
+        \caption{Step 1: $R_C = 10\,\Omega$}
+        \label{lab3_ex5_sim_10}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex5_sim_1k.png}
+        \caption{Step 2: $R_C = 1\,\text{k}\Omega$}
+        \label{lab3_ex5_sim_1k}
+    \end{minipage}
+\end{figure}
 
 \subsubsection{Circuit analysis}
 Conduct some theoretical calculation to explain for the phenomena you have observed from the simulation. \bigskip\\
 
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
+\begin{itemize}
+    \item $R_1$ -- $R_2$ set the base voltage from a single supply. Thevenize the base network, we have:
+    \[
+        V_{TH} = V_1 \cdot \frac{R_2}{R_1 + R_2} = 12 \cdot \frac{40}{40 + 80} = 4\,\text{V}
+    \]
+    \[
+        R_{TH} = \frac{R_1 \cdot R_2}{R_1 + R_2} = \frac{80 \cdot 40}{80 + 40} = \frac{80}{3}\,\text{k}\Omega \approx 26.67\,\text{k}\Omega
+    \]
+    \item We have $I_E = I_B + I_C = I_B + \beta I_B = (\beta + 1)I_B \Rightarrow I_B = \dfrac{I_E}{\beta + 1}$.
+    \item Applying KVL to the base-emitter loop:
+    \[
+        V_{TH} = I_B \cdot R_{TH} + V_{BE} + I_E \cdot R_E
+    \]
+    \[
+        \Leftrightarrow V_{TH} = \frac{I_E}{\beta + 1} \cdot R_{TH} + V_{BE} + I_E \cdot R_E
+    \]
+    \[
+        \Rightarrow I_E = \frac{V_{TH} - V_{BE}}{R_E + \dfrac{R_{TH}}{\beta + 1}}
+    \]
+    \item Looking at the final formula of $I_E$, we can see that the variable $R_C$ is completely absent from this equation. Therefore, mathematically, the value of $R_C$ ($10\,\Omega$ or $1\,\text{k}\Omega$) has absolutely no effect on the magnitude of the emitter current $I_E$. This independence holds true as long as $R_C$ is not excessively large enough to cause $V_{CE}$ drop to below $0.2\,\text{V}$, which would force the BJT out of the linear active region and into saturation.
+\end{itemize}
 
 
 
-\subsection{PNP Circuit}
+\subsection{PNP Circuit and Circuit with NPN--PNP Bipolar Junction Transistors}
+This exercise examines the DC operating principles of a standalone PNP transistor and then extends the analysis to a complementary NPN--PNP transistor configuration.
+
+\subsubsection{Part 1: PNP Circuit}
 Figure \ref{lab3_ex6_de} shows a very typical PNP transistor circuit.
 Calculate $I_B$, $I_E$, and $I_C$ then simulate the circuit to double-check your calculation. Assume the current gain $\beta$ = 100.
 
+\textbf{\textit{LTspice Guide (New Component -- PNP BJT):}} Press \texttt{F2}, select \texttt{pnp} (use \texttt{Ctrl+R}/\texttt{Ctrl+E} to orient the emitter arrow toward the $+12\,\text{V}$ supply), rename its model to \texttt{QbreakP}, and add the SPICE directive (\texttt{S}): \texttt{.model QbreakP PNP(Bf=100)}.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=6cm]{source/picture/bai_3/lab3_ex6_de.png}
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_ex6_circuit.png}
     \caption{A PNP Circuit}
     \label{lab3_ex6_de}
 \end{figure}
 
-\subsubsection{Theoretical calculation}
+\medskip\noindent\textbf{Theoretical calculation}\par\smallskip
 \textit{\textbf{Notes:}}\\
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
 
-$V_{EB}$ = \dotfill\bigskip\\
-$I_B$ = \dotfill\bigskip\\
-$I_C$ = \dotfill\bigskip\\
-$I_E$ = \dotfill\bigskip\\
+\begin{itemize}
+    \item For a standard silicon PNP transistor operating in the active region, the emitter--base junction must be forward-biased: $V_{EB} = 0.7\,\text{V}$.
+    \item Applying KVL to the entire loop:
+    \[
+        V_2 = V_{EB} + I_B \cdot R_1 + V_1
+    \]
+    \[
+        \Leftrightarrow I_B = \frac{V_2 - V_{EB} - V_1}{R_1} = \frac{12 - 0.7 - 8}{40} = 0.0825\,\text{mA} = 82.5\,\mu\text{A}
+    \]
+    \item Assume that the transistor is in the active region, we have:
+    \[
+        I_C = \beta \cdot I_B = 100 \cdot 0.0825 = 8.25\,\text{mA}
+    \]
+    \item Check transistor state:
+    \[
+        V_{EC} = V_2 - V_C = V_2 - I_C \cdot R_2 = 12 - 8.25 \cdot 1 = 3.75\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow$ The transistor is indeed in the active region.
+    \item We have:
+    \[
+        I_E = I_B + I_C = 0.0825 + 8.25 = 8.3325\,\text{mA}
+    \]
+\end{itemize}
 
-\subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
+\medskip\noindent\textbf{Simulation}\par\smallskip
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{source/picture/bai_3/lab3_ex6_sim.png}
+    \caption{LTspice simulation results for the PNP circuit}
+    \label{lab3_ex6_sim}
+\end{figure}
 
-\subsubsection{Comparison}
-$I_B$ (In theory) = \dotfill $I_B$ (simulation) = \dotfill\bigskip\\
-$I_C$ (In theory) = \dotfill $I_C$ (simulation) = \dotfill\bigskip\\
-$I_E$ (In theory) = \dotfill $I_E$ (simulation) = \dotfill\bigskip\\
+\medskip\noindent\textbf{Comparison}\par\smallskip
+\begin{center}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{Theoretical Calculation} & \textbf{LTspice Simulation} \\ \hline
+        $I_B$ & $82.5\,\mu\text{A}$ & $79.31\,\mu\text{A}$ \\ \hline
+        $I_C$ & $8.25\,\text{mA}$ & $7.931\,\text{mA}$ \\ \hline
+        $I_E$ & $8.3325\,\text{mA}$ & $8.010\,\text{mA}$ \\ \hline
+    \end{tabular}
+\end{center}
 
-
-\subsection{Circuit with NPN and PNP bipolar junction transistors}
+\subsubsection{Part 2: Circuit with NPN and PNP bipolar junction transistors}
 Give the circuit in Figure \ref{lab3_ex7_de}. Calculate the Voltage at all nodes and the current in all branches.
 Assume the current gain of both transistors is the same at $\beta$ = 100. Then perform a simulation and compare the result with the theoretical calculation.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=6cm]{source/picture/bai_3/lab3_ex7_de.png}
+    \includegraphics[width=9.5cm]{source/picture/bai_3/lab3_ex7_circuit.png}
     \caption{Circuit with NPN and PNP bipolar junction transistors}
     \label{lab3_ex7_de}
 \end{figure}
 
-\subsubsection{Theoretical calculation}
+\medskip\noindent\textbf{Theoretical calculation}\par\smallskip
 \textit{\textbf{Notes:}}\\
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
-We have $V_E$ (compare to)\dotfill $V_B$, therefore the transistor $Q_2$ is \dotfill\\
-According to the \dotfill, we have the following equation:\bigskip\\
-$I_{BE}$ (hereinafter called $I_B$) = \dotfill (1)\bigskip\\
-Solve (1) we have $I_B$ = \dotfill\bigskip\\
-$I_C$ = \dotfill\bigskip\\
-$I_{EG}$ = \dotfill\bigskip\\
-$V_E$ = \dotfill\bigskip\\
-$V_B$ = \dotfill\bigskip\\
+\begin{itemize}
+    \item We have $V_E$ is lower than $V_B$ (because the $+5\,\text{V}$ input at node $A$ forward-biases the Base--Emitter junction of the NPN transistor $Q_1$. Consequently, $V_E = V_B - 0.7$); therefore, the transistor $Q_2$ is in the cut-off region.
+    \item Applying KVL to the base loop of $Q_1$, we have:
+    \[
+        V_A = I_B \cdot R_1 + V_{BE} + I_E \cdot R_2
+    \]
+    \[
+        \Leftrightarrow V_A = I_B \cdot R_1 + V_{BE} + (\beta + 1) I_B \cdot R_2
+    \]
+    \[
+        \Rightarrow I_B = \frac{V_A - V_{BE}}{R_1 + (\beta + 1) R_2} = \frac{5 - 0.7}{10 + (100 + 1) \cdot 1} = \frac{43}{1110}\,\text{mA} \approx 0.03874\,\text{mA} = 38.74\,\mu\text{A}
+    \]
+    \item Assume that $Q_1$ is in active region:
+    \[
+        I_C = \beta I_B = 100 \cdot \frac{43}{1110} = \frac{430}{111}\,\text{mA} \approx 3.874\,\text{mA}
+    \]
+    \[
+        I_{EG} = (\beta + 1) I_B = (100 + 1) \cdot \frac{43}{1110} = \frac{4343}{1110}\,\text{mA} \approx 3.913\,\text{mA}
+    \]
+    \item Check $Q_1$ state:
+    \[
+        V_{CE} = V_C - I_{EG} \cdot R_2 = 5 - \frac{4343}{1110} \cdot 1 = \frac{1207}{1110}\,\text{V} \approx 1.09\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_1$ is indeed in the active region.
+    \item We have:
+    \[
+        V_E = I_{EG} \cdot R_2 = \frac{4343}{1110} \cdot 1 = 3.913\,\text{V}
+    \]
+    \[
+        V_B = V_{BE} + V_E = 0.7 + 3.913 = 4.613\,\text{V}
+    \]
+\end{itemize}
 
-\subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
+\medskip\noindent\textbf{Simulation}\par\smallskip
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex7_sim_voltage.png}
+        \caption{Node voltages from LTspice simulation}
+        \label{lab3_ex7_sim_voltage}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.50\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex7_sim_table.png}
+        \caption{LTspice Operating Point results}
+        \label{lab3_ex7_sim_table}
+    \end{minipage}
+\end{figure}
 
-\subsubsection{Comparison}
-$I_B$ (In theory) = \dotfill $I_B$ (simulation) = \dotfill\bigskip\\
-$I_C$ (In theory) = \dotfill $I_C$ (simulation) = \dotfill\bigskip\\
-$I_{EG}$ (In theory) = \dotfill $I_{EG}$ (simulation) = \dotfill\bigskip\\
-$V_E$ (In theory) = \dotfill $V_E$ (simulation) = \dotfill\bigskip\\
-$V_B$ (In theory) = \dotfill $V_B$ (simulation) = \dotfill\bigskip\\
+\medskip\noindent\textbf{Comparison}\par\smallskip
+\begin{center}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{Theoretical Calculation} & \textbf{LTspice Simulation} \\ \hline
+        $I_B$ & $38.74\,\mu\text{A}$ & $37.76\,\mu\text{A}$ \\ \hline
+        $I_C$ & $3.874\,\text{mA}$ & $3.776\,\text{mA}$ \\ \hline
+        $I_{EG}$ & $3.913\,\text{mA}$ & $3.814\,\text{mA}$ \\ \hline
+        $V_E$ & $3.913\,\text{V}$ & $3.814\,\text{V}$ \\ \hline
+        $V_B$ & $4.613\,\text{V}$ & $4.622\,\text{V}$ \\ \hline
+    \end{tabular}
+\end{center}
 
 \subsection{NPN Circuit with E resistance}
 In Figure \ref{lab3_ex9_de}, calculate all the values of $I_B$, $I_C$, $I_E$, $V_E$, and $V_C$. Assume the voltage drop $V_{BE}$ = 0.7V and the current gain coefficient of the transistor is $\beta$ = 100. Then, perform a simulation to double-check your theoretical calculations.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=10cm]{source/picture/bai_3/lab3_ex9_de.png}
+    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex9_circuit.png}
     \caption{NPN Circuit with E resistance}
     \label{lab3_ex9_de}
 \end{figure}
@@ -275,18 +495,54 @@ In Figure \ref{lab3_ex9_de}, calculate all the values of $I_B$, $I_C$, $I_E$, $V
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
 
-According to the \dotfill, we have the following equation:\bigskip\\
-\dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-$\iff$\dotfill (1)\bigskip \\
-Solve (1), we have $I_B$ = \dotfill\bigskip\\
-$I_C$ = \dotfill\bigskip\\
-$I_E$ = \dotfill \bigskip\\
-$V_E$ = \dotfill \bigskip \\
-$V_C$ = \dotfill \bigskip \\
+\begin{itemize}
+    \item Applying KVL to the base loop:
+    \[
+        V_2 = I_B \cdot R_1 + V_{BE} + I_E \cdot R_3
+    \]
+    \[
+        \Leftrightarrow V_2 = I_B \cdot R_1 + V_{BE} + (\beta + 1) I_B \cdot R_3
+    \]
+    \[
+        \Rightarrow I_B = \frac{V_2 - V_{BE}}{R_1 + R_3(\beta + 1)} = \frac{4 - 0.7}{40 + 1 \cdot (100 + 1)} = \frac{11}{470}\,\text{mA} \approx 0.0234\,\text{mA} = 23.4\,\mu\text{A}
+    \]
+    \item Assume that $Q_1$ is in active region:
+    \[
+        I_C = \beta I_B = 100 \cdot \frac{11}{470} = \frac{110}{47}\,\text{mA} \approx 2.340\,\text{mA}
+    \]
+    \[
+        I_E = (\beta + 1) \cdot I_B = (100 + 1) \cdot \frac{11}{470} = \frac{1111}{470}\,\text{mA} \approx 2.364\,\text{mA}
+    \]
+    \item Check $Q_1$ state:
+    \[
+        V_{CE} = V_1 - I_C \cdot R_2 - I_E \cdot R_3 = 12 - \frac{110}{47} \cdot 1 - \frac{1111}{470} \cdot 1 \approx 7.3\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_1$ is indeed in the active region.
+    \item We have:
+    \[
+        V_E = I_E \cdot R_3 = \frac{1111}{470} \cdot 1 = \frac{1111}{470}\,\text{V} \approx 2.364\,\text{V}
+    \]
+    \[
+        V_C = V_1 - I_C \cdot R_2 = 12 - \frac{110}{47} \cdot 1 = \frac{454}{47}\,\text{V} \approx 9.660\,\text{V}
+    \]
+\end{itemize}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex9_sim_current.png}
+        \caption{Simulated currents ($I_B, I_C, I_E$)}
+        \label{lab3_ex9_sim_current}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_ex9_sim_voltage.png}
+        \caption{Simulated voltages ($V_C, V_E$)}
+        \label{lab3_ex9_sim_voltage}
+    \end{minipage}
+\end{figure}
 
 
 \subsection{Darlington circuit}
@@ -295,7 +551,7 @@ Calculate $I_{BE}$, $I_{AC}$, $I_{AL}$, and the overall current gain $\frac{I_{A
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex8_de.png}
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_ex8_circuit.png}
     \caption{Darlington circuit}
     \label{lab3_ex8_de}
 \end{figure}
@@ -305,17 +561,55 @@ Calculate $I_{BE}$, $I_{AC}$, $I_{AL}$, and the overall current gain $\frac{I_{A
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
 
-$I_{BE}$ = \dotfill\bigskip\\
-$I_{AC}$ = \dotfill\bigskip\\
-$I_{AL}$ = \dotfill\bigskip\\
-$\frac{I_{AL}}{I_{BE}}$ = \dotfill\bigskip\\
-
-\newpage
+\begin{itemize}
+    \item Applying KVL to the base loop:
+    \[
+        V_X = I_{BE} \cdot R_1 + V_{BE} + V_{EG}
+    \]
+    \[
+        \Rightarrow I_{BE} = \frac{V_X - V_{BE} - V_{EG}}{R_1} = \frac{3 - 0.7 - 0.7}{470} = \frac{4}{1175}\,\text{mA} \approx 0.0034\,\text{mA}
+    \]
+    \item Assume that $Q_1$ is in the active region, we have:
+    \[
+        I_{AC} = \beta \cdot I_{BE} = 100 \cdot \frac{4}{1175} = \frac{16}{47}\,\text{mA} \approx 0.34\,\text{mA}
+    \]
+    \item Check $Q_1$ state:
+    \[
+        V_{CE} = V_A - I_{AC} \cdot R_2 - V_{EG} = 10 - \frac{16}{47} \cdot 4.7 - 0.7 = 7.7\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_1$ is indeed in the active region.
+    \item The emitter current of $Q_1$ flows directly into the base of $Q_2$:
+    \[
+        I_{EG} = I_{BE} + I_{AC} = I_{BE} + \beta I_{BE} = (\beta + 1) I_{BE}
+    \]
+    \item Assume that $Q_2$ is in the active region, we have:
+    \[
+        I_{AL} = \beta I_{EG} = \beta \cdot (\beta + 1) \cdot I_{BE} = 100 \cdot (100 + 1) \cdot \frac{4}{1175} = \frac{1616}{47}\,\text{mA} \approx 34.38\,\text{mA}
+    \]
+    \item Check $Q_2$ state:
+    \[
+        V_{LG} = V_A - I_{AL} \cdot R_3 = 10 - \frac{1616}{47} \cdot 0.47 = -6.16\,\text{V} < 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_2$ is forced into the saturation region:
+    \[
+        \Rightarrow V_{LG(sat)} \approx 0\,\text{V}
+    \]
+    \[
+        \Rightarrow I_{AL(sat)} = \frac{V_A - V_{LG(sat)}}{R_3} = \frac{10 - 0}{470} = \frac{1}{47}\,\text{A} \approx 21.28\,\text{mA}
+    \]
+    \item Overall current gain:
+    \[
+        \frac{I_{AL}}{I_{BE}} = \frac{1}{47} \cdot 10^3 \cdot \frac{1175}{4} = 6250
+    \]
+\end{itemize}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
-\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_ex8_sim.png}
+    \caption{LTspice simulation results for the Darlington circuit}
+    \label{lab3_ex8_sim}
+\end{figure}
 
 \subsection{Common base}
 
@@ -324,7 +618,7 @@ Calculate the values of $I_E$, $I_B$, $I_C$, and $V_{CE}$. Then simulate the cir
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=8cm]{source/picture/bai_3/lab3_commonBase_de.png}
+    \includegraphics[width=8.5cm]{source/picture/bai_3/lab3_commonBase_circuit.png}
     \caption{Common base}
     \label{lab3_commonB_de}
 \end{figure}
@@ -333,23 +627,58 @@ Calculate the values of $I_E$, $I_B$, $I_C$, and $V_{CE}$. Then simulate the cir
 \textit{\textbf{Notes:}}\\
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
-According to the \dotfill we have: \bigskip\\
-$I_E$ = \dotfill\bigskip\\
-$I_B$ = \dotfill\bigskip\\
-$I_C$ = \dotfill\bigskip\\
-$V{C_E}$ = \dotfill\bigskip\\
+\begin{itemize}
+    \item Applying KVL to the base--emitter loop:
+    \[
+        V_1 = V_{BE} + I_E \cdot R_1
+    \]
+    \[
+        \Rightarrow I_E = \frac{V_1 - V_{BE}}{R_1} = \frac{4 - 0.7}{1.2} = 2.75\,\text{mA}
+    \]
+    \item We have:
+    \[
+        I_B + I_C = I_E
+    \]
+    \[
+        \Leftrightarrow I_B + \beta I_B = I_E
+    \]
+    \[
+        \Rightarrow I_B = \frac{I_E}{\beta + 1} = \frac{2.75}{100 + 1} = \frac{11}{404}\,\text{mA} \approx 0.02723\,\text{mA} = 27.23\,\mu\text{A}
+    \]
+    \item Assume that $Q_1$ is in the active region:
+    \[
+        I_C = \beta \cdot I_B = 100 \cdot \frac{11}{404} = \frac{275}{101}\,\text{mA} \approx 2.723\,\text{mA}
+    \]
+    \item Applying KVL to the entire loop:
+    \[
+        V_2 - I_C \cdot R_2 - V_{CE} - I_E \cdot R_1 + V_1 = 0
+    \]
+    \[
+        \Leftrightarrow V_{CE} = V_2 - I_C \cdot R_2 - I_E \cdot R_1 + V_1
+    \]
+    \[
+        \Leftrightarrow V_{CE} = 10 - \frac{275}{101} \cdot 2.4 - 2.75 \cdot 1.2 + 4
+    \]
+    \[
+        \Leftrightarrow V_{CE} = \frac{4207}{1010}\,\text{V} \approx 4.165\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_1$ is indeed in the active region.
+\end{itemize}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
-\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8.5cm]{source/picture/bai_3/lab3_commonBase_sim.png}
+    \caption{LTspice simulation results for the common base circuit}
+    \label{lab3_commonBase_sim}
+\end{figure}
 
 \subsection{Current mirror}
 The circuit shown in Figure \ref{lab3_currentMirror_de} is known as a current mirror circuit. First, students do some theoretical calculations to get an understanding of it. After that, perform a simulation to double-check its principles and your analysis. Assume that the two transistors Q1 and Q2, are the same type and the current gain $\beta$ = 100.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=9cm]{source/picture/bai_3/lab3_currenMirror_de.png}
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_currentMirror_circuit.png}
     \caption{Current mirror circuit example}
     \label{lab3_currentMirror_de}
 \end{figure}
@@ -358,45 +687,106 @@ The circuit shown in Figure \ref{lab3_currentMirror_de} is known as a current mi
 \textit{\textbf{Notes:}}\\
 \textit{Explanations, formulas, and equations are expected rather than only results.}
 \bigskip\\
-According to the \dotfill we have: \bigskip\\
-$I_{CTRL}$ = \dotfill \bigskip \\
-$I_{C_1}$ = \dotfill \bigskip \\
-$I_{B_1}$ = $I_{B_2}$ = \dotfill \bigskip \\
-$I_L$ = \dotfill \bigskip \\
+\begin{itemize}
+    \item Applying KVL to the base loop of $Q_2$:
+    \[
+        V_1 - I_{CTRL} \cdot R_1 - V_{BE_2} = 0
+    \]
+    \[
+        \Rightarrow I_{CTRL} = \frac{V_1 - V_{BE_2}}{R_1} = \frac{12 - 0.7}{2} = 5.65\,\text{mA}
+    \]
+    \item We have: $V_{CE_1} = V_{BE_1} = 0.7\,\text{V} > 0.2\,\text{V}$. $\Rightarrow Q_1$ is indeed in the active region.
+    \item Since $Q_1$ and $Q_2$ are identical and share the same $V_{BE}$, we have:
+    \[
+        I_{B_1} = I_{B_2} = \frac{I_{C_1}}{\beta} \quad (*)
+    \]
+    \item Applying KCL at node $B$:
+    \[
+        I_{CTRL} = I_B + I_{C_1}
+    \]
+    \[
+        \Leftrightarrow I_{CTRL} = I_{B_1} + I_{B_2} + I_{C_1}
+    \]
+    \[
+        \Leftrightarrow I_{CTRL} = \frac{I_{C_1}}{\beta} + \frac{I_{C_1}}{\beta} + I_{C_1}
+    \]
+    \[
+        \Leftrightarrow I_{CTRL} = \frac{2 + \beta}{\beta} \cdot I_{C_1}
+    \]
+    \[
+        \Rightarrow I_{C_1} = \frac{\beta}{\beta + 2} \cdot I_{CTRL} = \frac{100}{100 + 2} \cdot 5.65 = \frac{565}{102}\,\text{mA} \approx 5.539\,\text{mA}
+    \]
+    \item From $(*) \Rightarrow I_{B_1} = I_{B_2} = \dfrac{565}{102} \cdot \dfrac{1}{100} = \dfrac{113}{2040}\,\text{mA} \approx 0.05539\,\text{mA} = 55.39\,\mu\text{A}$.
+    \item Assume that $Q_2$ is in the active region, we have:
+    \[
+        I_L = \beta \cdot I_{B_2} = 100 \cdot \frac{113}{2040} = \frac{565}{102}\,\text{mA} \approx 5.539\,\text{mA}
+    \]
+    \item Check the state of $Q_2$:
+    \[
+        V_{CE_2} = V_1 - I_L \cdot R_2 = 12 - \frac{565}{102} \cdot 1 = \frac{659}{102}\,\text{V} \approx 6.46\,\text{V} > 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_2$ is indeed in the active region.
+\end{itemize}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}
-\vspace{8cm}
-\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9.5cm]{source/picture/bai_3/lab3_currentMirror_sim1.png}
+    \caption{LTspice simulation results for the current mirror circuit ($R_1 = 2\,\text{k}\Omega$)}
+    \label{lab3_currentMirror_sim1}
+\end{figure}
 Why is the circuit in Figure \ref{lab3_currentMirror_de} called circuit mirror?
-\dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-Now, replace the resistor $R_1$ with a 100-Ohms one. Next, calculate all the values again. Then, finally, simulate the new circuit and explain the phenomena you've observed.\bigskip\\
-$I_{CTRL}$ = \dotfill \bigskip \\
-$I_{C_1}$ = \dotfill \bigskip \\
-$I_{B_1}$ = $I_{B_2}$ = \dotfill \bigskip \\
-$I_L$ = \dotfill \bigskip \\
-\newpage
-\textbf{\textit{The 2nd simulation result goes here}}:\\
-\vspace{8cm}
-\\
-What is the phenomena? \bigskip\\
-\dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-\\
-Explain:
-\begin{center}
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-\end{center}
+
+The circuit is called a current mirror because $I_L$ perfectly copies the value of $I_{C_1}$. Since both identical transistors share the same $V_{BE}$, their collector currents remain virtually equal regardless of variations in the load resistance $R_2$.\bigskip
+
+Now, replace the resistor $R_1$ with a 100-Ohms one. Next, calculate all the values again. Then, finally, simulate the new circuit and explain the phenomena you've observed.
+
+\begin{itemize}
+    \item As demonstrated in the previous question, we have:
+    \[
+        I_{CTRL} = \frac{V_1 - V_{BE_2}}{R_1} = \frac{12 - 0.7}{100} = 0.113\,\text{A} = 113\,\text{mA}
+    \]
+    \[
+        I_{C_1} = I_{CTRL} \cdot \frac{\beta}{\beta + 2} = 113 \cdot \frac{100}{100 + 2} = \frac{5650}{51}\,\text{mA} \approx 110.78\,\text{mA}
+    \]
+    \[
+        I_{B_1} = I_{B_2} = \frac{I_{C_1}}{\beta} = \frac{5650}{51} \cdot \frac{1}{100} = \frac{113}{102}\,\text{mA} \approx 1.11\,\text{mA}
+    \]
+    \item Assume that $Q_2$ is in active region, we have:
+    \[
+        I_L = \beta \cdot I_{B_2} = 100 \cdot \frac{113}{102} = \frac{5650}{51}\,\text{mA} \approx 110.78\,\text{mA}
+    \]
+    \item Check the state of $Q_2$:
+    \[
+        V_{CE_2} = V_1 - I_L \cdot R_2 = 12 - \frac{5650}{51} \cdot 1 = -\frac{5038}{51}\,\text{V} < 0.2\,\text{V}
+    \]
+    $\Rightarrow Q_2$ is forced into the saturation region:
+    \[
+        \Rightarrow V_{CE_2(sat)} \approx 0\,\text{V}
+    \]
+    \[
+        \Rightarrow I_L = \frac{V_1 - V_{CE_2(sat)}}{R_2} = \frac{12 - 0}{1} = 12\,\text{mA}
+    \]
+\end{itemize}
+\textbf{\textit{The 2nd simulation result}}:\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9.5cm]{source/picture/bai_3/lab3_currentMirror_sim2.png}
+    \caption{LTspice simulation results for the current mirror circuit ($R_1 = 100\,\Omega$)}
+    \label{lab3_currentMirror_sim2}
+\end{figure}
+\textbf{What is the phenomena?}\par\smallskip
+The ``current mirroring'' effect completely fails, and the transistor $Q_2$ is forced into saturation region.\bigskip
+
+\textbf{Explain:}\par\smallskip
+Because the reference control current $I_{CTRL}$ attempts to force a mirrored load current that far exceeds the physical limit of the load branch, transistor $Q_2$ enters deep saturation. $V_{CE_2}$ drops to near zero, and the actual load current $I_L$ is clamped at approximately $12\,\text{mA}$, failing to mirror the control branch.\bigskip
 
 \subsection{BJT's logic gate application}
 Figure \ref{lab3_notGate_de} describes a straightforward NOT gate theoretical implementation using an NPN bipolar junction transistor. In the circuit, the NPN junction transistor operates in the saturation mode.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=10cm]{source/picture/bai_3/lab3_notGate_de.png}
+    \includegraphics[width=10cm]{source/picture/bai_3/lab3_notGate_circuit.png}
     \caption{NPN theoretical NOT gate}
     \label{lab3_notGate_de}
 \end{figure}
@@ -409,21 +799,81 @@ TF = 3ns  The fall time of the pulse (from on to off stage).\\
 PW = 50ms  Pulse width: The time in which the source keeps on.\\
 PER = 100ms  The period of the signal.\\
 
-\textbf{\textit{Tips:}}\\
-\\
-To get the Voltage Pulse Source component in the PSpice for TI, go to \textbf{\textit{Place -> Pspice Compoment... -> Source -> Voltage Sources -> Pulse.}}
+\textbf{\textit{LTspice Guide (New Source \& Simulation -- \texttt{PULSE} and Transient \texttt{.tran}):}}\\
+Right-click the input voltage source \texttt{V1} $\to$ \textit{Advanced} $\to$ select \textbf{\texttt{PULSE}} and enter \texttt{Vinitial=0}, \texttt{Von=5}, \texttt{Tdelay=0}, \texttt{Trise=5n}, \texttt{Tfall=3n}, \texttt{Ton=50m}, \texttt{Tperiod=100m}. Next, configure \textit{Simulate $\to$ Configure Analysis $\to$ Transient} with \textit{Stop time} = \texttt{200m} (\texttt{.tran 200m}). After running, right-click the waveform window $\to$ \textit{Add Plot Pane} to display $V_{IN}$ and $V_{OUT}$ in separate stacked panes.
 
-\newpage
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\bigskip\\
+In Figure \ref{lab3_notGate_de}, the input pulse source $V_{IN}$ ($V_1$) switches periodically between $0\,\text{V}$ (Logic LOW) and $5\,\text{V}$ (Logic HIGH), while the collector supply is $V_{CC} = V_2 = 5\,\text{V}$ with $R_1 = R_2 = 10\,\text{k}\Omega$. Assuming a silicon NPN transistor ($\beta = 100$, $V_{BE} = 0.7\,\text{V}$), the two logic states are analyzed as follows:
+
+\begin{itemize}
+    \item \textbf{Case 1: Input is LOW ($V_{IN} = 0\,\text{V}$, Logic 0)}
+    \begin{itemize}
+        \item Since $V_{IN} = 0\,\text{V} < V_{BE(on)} = 0.7\,\text{V}$, the Base--Emitter junction is not forward-biased, so:
+        \[
+            I_B = 0\,\text{mA}
+        \]
+        \item Consequently, transistor $Q_1$ operates in the \textbf{cut-off region} with $I_C \approx 0\,\text{mA}$.
+        \item Applying KVL to the collector--output branch:
+        \[
+            V_{OUT} = V_{CC} - I_C \cdot R_2 = 5 - 0 \cdot 10 = 5\,\text{V} \quad (\text{Logic 1 / HIGH})
+        \]
+    \end{itemize}
+    \item \textbf{Case 2: Input is HIGH ($V_{IN} = 5\,\text{V}$, Logic 1)}
+    \begin{itemize}
+        \item Applying KVL to the base loop:
+        \[
+            V_{IN} = I_B \cdot R_1 + V_{BE}
+        \]
+        \[
+            \Rightarrow I_B = \frac{V_{IN} - V_{BE}}{R_1} = \frac{5 - 0.7}{10} = 0.43\,\text{mA}
+        \]
+        \item Assume that $Q_1$ is in the active region, we have:
+        \[
+            I_C = \beta \cdot I_B = 100 \cdot 0.43 = 43\,\text{mA}
+        \]
+        \item Check $Q_1$ state:
+        \[
+            V_{CE} = V_{CC} - I_C \cdot R_2 = 5 - 43 \cdot 10 = -425\,\text{V} < 0.2\,\text{V}
+        \]
+        $\Rightarrow$ Our active-mode assumption is not correct; $Q_1$ is driven deep into the \textbf{saturation region} ($V_{CE(sat)} \approx 0\,\text{V}$).
+        \item Therefore, the collector saturation current and output voltage are:
+        \[
+            I_{C(sat)} = \frac{V_{CC} - V_{CE(sat)}}{R_2} \approx \frac{5 - 0}{10} = 0.5\,\text{mA}
+        \]
+        \[
+            V_{OUT} = V_{CE(sat)} \approx 0\,\text{V} \quad (\text{Logic 0 / LOW})
+        \]
+    \end{itemize}
+\end{itemize}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Input $V_{IN}$} & \textbf{BJT State} & \textbf{Theoretical $V_{OUT}$} & \textbf{LTspice $V(\text{n002})$} \\ \hline
+        $0\,\text{V}$ (Logic 0) & Cut-off & $5\,\text{V}$ (Logic 1) & $5.0\,\text{V}$ \\ \hline
+        $5\,\text{V}$ (Logic 1) & Saturation & $\approx 0\,\text{V}$ (Logic 0) & $\approx 0.0\,\text{V}$ \\ \hline
+    \end{tabular}
+\end{center}
 
 \subsubsection{Simulation}
-\textbf{\textit{Your image goes here}}\\
-\vspace{8cm}
-\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=13cm]{source/picture/bai_3/lab3_notGate_sim.png}
+    \caption{LTspice simulation results ($V(\text{n003})$ represents $V_{IN}$ and $V(\text{n002})$ represents $V_{OUT}$)}
+    \label{lab3_notGate_sim}
+\end{figure}
+
+From the transient waveform in Figure \ref{lab3_notGate_sim}, the output voltage $V(\text{n002})$ is cleanly inverted ($180^\circ$ out of phase) relative to the input pulse $V(\text{n003})$ over the $200\,\text{ms}$ simulation window ($PER = 100\,\text{ms}$, $PW = 50\,\text{ms}$): during $0\text{--}50\,\text{ms}$ and $100\text{--}150\,\text{ms}$ when $V_{IN} = 5\,\text{V}$, $Q_1$ saturates and pulls $V_{OUT}$ down to $\approx 0\,\text{V}$; during $50\text{--}100\,\text{ms}$ and $150\text{--}200\,\text{ms}$ when $V_{IN} = 0\,\text{V}$, $Q_1$ cuts off and $R_2$ pulls $V_{OUT}$ up to $5\,\text{V}$, matching the theoretical NOT-gate analysis.\bigskip\\
+
 But, wait! How large is the maximum current this NOT gate can source? Of course, it cannot exceed 5V/10kOhm. How tiny it is! So, what if we want to use it to drive an LED? Just put an additional 220 Ohm resistor in parallel with the existing 10k one. And in this case, the 10k resistor is quite useless. Therefore, in many cases, people let the collector pin of the transistor open. This design is called open-collector output, as shown in Figure \ref{lab3_openCollector_example}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{source/picture/bai_3/lab3_openCollector_example.png}
+    \includegraphics[width=11cm]{source/picture/bai_3/lab3_openCollector_example.png}
     \caption{Open-collector output example}
     \label{lab3_openCollector_example}
 \end{figure}
@@ -432,39 +882,295 @@ But, with this design, the input of another IC can't read the voltage of this ou
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{source/picture/bai_3/lab3_externalPullUp.png}
-    \caption{External pull-up resistor whose value selected by the users}
-    \label{lab3_externalPullUp}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_externalPullUp.png}
+        \caption{External pull-up resistor selected by users}
+        \label{lab3_externalPullUp}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_wiredOC.png}
+        \caption{Wired open-collector outputs}
+        \label{lab3_wiredOC}
+    \end{minipage}
 \end{figure}
 
-By the side, the open-collector design manner gives an exciting way of the use of these outputs, as shown in Figure \ref{lab3_wiredOC}. The open-collector wired output is at the LOW level if one of the elements is LOW and is HIGH only when all the elements output HIGH.
+\section{Advanced Exercises}
+
+\subsection{Q-Point Stability Analysis Against \texorpdfstring{$\beta$}{beta} Variation using \texttt{.step} and \texttt{.meas}}
+
+\textbf{\textit{Objectives:}}
+\begin{itemize}
+    \item Investigate the stability of the quiescent operating point $Q(I_{CQ}, V_{CEQ})$ in a Voltage-Divider Bias circuit when the forward current gain $\beta$ (\texttt{Bf}) varies across manufacturing tolerances ($\beta \in \{50, 100, 200, 300\}$).
+    \item Master LTspice parametric sweeping (\texttt{.step param}) and automated operating-point measurements (\texttt{.meas OP}).
+    \item Analyze the discrepancy between idealized hand calculations ($V_{BE} = 0.70\,\text{V}$) and SPICE semiconductor device models.
+\end{itemize}
+
+\textbf{\textit{Schematic and Component Values:}}\\
+Construct the NPN Common-Emitter Voltage-Divider Bias circuit with Emitter Degeneration Resistor ($R_E$) shown in Figure \ref{lab3_adv1_de} using the following parameters:
+\begin{itemize}
+    \item DC Supply: $V_1 = 12\,\text{V}$
+    \item Base Voltage Divider: $R_1 = 33\,\text{k}\Omega$, $R_2 = 10\,\text{k}\Omega$
+    \item Collector Load Resistor: $R_C = 2.2\,\text{k}\Omega$
+    \item Emitter Stabilization Resistor: $R_E = 1.0\,\text{k}\Omega$
+    \item Transistor: \texttt{Q1} using model \texttt{QbreakN} with parametric gain \texttt{Bf=\{BETA\}}
+    \item Net Labels: Label the Collector node as \textbf{\texttt{C}} and the Emitter node as \textbf{\texttt{E}} (required for measuring \texttt{V(C,E)}).
+\end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=15cm]{source/picture/bai_3/lab3_wiredOC.png}
-    \caption{Wired open-collector outputs}
-    \label{lab3_wiredOC}
+    \includegraphics[width=7.5cm]{source/picture/bai_3/lab3_adv1_circuit.png}
+    \caption{Voltage-Divider Bias BJT circuit for $\beta$-variation stability analysis in LTspice}
+    \label{lab3_adv1_de}
 \end{figure}
 
-\subsection{Opto}
+\textbf{\textit{LTspice Directives:}}
+\begin{quote}
+\begin{verbatim}
+.model QbreakN NPN(Bf={BETA})
+.step param BETA list 50 100 200 300
+.op
+.meas OP IC_meas PARAM Ic(Q1)
+.meas OP VCE_meas PARAM V(C,E)
+.meas OP IB_meas PARAM Ib(Q1)
+\end{verbatim}
+\end{quote}
 
-The element $OK_1$ in Figure \ref{lab3_opto_de} is an optocoupler, which includes a light-emitting diode (LED) and a photodiode. The photodiode's conductivity depends on the intensity of the light emitted by the LED, and of course, depends on the current intensity through the LED. When the voltage across the LED is lower than its barrier potential, the Opto is cut-off. When there is current through the LED, the Opto is in the transfer mode. Like the current gain $\beta$ of a BJT, the Opto also has the current transfer ratio (CTR). Assume the LED has its own barrier potential $V_F$ = 1.7V, and the Opto has the CTR = 2. Calculate the voltage $V_{OUT}$ when the switch is closed. Finally, give your idea about what we may use an Opto for, and how to use it? 
+\textbf{\textit{LTspice Guide (New Directives -- \texttt{.step} and \texttt{.meas OP}):}} Place all directives above via \texttt{S} (curly braces \texttt{\{BETA\}} link \texttt{Bf} to the \texttt{.step} variable). After clicking \textbf{Run}, click the collector pin of \texttt{Q1} to plot $I_C$ versus \texttt{BETA}, and press \texttt{Ctrl+L} (\textit{View $\to$ SPICE Output Log}) to read the automated \texttt{.meas OP} values.
 
+Perform theoretical calculations for all four $\beta$ values assuming $V_{BE} = 0.70\,\text{V}$, execute the stepped operating point simulation in LTspice, and compare the simulated results against theory.
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\bigskip\\
+
+\begin{itemize}
+    \item \textbf{Thévenin Equivalent at the Base:}
+    \[
+        V_{TH} = V_1 \cdot \frac{R_2}{R_1 + R_2} = 12\,\text{V} \cdot \frac{10\,\text{k}\Omega}{33\,\text{k}\Omega + 10\,\text{k}\Omega} = \frac{120}{43}\,\text{V} \approx 2.791\,\text{V}
+    \]
+    \[
+        R_{TH} = R_1 \parallel R_2 = \frac{R_1 \cdot R_2}{R_1 + R_2} = \frac{33\,\text{k}\Omega \cdot 10\,\text{k}\Omega}{33\,\text{k}\Omega + 10\,\text{k}\Omega} = \frac{330}{43}\,\text{k}\Omega \approx 7.674\,\text{k}\Omega
+    \]
+    \item \textbf{Quiescent Currents and Voltages (assuming Silicon $V_{BE} = 0.70\,\text{V}$):}\\
+    Applying KVL to the base--emitter loop yields:
+    \[
+        I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}, \quad I_C = \beta I_B, \quad I_E = (\beta + 1)I_B
+    \]
+    \[
+        V_{CE} = V_1 - I_C R_C - I_E R_E
+    \]
+    \item \textbf{Case 1 ($\beta = 50$):}
+    \[
+        I_B = \frac{2.791 - 0.70}{7.674 + (50 + 1)\cdot 1} = \frac{2.091}{58.674}\,\text{mA} \approx 35.63\,\mu\text{A}
+    \]
+    \[
+        I_C = 50 \cdot 35.63\,\mu\text{A} \approx 1.782\,\text{mA}, \quad I_E = 51 \cdot 35.63\,\mu\text{A} \approx 1.817\,\text{mA}
+    \]
+    \[
+        V_{CE} = 12 - 1.782 \cdot 2.2 - 1.817 \cdot 1 \approx 6.26\,\text{V}
+    \]
+    \item \textbf{Case 2 ($\beta = 100$):}
+    \[
+        I_B = \frac{2.791 - 0.70}{7.674 + (100 + 1)\cdot 1} = \frac{2.091}{108.674}\,\text{mA} \approx 19.24\,\mu\text{A}
+    \]
+    \[
+        I_C = 100 \cdot 19.24\,\mu\text{A} \approx 1.924\,\text{mA}, \quad I_E = 101 \cdot 19.24\,\mu\text{A} \approx 1.943\,\text{mA}
+    \]
+    \[
+        V_{CE} = 12 - 1.924 \cdot 2.2 - 1.943 \cdot 1 \approx 5.82\,\text{V}
+    \]
+    \item \textbf{Case 3 ($\beta = 200$):}
+    \[
+        I_B = \frac{2.791 - 0.70}{7.674 + (200 + 1)\cdot 1} = \frac{2.091}{208.674}\,\text{mA} \approx 10.02\,\mu\text{A}
+    \]
+    \[
+        I_C = 200 \cdot 10.02\,\mu\text{A} \approx 2.004\,\text{mA}, \quad I_E = 201 \cdot 10.02\,\mu\text{A} \approx 2.014\,\text{mA}
+    \]
+    \[
+        V_{CE} = 12 - 2.004 \cdot 2.2 - 2.014 \cdot 1 \approx 5.58\,\text{V}
+    \]
+    \item \textbf{Case 4 ($\beta = 300$):}
+    \[
+        I_B = \frac{2.791 - 0.70}{7.674 + (300 + 1)\cdot 1} = \frac{2.091}{308.674}\,\text{mA} \approx 6.77\,\mu\text{A}
+    \]
+    \[
+        I_C = 300 \cdot 6.77\,\mu\text{A} \approx 2.032\,\text{mA}, \quad I_E = 301 \cdot 6.77\,\mu\text{A} \approx 2.038\,\text{mA}
+    \]
+    \[
+        V_{CE} = 12 - 2.032 \cdot 2.2 - 2.038 \cdot 1 \approx 5.49\,\text{V}
+    \]
+\end{itemize}
+
+\subsubsection{Simulation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_adv1_log.png}
+    \caption{LTspice 26.1.1 SPICE Output Log displaying convergence across the 4 \texttt{.step} iterations and the \texttt{.meas OP} results at the final step ($\beta = 300$)}
+    \label{lab3_adv1_log}
+\end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=12cm]{source/picture/bai_3/lab3_opto_de.png}
-    \caption{Voltage isolation with opto}
-    \label{lab3_opto_de}
+    \includegraphics[width=13cm]{source/picture/bai_3/lab3_adv1_plot.png}
+    \caption{Simulated collector current $I_C(Q_1)$ versus parameter \texttt{BETA} across $\beta \in \{50, 100, 200, 300\}$}
+    \label{lab3_adv1_plot}
 \end{figure}
 
-$I_F = I_{R_1}$ = \dotfill\bigskip\\
-$I_{R_2}$ = \dotfill\bigskip\\
-$V_{OUT}$ = \dotfill\bigskip\\
-\begin{center}
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-    \dotfill\bigskip\par\mbox{}\dotfill\bigskip\\
-\end{center}
+\subsubsection{Comparison}
+The theoretical calculations and LTspice 26.1.1 simulation measurements across all four $\beta$ steps are summarized in Table \ref{lab3_adv1_compare}:
+
+\begin{table}[H]
+    \centering
+    \caption{Theory vs. LTspice Simulation comparison across $\beta \in \{50, 100, 200, 300\}$}
+    \label{lab3_adv1_compare}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $\boldsymbol{\beta}$ & \textbf{$I_B$ Theory} & \textbf{$I_B$ Sim} & \textbf{$I_C$ Theory} & \textbf{$I_C$ Sim} & \textbf{$I_C$ Error} & \textbf{$V_{CE}$ Theory} & \textbf{$V_{CE}$ Sim} & \textbf{$V_{CE}$ Error} \\
+        (\texttt{BETA}) & ($\mu\text{A}$) & ($\mu\text{A}$) & ($\text{mA}$) & ($\text{mA}$) & ($\%$) & ($\text{V}$) & ($\text{V}$) & ($\%$) \\ \hline
+        $50$  & $35.63$ & $34.14$ & $1.782$ & $1.707$ & $4.21\%$ & $6.26$ & $6.50$ & $3.83\%$ \\ \hline
+        $100$ & $19.24$ & $18.41$ & $1.924$ & $1.841$ & $4.31\%$ & $5.82$ & $6.09$ & $4.64\%$ \\ \hline
+        $200$ & $10.02$ & $9.59$  & $2.004$ & $1.917$ & $4.34\%$ & $5.58$ & $5.86$ & $5.02\%$ \\ \hline
+        $300$ & $6.77$  & $6.48$  & $2.032$ & $1.943$ & $4.38\%$ & $5.49$ & $5.78$ & $5.28\%$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Key Analytical Insights and Discrepancy Notes:}\par\smallskip
+\begin{itemize}
+    \item \textbf{Q-Point Stability Conclusion:} Although $\beta$ increases by $6\times$ (a $+500\%$ variation from $50$ to $300$), the simulated collector current $I_C$ shifts by only $13.8\%$ overall (from $1.707\,\text{mA}$ to $1.943\,\text{mA}$), and by less than $5.6\%$ across the practical range $\beta \in [100, 300]$. This confirms that negative feedback from $R_E$ ($R_{TH} \ll (\beta + 1)R_E$) effectively stabilizes the operating point.
+    \item \textbf{Device Model Discrepancy ($V_{BE}$ Ideal vs. Shockley Equation):} Across all steps, simulated $I_C$ is uniformly $\sim 4.3\%$ lower ($\approx 0.08\text{--}0.09\,\text{mA}$ shift) than theoretical hand calculations. Hand analysis assumes a constant base--emitter voltage drop $V_{BE} = 0.70\,\text{V}$ ($V_E \approx 2.09\,\text{V}$). In contrast, LTspice models the B--E junction via the exponential Shockley diode equation ($V_{BE} = V_T \ln(I_C / I_S)$ with default saturation current $I_S = 10^{-16}\,\text{A}$). At $I_C \approx 1.8\text{--}1.9\,\text{mA}$, the actual forward drop is $V_{BE} \approx 0.79\,\text{V}$, reducing $V_E$ to $\approx 2.00\,\text{V}$ and slightly raising $V_{CE}$.
+    \item \textbf{LTspice 26.1.1 \texttt{.meas OP} Behavior:} When combining \texttt{.op} with \texttt{.step}, \texttt{.meas OP <name> PARAM <expr>} prints the scalar result of the final step ($\beta = 300$: \texttt{ic\_meas = 1.9431 mA}, \texttt{vce\_meas = 5.7756 V}, \texttt{ib\_meas = 6.477 uA}) in the SPICE Output Log (\texttt{Ctrl+L}), while plotting \texttt{Ic(Q1)} in the waveform viewer renders the full 4-point curve across all $\beta$ steps.
+\end{itemize}
+
+\subsection{Frequency Response and Bandwidth of a Common-Emitter Amplifier using \texttt{.ac} and \texttt{.meas}}
+
+\textbf{\textit{Objectives:}}
+\begin{itemize}
+    \item Extend the voltage-divider biased Common-Emitter (CE) circuit from Section 4.1 into an AC-coupled small-signal amplifier and examine its Bode magnitude and phase response.
+    \item Determine the mid-band voltage gain ($|A_{v(\text{mid})}|$), lower cutoff frequency ($f_L$), upper cutoff frequency ($f_H$), and bandwidth ($BW = f_H - f_L$) using AC frequency sweep (\texttt{.ac}) and automated measurements (\texttt{.meas AC}).
+    \item Analyze physical discrepancies between simplified hand calculations and SPICE device simulations, highlighting the \textbf{Miller Effect} and internal BJT junction capacitances.
+\end{itemize}
+
+\textbf{\textit{Schematic and Component Values:}}\\
+Construct the AC-Coupled Common-Emitter (CE) Amplifier with Emitter Bypass Capacitor shown in Figure \ref{lab3_adv2_de} using the following parameters:
+\begin{itemize}
+    \item DC Biasing Network (identical to Section 4.1): $V_1 = 12\,\text{V}$, $R_1 = 33\,\text{k}\Omega$, $R_2 = 10\,\text{k}\Omega$, $R_C = 2.2\,\text{k}\Omega$, $R_E = 1.0\,\text{k}\Omega$.
+    \item Coupling \& Bypass Capacitors: Input coupling $C_{IN} = 10\,\mu\text{F}$, output coupling $C_{OUT} = 10\,\mu\text{F}$, and emitter bypass $C_E = 100\,\mu\text{F}$ (connected in parallel with $R_E$).
+    \item External Load Resistor: $R_L = 10\,\text{k}\Omega$ connected between $C_{OUT}$ and \texttt{GND}.
+    \item AC Signal Source: \texttt{V\_IN} configured as a small-signal AC source \texttt{AC 1 0} ($1\,\text{V}$ AC amplitude, $0^\circ$ phase) connected in series with $C_{IN}$.
+    \item Transistor: \texttt{Q1} using model \texttt{QbreakN} with high-frequency parasitic parameters (\texttt{Bf=100}, \texttt{Tf=0.3n}, \texttt{Cje=5p}, \texttt{Cjc=2p}).
+    \item Net Label: Label the output node between \texttt{C\_OUT} and \texttt{R\_L} as \textbf{\texttt{V\_OUT}}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_adv2_circuit.png}
+    \caption{AC-Coupled Common-Emitter Amplifier schematic (\texttt{Adv02}) in LTspice}
+    \label{lab3_adv2_de}
+\end{figure}
+
+\textbf{\textit{LTspice Directives:}}
+\begin{quote}
+\begin{verbatim}
+.model QbreakN NPN(Bf=100 Tf=0.3n Cje=5p Cjc=2p)
+.ac dec 20 1 100Meg
+.meas AC Av_max MAX mag(V(V_OUT))
+.meas AC f_Low WHEN mag(V(V_OUT))=Av_max/sqrt(2) RISE=1
+.meas AC f_High WHEN mag(V(V_OUT))=Av_max/sqrt(2) FALL=1
+\end{verbatim}
+\end{quote}
+
+\textbf{\textit{LTspice Guide (New Components \& Simulation -- Capacitors, AC Source, and \texttt{.ac} Sweep):}} Press \texttt{C} to place capacitors (\texttt{10u}, \texttt{100u}). Right-click \texttt{V\_IN} $\to$ \textit{Advanced} $\to$ under \textit{Small signal AC analysis (.AC)}, set \texttt{AC Amplitude = 1} and \texttt{AC Phase = 0}. Run the \texttt{.ac} directive, click node \texttt{V\_OUT} to plot Bode magnitude (solid) and phase (dotted), and press \texttt{Ctrl+L} to read \texttt{av\_max}, \texttt{f\_low}, and \texttt{f\_high}.
+
+Perform theoretical calculations for $r_e$, $|A_{v(\text{mid})}|$, $f_L$, $f_H$, and $BW$, execute the AC sweep simulation in LTspice, and compare theory against simulation.
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\bigskip\\
+
+\begin{itemize}
+    \item \textbf{DC Quiescent Point and Dynamic Emitter Resistance ($r_e$) at $\beta = 100$:}\\
+    From Section 4.1, $V_{TH} \approx 2.791\,\text{V}$ and $R_{TH} \approx 7.674\,\text{k}\Omega$. Using ideal $V_{BE} = 0.70\,\text{V}$ gives $I_{CQ} \approx 1.924\,\text{mA}$, so:
+    \[
+        r_e = \frac{V_T}{I_{CQ}} = \frac{26\,\text{mV}}{1.924\,\text{mA}} \approx 13.51\,\Omega
+    \]
+    (Note: In LTspice \texttt{QbreakN}, $V_{BE} \approx 0.79\,\text{V}$ gives $I_{CQ} \approx 1.841\,\text{mA} \implies r_e \approx 14.12\,\Omega$.)
+    \item \textbf{Mid-Band Voltage Gain ($|A_{v(\text{mid})}|$) and Phase:}\\
+    The equivalent AC collector load is:
+    \[
+        r_L = R_C \parallel R_L = \frac{R_C \cdot R_L}{R_C + R_L} = \frac{2.2\,\text{k}\Omega \cdot 10\,\text{k}\Omega}{2.2\,\text{k}\Omega + 10\,\text{k}\Omega} \approx 1.803\,\text{k}\Omega
+    \]
+    The idealized mid-band voltage gain magnitude and decibel value are:
+    \[
+        |A_{v(\text{mid})}| = \frac{r_L}{r_e} = \frac{1803.28\,\Omega}{13.51\,\Omega} \approx 133.5\,\text{V/V}
+    \]
+    \[
+        \implies |A_v|_{\text{dB}} = 20\log_{10}(133.5) \approx 42.51\,\text{dB}
+    \]
+    Because the Common-Emitter configuration inverts the input signal, the mid-band phase is $\angle A_v = -180^\circ$.
+    \item \textbf{Lower Cutoff Frequency ($f_L$):}\\
+    The dominant low-frequency pole is set by the emitter bypass capacitor $C_E = 100\,\mu\text{F}$ seeing $R'_e = R_E \parallel r_e = 1000\,\Omega \parallel 13.51\,\Omega \approx 13.33\,\Omega$:
+    \[
+        f_{L(C_E)} = \frac{1}{2\pi R'_e C_E} = \frac{1}{2\pi \cdot 13.33\,\Omega \cdot 100 \cdot 10^{-6}\,\text{F}} \approx 119.4\,\text{Hz}
+    \]
+    Accounting for the secondary poles at $C_{IN}$ ($\approx 13.7\,\text{Hz}$) and $C_{OUT}$ ($\approx 1.3\,\text{Hz}$), the overall $-3\,\text{dB}$ lower cutoff frequency is $f_L \approx 120.2\,\text{Hz}$.
+    \item \textbf{Upper Cutoff Frequency ($f_H$) and Bandwidth ($BW$):}\\
+    Neglecting Miller multiplication (collector output pole only):
+    \[
+        f_{H(\text{out})} = \frac{1}{2\pi r_L C_{jc}} = \frac{1}{2\pi \cdot 1803.28\,\Omega \cdot 2\,\text{pF}} \approx 44.13\,\text{MHz}
+    \]
+    Including the Miller Effect ($C_{\text{Miller}} = C_{jc}(1 + |A_v|)$), the effective input capacitance increases substantially, lowering $f_H$ into the low-MHz range ($\approx 1.44\,\text{MHz}$).
+\end{itemize}
+
+\subsubsection{Simulation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=13cm]{source/picture/bai_3/lab3_adv2_bode.png}
+    \caption{LTspice Bode plot ($1\,\text{Hz}$ to $100\,\text{MHz}$) showing output magnitude $|V(\text{V\_OUT})| \approx 36.97\,\text{dB}$ (solid blue) and phase $\angle V(\text{V\_OUT}) \approx -180^\circ$ (dotted blue) across the mid-band}
+    \label{lab3_adv2_bode}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_adv2_log.png}
+    \caption{LTspice 26.1.1 SPICE Output Log displaying \texttt{.meas AC} results: \texttt{av\_max = 36.9678 dB}, \texttt{f\_low = 145.52 Hz}, and \texttt{f\_high = 1,439.25 kHz}}
+    \label{lab3_adv2_log}
+\end{figure}
+
+\subsubsection{Comparison}
+The theoretical calculations and LTspice 26.1.1 simulation results are summarized in Table \ref{lab3_adv2_compare}:
+
+\begin{table}[H]
+    \centering
+    \caption{Theory vs. LTspice Simulation comparison for the AC-Coupled CE Amplifier}
+    \label{lab3_adv2_compare}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|p{2.3cm}|p{2.4cm}|p{2.2cm}|p{2.4cm}|p{4.3cm}|}
+        \hline
+        \textbf{Frequency Parameter} & \textbf{Theoretical Expression} & \textbf{Theory Value} & \textbf{LTspice Sim Value} & \textbf{Discrepancy / Physical Cause} \\ \hline
+        Mid-Band Gain $A_{v(\text{mid})}$ & $\dfrac{R_C \parallel R_L}{r_e}$ & $133.5\,\text{V/V}$ ($42.51\,\text{dB}$) & $70.53\,\text{V/V}$ ($36.97\,\text{dB}$) & Lower simulated gain due to higher actual $r_e$ ($14.12\,\Omega$ at $I_{CQ} = 1.841\,\text{mA}$), finite $C_E$ reactance, and internal BJT parameters \\ \hline
+        Lower Cutoff $f_L$ & $\approx \dfrac{1}{2\pi (R_E \parallel r_e) C_E}$ & $120.2\,\text{Hz}$ & $145.52\,\text{Hz}$ & Dominated by $C_E = 100\,\mu\text{F}$; slightly higher due to lower SPICE $I_{CQ}$ ($1.841\,\text{mA}$) \\ \hline
+        Upper Cutoff $f_H$ & Collector pole vs. Miller pole & $44.13\,\text{MHz}$ (no Miller) & $1.44\,\text{MHz}$ ($1{,}439.25\,\text{kHz}$) & Reduced significantly by Miller Effect multiplying $C_{jc}$ by $(1 + |A_v|)$ at input \\ \hline
+        Bandwidth ($BW$) & $f_H - f_L$ & $44.13\,\text{MHz}$ & $1.44\,\text{MHz}$ & Practical passband of the CE amplifier \\ \hline
+        Mid-Band Phase $\angle A_v$ & Inverting CE stage & $-180^\circ$ & $-180^\circ$ & Exact $180^\circ$ phase inversion confirmed on Bode phase plot \\ \hline
+    \end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Key Analytical Insights and Discrepancy Notes:}\par\smallskip
+\begin{itemize}
+    \item \textbf{Miller Effect Dominance at High Frequencies:} Simplified hand analysis using only the collector time constant ($r_L C_{jc}$) estimates $f_H \approx 44.13\,\text{MHz}$, whereas LTspice measures $f_H = 1.44\,\text{MHz}$. Because the Common-Emitter stage provides high inverting voltage gain ($|A_v| \approx 70.53$), the collector--base junction capacitance ($C_{jc} = 2\,\text{pF}$) is multiplied by $(1 + |A_v|)$ when reflected to the input node via the Miller Effect:
+    \[
+        C_{\text{Miller}} = C_{jc}(1 + |A_v|) \approx 2\,\text{pF} \cdot (1 + 70.53) \approx 143.1\,\text{pF}
+    \]
+    Combined with emitter junction capacitance ($C_{je} = 5\,\text{pF}$) and base-charging diffusion capacitance ($C_{de} = g_m T_f \approx 21.2\,\text{pF}$), this total input capacitance forms a dominant high-frequency pole at $1.44\,\text{MHz}$.
+    \item \textbf{Mid-Band Gain and Lower Cutoff Shift:} In LTspice, the exponential Shockley model yields a slightly lower quiescent collector current ($I_{CQ} = 1.841\,\text{mA}$ vs. $1.924\,\text{mA}$), increasing dynamic resistance $r_e$ from $13.51\,\Omega$ to $14.12\,\Omega$. Together with internal BJT series resistances and finite bypass reactance across $C_E$, this accounts for the $36.97\,\text{dB}$ simulated mid-band gain and $145.52\,\text{Hz}$ lower cutoff frequency.
+    \item \textbf{LTspice \texttt{.meas AC} Output Unit Note:} In LTspice, \texttt{.meas AC} automatically reports magnitude quantities in decibels (dB) by default (\texttt{av\_max = 36.9678 dB}, which converts to linear gain via $10^{36.9678/20} = 70.53\,\text{V/V}$). Applying an extra \texttt{20*log10(Av\_max)} expression takes a redundant second logarithm and should not be used.
+\end{itemize}

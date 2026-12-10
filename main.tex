@@ -1,6 +1,6 @@
-\documentclass[12pt,twoside]{Book} 
+\documentclass[12pt,oneside,openany]{Book} 
 % \usepackage[a4paper,tmargin=1.5cm, bmargin=2cm, lmargin=1.5cm, rmargin=1.5cm]{geometry}
-\usepackage[a4paper,tmargin=2cm, bmargin=2.5cm, lmargin=3.5cm, rmargin=2.0cm]{geometry}
+\usepackage[a4paper,tmargin=1.8cm, bmargin=2.0cm, lmargin=2.2cm, rmargin=2.2cm]{geometry}
 \usepackage{color,calc,graphicx,soul,fourier}  
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,latexsym,amsfonts, bbm,mathtools, enumitem,esvect,commath,pifont}
@@ -13,7 +13,7 @@
 \usepackage{afterpage}
 \usepackage{enumitem}
 \usepackage{xparse}
-\usepackage{tabvar}
+% \usepackage{tabvar}
 \usepackage{titlesec} 
 \usepackage{lipsum}
 \usepackage{tikz,pgf,tkz-tab}
@@ -26,11 +26,8 @@
 \usepackage[absolute,overlay]{textpos}
 \usepackage{float}
 \pagestyle{fancy}
-\lhead[]{}\chead[]{}\rhead[]{}
-\lfoot[\sl Page \thepage]{
-    \it Electronic Device Component
-    \hfil 
-}
+\lhead{}\chead{}\rhead{}
+\lfoot{\it Electronic Device Component}
 \hypersetup{
     colorlinks=true,
     linkcolor=black,
@@ -38,11 +35,13 @@
     urlcolor=blue,
     pdfpagemode=FullScreen,
     }
-\cfoot[]{}
-\rfoot[\it HCMUT - Computer Engineering]{\sl Page \thepage}
+\cfoot{\sl Page \thepage}
+\rfoot{\it HCMUT - Computer Engineering}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{1pt}  
 \setlength{\parindent}{0pt}
+\raggedbottom
+\emergencystretch=1.5em
 \newcommand{\debugline}{\vspace{-0.5cm}\phantom{Debug error no line to end}}
 \newcommand\blankpage{%
     \null
@@ -144,14 +143,8 @@
 \debugline
 \newpage
 
-\thispagestyle{empty}
-\debugline
-\newpage
-
-\input{preamble}
-\afterpage{\blankpage}
-
 \tableofcontents
+\newpage
 
 \input{source/content/contents}
 
