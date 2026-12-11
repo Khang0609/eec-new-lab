@@ -27,7 +27,7 @@ From the \texttt{.op} result, the total current supplied by source $V_1$ is $|I(
 \[
     R_{eq} = \frac{V_{AB}}{|I(V_1)|} = \frac{24}{2.5} = 9.6\text{ }\Omega
 \]
-
+\newpage
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to present in this part.
 
@@ -82,7 +82,10 @@ Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the 
 
 From the simulation results, what is the equivalent resistance of the circuit?
 
-\textbf{\textit{Your answer goes here}}
+From the \texttt{.op} result, the total current supplied by source $V_1$ is $|I(V_1)| = 0.064\text{ A}$ ($64\text{ mA}$) with $V_{AB} = 24\text{ V}$. Therefore, the equivalent resistance is:
+\[
+    R_{eq} = \frac{V_{AB}}{|I(V_1)|} = \frac{24}{0.064} = 375\text{ }\Omega
+\]
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to present in this part.
@@ -92,6 +95,24 @@ In order to confirm with the simulations above, your calculations are required t
     \caption{\textit{Labeled Circuit for Theory Calculation}}
     \label{midterm2_theory}
 \end{figure}
+
+Based on the labeled circuit (with all resistors equal to $1\text{ k}\Omega$):
+\begin{itemize}
+    \item Due to the horizontal wire connecting node A (left) to the junction between $R_2$ and $R_4$ (right), both points are at the same potential $V_A$. Similarly, the bottom terminals of $R_3$, $R_4$, and $R_5$ are connected to ground (node B).
+    \item Let C be the junction between $R_1$, $R_2$, and $R_5$. Both $R_1$ and $R_2$ are connected in parallel between node A and node C:
+          \[
+              R_{12} = R_1 \parallel R_2 = 1\text{ k}\Omega \parallel 1\text{ k}\Omega = 500\text{ }\Omega
+          \]
+    \item $R_{12}$ is in series with $R_5$ between node A and node B:
+          \[
+              R_{125} = R_{12} + R_5 = 500 + 1000 = 1500\text{ }\Omega
+          \]
+    \item $R_3$ and $R_4$ are each connected directly between node A and node B, so $R_{125}$, $R_3$, and $R_4$ are all in parallel:
+          \[
+              R_{eq} = R_{125} \parallel R_3 \parallel R_4 = \frac{1}{\frac{1}{1500} + \frac{1}{1000} + \frac{1}{1000}} = 375\text{ }\Omega
+          \]
+\end{itemize}
+The theoretical result ($375\text{ }\Omega$) matches the LTspice simulation result.
 
 \section{Current calculation}
 
@@ -116,7 +137,10 @@ Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the 
 
 From the simulation results, what is the equivalent resistance of the whole circuit?
 
-\textbf{\textit{Your answer goes here}}
+From the \texttt{.op} result, the voltage across the current source $I_1 = 2\text{ mA}$ is $V(n001) - V(n005) = 12.3977 - (-1.75439) = 14.1521\text{ V}$. Therefore, the equivalent resistance of the whole circuit is:
+\[
+    R_{eq} = \frac{V_{I_1}}{I_1} = \frac{14.1521}{2\text{ mA}} \approx 7.076\text{ k}\Omega
+\]
 
 \newpage
 \subsection{Theory calculation}
@@ -127,6 +151,44 @@ In order to confirm with the simulations above, your calculations are required t
     \caption{\textit{Labeled Circuit for Theory Calculation}}
     \label{midterm3_theory}
 \end{figure}
+
+Based on the labeled circuit ($I_1 = 2\text{ mA}$, $R_1 = 10\text{ k}\Omega$, $R_2 = 20\text{ k}\Omega$, $R_3 = 2\text{ k}\Omega$, $R_4 = 5\text{ k}\Omega$, $R_5 = 5\text{ k}\Omega$, $R_6 = 3\text{ k}\Omega$, $R_7 = 7.5\text{ k}\Omega$):
+\begin{itemize}
+    \item Observe the bridge formed by $R_3, R_4, R_6, R_7$ with $R_5$ across the middle:
+          \[
+              \frac{R_3}{R_4} = \frac{2\text{ k}\Omega}{5\text{ k}\Omega} = 0.4, \qquad \frac{R_6}{R_7} = \frac{3\text{ k}\Omega}{7.5\text{ k}\Omega} = 0.4
+          \]
+          Since $R_3 R_7 = R_4 R_6$, the bridge is balanced, so no current flows through $R_5$:
+          \[
+              I_{R5} = 0\text{ A}
+          \]
+    \item Removing $R_5$ (open circuit), the bridge equivalent resistance is:
+          \[
+              R_{\text{bridge}} = (R_3 + R_4) \parallel (R_6 + R_7) = (2 + 5) \parallel (3 + 7.5) = 7 \parallel 10.5 = 4.2\text{ k}\Omega
+          \]
+    \item The total resistance of the right branch and the whole circuit is:
+          \[
+              R_{\text{right}} = R_2 + R_{\text{bridge}} = 20 + 4.2 = 24.2\text{ k}\Omega
+          \]
+          \[
+              R_{eq} = R_1 \parallel R_{\text{right}} = 10 \parallel 24.2 = \frac{10 \times 24.2}{10 + 24.2} \approx 7.076\text{ k}\Omega
+          \]
+    \item Using current division from $I_1 = 2\text{ mA}$:
+          \[
+              I_{R1} = I_1 \cdot \frac{R_{\text{right}}}{R_1 + R_{\text{right}}} = 2 \cdot \frac{24.2}{34.2} \approx 1.4152\text{ mA}
+          \]
+          \[
+              I_{R2} = I_1 - I_{R1} = 2 - 1.4152 = 0.5848\text{ mA}
+          \]
+    \item Splitting $I_{R2}$ between the two balanced bridge branches:
+          \[
+              I_{R3} = I_{R4} = I_{R2} \cdot \frac{R_6 + R_7}{(R_3 + R_4) + (R_6 + R_7)} = 0.5848 \cdot \frac{10.5}{17.5} \approx 0.3509\text{ mA}
+          \]
+          \[
+              I_{R6} = I_{R7} = I_{R2} - I_{R3} = 0.5848 - 0.3509 = 0.2339\text{ mA}
+          \]
+\end{itemize}
+All calculated currents and $R_{eq}$ match the LTspice simulation results.
 
 \section{Diode exercise 1}
 Simulate this circuit in LTspice to determine the current passing through the diode.
@@ -157,6 +219,25 @@ In order to confirm with the simulations above, your calculations are required t
     \label{midterm4_theory}
 \end{figure}
 
+Based on the labeled circuit ($V_1 = 10\text{ V}$, $R_1 = 2\text{ k}\Omega$, $R_2 = 8\text{ k}\Omega$, $R_3 = 4\text{ k}\Omega$, $R_4 = 8\text{ k}\Omega$):
+\begin{itemize}
+    \item Assume $D_1$ is forward-biased with $V_F = 0.7\text{ V}$, so $V_{1,\text{node}} - V_{2,\text{node}} = 0.7\text{ V}$.
+    \item Since the voltage source $V_1$ is connected solely between $R_1$ and $R_3$, the same current flows through $R_1$ and $R_3$:
+          \[
+              I_{R1} = I_{R3} = \frac{V_1 - V_F}{R_1 + R_3} = \frac{10 - 0.7}{2\text{ k}\Omega + 4\text{ k}\Omega} = \frac{9.3}{6\text{ k}\Omega} = 1.55\text{ mA}
+          \]
+    \item Applying KCL to the right-hand ground node (which only connects to $R_2$ and $R_4$):
+          \[
+              \frac{V_{1,\text{node}}}{R_2} + \frac{V_{2,\text{node}}}{R_4} = 0 \implies \frac{V_{1,\text{node}}}{8\text{ k}\Omega} + \frac{V_{2,\text{node}}}{8\text{ k}\Omega} = 0 \implies V_{2,\text{node}} = -V_{1,\text{node}}
+          \]
+    \item Combining with $V_{1,\text{node}} - V_{2,\text{node}} = 0.7\text{ V}$ gives $V_{1,\text{node}} = +0.35\text{ V}$ and $V_{2,\text{node}} = -0.35\text{ V}$.
+    \item Therefore, the current through $R_2$ is $I_{R2} = \frac{0.35}{8\text{ k}\Omega} = 43.75\text{ }\mu\text{A}$, and the current through $D_1$ is:
+          \[
+              I_{D1} = I_{R1} - I_{R2} = 1.55\text{ mA} - 0.04375\text{ mA} \approx 1.506\text{ mA}
+          \]
+\end{itemize}
+This closely matches the LTspice simulation result ($I(D_1) = 1.514\text{ mA}$).
+
 \section{Diode exercise 2}
 Simulate this circuit in LTspice to determine the current passing through the diode.
 \begin{figure}[!htp]
@@ -178,6 +259,21 @@ Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the 
 
 \subsection{Theory calculation}
 In order to confirm with the simulations above, your calculations are required to determine the current passing through the diode. Please use the practical diode ($V_F = 0.7V$) model to evaluate.
+
+\begin{itemize}
+    \item Disconnect the branch containing $R_4$ and $D_1$ and find the Thevenin equivalent circuit looking from the junction between $R_2$ and $R_3$:
+          \[
+              V_{TH} = V_{\text{BAT1}} \cdot \frac{R_3}{R_1 + R_2 + R_3} = 30 \cdot \frac{4.7\text{ k}\Omega}{1\text{ k}\Omega + 1.5\text{ k}\Omega + 4.7\text{ k}\Omega} = 30 \cdot \frac{4.7}{7.2} \approx 19.583\text{ V}
+          \]
+          \[
+              R_{TH} = (R_1 + R_2) \parallel R_3 = 2.5\text{ k}\Omega \parallel 4.7\text{ k}\Omega = \frac{2.5 \times 4.7}{2.5 + 4.7} \approx 1.632\text{ k}\Omega
+          \]
+    \item Reconnect $R_4$ and $D_1$ ($V_F = 0.7\text{ V}$). The current passing through the diode is:
+          \[
+              I_{D1} = \frac{V_{TH} - V_F}{R_{TH} + R_4} = \frac{19.583 - 0.7}{1.632\text{ k}\Omega + 4.7\text{ k}\Omega} = \frac{18.883}{6.332\text{ k}\Omega} \approx 2.982\text{ mA}
+          \]
+\end{itemize}
+This matches the LTspice simulation result ($I(D_1) = 2.985\text{ mA}$).
 
 \newpage
 \section{Zener Diode}
@@ -207,32 +303,98 @@ Only $R_L =  10k$ is required to calculate in this part, to confirm the current 
     \label{midterm6_theory}
 \end{figure}
 
+For $R_L = 10\text{ k}\Omega$ ($V_1 = 16\text{ V}$, $R = 200\text{ }\Omega$, $V_Z = 12\text{ V}$):
+\begin{itemize}
+    \item Check the open-circuit voltage across $R_L$ if the Zener diode were absent:
+          \[
+              V_{\text{open}} = V_1 \cdot \frac{R_L}{R + R_L} = 16 \cdot \frac{10\text{ k}\Omega}{200 + 10\text{ k}\Omega} \approx 15.69\text{ V} > V_Z = 12\text{ V}
+          \]
+          Thus, the Zener diode is in reverse breakdown and regulates the load voltage at $V_L = V_Z = 12\text{ V}$.
+    \item Current through the load resistor $R_L$:
+          \[
+              I_L = \frac{V_Z}{R_L} = \frac{12}{10\text{ k}\Omega} = 1.20\text{ mA}
+          \]
+    \item Total current through the series resistor $R$:
+          \[
+              I_R = \frac{V_1 - V_Z}{R} = \frac{16 - 12}{200} = 20.00\text{ mA}
+          \]
+    \item Current passing through the Zener diode:
+          \[
+              I_Z = I_R - I_L = 20.00 - 1.20 = 18.80\text{ mA}
+          \]
+\end{itemize}
+This matches the LTspice simulation result ($|I(V_Z)| = 19.05\text{ mA}$, $I(R_L) = 1.195\text{ mA}$, with $V_Z \approx 11.95\text{ V}$).
+
 \section{BJT simulation circuit}
 Implement the following circuit in LTspice. The NPN transistor can be modeled using \texttt{.model QBreakN NPN(Bf=100)} with $\beta = 100$ and $V_{CE(Sat)} = 0.65V$.
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/mid_term/Midterm7.png}
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm7_template.png}
     \caption{\textit{BJT simulation}}
     \label{bjt_template}
 \end{figure}
 
+\newpage
 \subsection{LTspice Simulation}
 Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm7_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for BJT circuit}}
+    \label{midterm7_sim}
+\end{figure}
 
 \subsection{Theory calculation}
 Determine $I_B$, $I_C$ and $I_E$ in the circuit by your calculation.
 
+With $V_1 = 5\text{ V}$, $R_1 = 10\text{ k}\Omega$, $R_2 = 100\text{ }\Omega$, $V_2 = 10\text{ V}$, $\beta = 100$, and $V_{BE} = 0.7\text{ V}$:
+\begin{itemize}
+    \item Base current:
+          \[
+              I_B = \frac{V_1 - V_{BE}}{R_1} = \frac{5 - 0.7}{10\text{ k}\Omega} = 0.43\text{ mA}
+          \]
+    \item Collector current:
+          \[
+              I_C = \beta I_B = 100 \times 0.43\text{ mA} = 43.00\text{ mA}
+          \]
+    \item Emitter current:
+          \[
+              I_E = (\beta + 1)I_B = 101 \times 0.43\text{ mA} = 43.43\text{ mA}
+          \]
+    \item Check $V_{CE}$: $V_{CE} = V_2 - I_C R_2 = 10 - 43\text{ mA} \times 100 = 5.70\text{ V} > V_{CE(\text{Sat})} = 0.65\text{ V}$, confirming the BJT is in the active region.
+\end{itemize}
+
 \subsection{DC Sweep simulation}
 Run the simulation again with DC Sweep mode. The source V1 is start from 2V to 10V, with step size is 0.1V. Present the simulation results to show $V_C$ in the Y axis and $V_1$ in the X axis.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm7_sweep.png}
+    \caption{\textit{LTspice DC Sweep Simulation for BJT circuit}}
+    \label{midterm7_sweep}
+\end{figure}
 
-
-\textbf{\textit{Your image goes here}}
-
-\textbf{From the simulation, it can be estimated that when $V_1 = ??$, the transistor is in saturation mode}.
+\textbf{From the simulation, it can be estimated that at $V_1 = 10\text{ V}$, $V_C$ drops to about $0.8\text{ V}$ (very close to $V_{CE(\text{Sat})} = 0.65\text{ V}$), so the transistor is just about to enter saturation at $V_1 \approx 10.05\text{ V}$}.
 
 \subsection{Theory calculation}
 Your calculations are required here to confirm the value of V1, which is the point that the BJT starts saturation.
+
+At the onset of saturation, $V_{CE} = V_{CE(\text{Sat})} = 0.65\text{ V}$:
+\begin{itemize}
+    \item Collector saturation current:
+          \[
+              I_{C(\text{Sat})} = \frac{V_2 - V_{CE(\text{Sat})}}{R_2} = \frac{10 - 0.65}{100} = 93.5\text{ mA}
+          \]
+    \item Minimum base current required to reach saturation ($\beta = 100$):
+          \[
+              I_{B(\text{Sat})} = \frac{I_{C(\text{Sat})}}{\beta} = \frac{93.5\text{ mA}}{100} = 0.935\text{ mA}
+          \]
+    \item Corresponding input voltage $V_1$ ($V_{BE} = 0.7\text{ V}$):
+          \[
+              V_1 = V_{BE} + I_{B(\text{Sat})} R_1 = 0.7 + (0.935\text{ mA} \times 10\text{ k}\Omega) = 10.05\text{ V}
+          \]
+\end{itemize}
+This confirms why $V_C$ decreases linearly down to $\sim 0.8\text{ V}$ at $V_1 = 10\text{ V}$ in the DC sweep plot, reaching saturation right at $V_1 = 10.05\text{ V}$.
 
 
 \section{BJT and Zener}
@@ -242,11 +404,329 @@ Implement the circuit below in LTspice. The Zener diode has a regulated voltage 
     \centering
     \includegraphics[width=4in]{source/picture/mid_term/Midterm8.png}
     \caption{\textit{BJT and Zener}}
-    \label{bai_pic1}
+    \label{bjt_and_zener_template}
+\end{figure}
+
+\subsection{Tutorial: Creating a Custom Zener Diode in LTspice}
+In case a Zener diode with the required breakdown voltage (1.7V) is not available in LTspice's default library, you can create a custom Zener diode by following these steps:
+\newpage
+\begin{enumerate}
+    \item Place a standard Zener diode onto the schematic from the component library as usual.
+          \begin{figure}[!htp]
+              \centering
+              \includegraphics[width=4in]{source/picture/mid_term/Midterm8_tutorial_1.png}
+              \caption{\textit{Step 1: Place a standard Zener diode}}
+              \label{midterm8_tutorial_1}
+          \end{figure}
+
+    \item Hold \textbf{Ctrl} and \textbf{right-click} on the Zener diode to open the Component Attribute Editor window.
+          \begin{figure}[!htp]
+              \centering
+              \includegraphics[width=4in]{source/picture/mid_term/Midterm8_tutorial_2.png}
+              \caption{\textit{Step 2: Open Component Attribute Editor}}
+              \label{midterm8_tutorial_2}
+          \end{figure}
+          \newpage
+    \item Change the \texttt{Value} field (highlighted in blue, currently \texttt{D}) to a custom model name (e.g., \texttt{DZ\_1.7V}), then click \textbf{OK}.
+          \begin{figure}[!htp]
+              \centering
+              \includegraphics[width=4in]{source/picture/mid_term/Midterm8_tutorial_3.png}
+              \caption{\textit{Step 3: Rename the diode model value}}
+              \label{midterm8_tutorial_3}
+          \end{figure}
+
+    \item Press the \textbf{.} (period) shortcut key to open the SPICE Directive text dialog, enter the following model definition (where \texttt{BV} specifies the desired breakdown voltage):
+          \begin{verbatim}
+.model DZ_1.7V D(Is=1e-12 Rs=0.5 BV=1.7 IBV=1m)
+    \end{verbatim}
+          Then click \textbf{OK} and place the directive anywhere on the schematic.
+          \begin{figure}[!htp]
+              \centering
+              \includegraphics[width=4in]{source/picture/mid_term/Midterm8_tutorial_4.png}
+              \caption{\textit{Step 4: Add the custom SPICE model directive}}
+              \label{midterm8_tutorial_4}
+          \end{figure}
+\end{enumerate}
+
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm8_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for BJT and Zener circuit}}
+    \label{midterm8_sim}
+\end{figure}
+
+\subsection{Theory calculation}
+Your calculations are required here to confirm the value of $I_B$, $I_C$ and $I_E$.
+
+Using $V_{CC} = 6\text{ V}$, $R_B = 8600\text{ }\Omega$, $R_L = 400\text{ }\Omega$, $R_E = 100\text{ }\Omega$, $V_Z = 1.7\text{ V}$, $\beta = 100$, and $V_{BE} = 0.7\text{ V}$:
+\begin{itemize}
+    \item Assuming the Zener diode regulates the base voltage at $V_B = V_Z = 1.7\text{ V}$:
+          \[
+              V_E = V_B - V_{BE} = 1.7 - 0.7 = 1.0\text{ V}
+          \]
+    \item Emitter current:
+          \[
+              I_E = \frac{V_E}{R_E} = \frac{1.0}{100} = 10.00\text{ mA}
+          \]
+    \item Base and collector currents ($\beta = 100$):
+          \[
+              I_B = \frac{I_E}{\beta + 1} = \frac{10.00\text{ mA}}{101} \approx 99.01\text{ }\mu\text{A}
+          \]
+          \[
+              I_C = \beta I_B \approx 9.90\text{ mA}
+          \]
+    \item Verify Zener breakdown and BJT active-mode conditions:
+          \[
+              I_{R_B} = \frac{V_{CC} - V_Z}{R_B} = \frac{6 - 1.7}{8600} = 500\text{ }\mu\text{A} \implies I_Z = I_{R_B} - I_B \approx 400.99\text{ }\mu\text{A} > 0
+          \]
+          \[
+              V_{CE} = (V_{CC} - I_C R_L) - V_E = (6 - 9.90\text{ mA} \times 400) - 1.0 \approx 1.04\text{ V} > 0.2\text{ V}
+          \]
+\end{itemize}
+\textit{Note:} In the LTspice simulation, the default NPN model exhibits $V_{BE} \approx 0.83\text{ V}$ at this operating point, yielding $I_B \approx 84.0\text{ }\mu\text{A}$, $I_C \approx 8.40\text{ mA}$, and $I_E \approx 8.48\text{ mA}$.
+
+
+\newpage
+\section{BJT Voltage Divider Bias}
+Implement the following voltage-divider bias circuit in LTspice. The NPN transistor can be modeled using \texttt{.model QBreakN NPN(Bf=200)} with $\beta = 200$ and $V_{BE} = 0.7\text{ V}$.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=2.5in]{source/picture/mid_term/Midterm9.png}
+    \caption{\textit{BJT Voltage Divider Bias}}
+    \label{bjt_voltage_divider_template}
+\end{figure}
+
+\newpage
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm9_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for BJT Voltage Divider Bias}}
+    \label{midterm9_sim}
+\end{figure}
+
+\newpage
+\subsection{Theory calculation}
+In order to confirm with the simulation above, your calculations are required to determine $I_B$, $I_C$, $I_E$, and $V_{CE}$ using the Thevenin equivalent at the base terminal.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.5in]{source/picture/mid_term/Midterm9_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm9_theory}
+\end{figure}
+Based on the labeled circuit ($V_{CC} = 15\text{ V}$, $R_1 = 10\text{ k}\Omega$, $R_2 = 4.7\text{ k}\Omega$, $R_C = 3.9\text{ k}\Omega$, $R_E = 3.3\text{ k}\Omega$):
+\begin{itemize}
+    \item Determine the Thevenin equivalent voltage $V_{TH}$ and resistance $R_{TH}$ seen from the base of $Q_1$:
+          \[
+              V_{TH} = V_{CC} \cdot \frac{R_2}{R_1 + R_2} = 15 \cdot \frac{4.7}{10 + 4.7} \approx 4.796\text{ V}
+          \]
+          \[
+              R_{TH} = R_1 \parallel R_2 = \frac{10 \times 4.7}{10 + 4.7} \approx 3.197\text{ k}\Omega
+          \]
+    \item Apply KVL to the Base-Emitter loop:
+          \[
+              V_{TH} - I_B R_{TH} - V_{BE} - I_E R_E = 0
+          \]
+          With $I_E = (\beta + 1) I_B$:
+          \[
+              I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1) R_E} = \frac{4.796 - 0.7}{3197.3 + 201 \times 3300} \approx 6.145\text{ }\mu\text{A}
+          \]
+    \item Calculate $I_C$ and $I_E$:
+          \[
+              I_C = \beta I_B = 200 \times 6.145\text{ }\mu\text{A} \approx 1.229\text{ mA}
+          \]
+          \[
+              I_E = (\beta + 1) I_B = 201 \times 6.145\text{ }\mu\text{A} \approx 1.235\text{ mA}
+          \]
+    \item Calculate node voltages and $V_{CE}$:
+          \[
+              V_E = I_E R_E = 1.235\text{ mA} \times 3.3\text{ k}\Omega \approx 4.076\text{ V}
+          \]
+          \[
+              V_B = V_E + V_{BE} = 4.076 + 0.7 \approx 4.776\text{ V}
+          \]
+          \[
+              V_C = V_{CC} - I_C R_C = 15 - 1.229\text{ mA} \times 3.9\text{ k}\Omega \approx 10.207\text{ V}
+          \]
+          \[
+              V_{CE} = V_C - V_E = 10.207 - 4.076 \approx 6.131\text{ V} > V_{CE(\text{sat})}
+          \]
+\end{itemize}
+Since $V_{CE} \approx 6.13\text{ V} > 0.2\text{ V}$, $Q_1$ operates in the active region.
+
+
+\newpage
+\section{Multi-Diode DC Analysis}
+Implement the following multi-diode circuit in LTspice to determine the operating state (ON/OFF) and current of each diode.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3.5in]{source/picture/mid_term/Midterm10.png}
+    \caption{\textit{Multi-Diode DC Circuit}}
+    \label{multi_diode_template}
 \end{figure}
 
 \subsection{LTspice Simulation}
 Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen having all the components and the values of voltage and current. Place the picture in this part of the report.
 
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm10_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Multi-Diode Circuit}}
+    \label{midterm10_sim}
+\end{figure}
+
 \subsection{Theory calculation}
-Your calculations are required here to confirm the value of $I_B$, $I_C$ and $I_E$.
+In order to confirm with the simulation above, your calculations are required to determine the state and current of each diode using the Constant Voltage Drop model ($V_D = 0.7\text{ V}$).
+
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.5in]{source/picture/mid_term/Midterm10_theory.png}
+    \caption{\textit{Labeled Circuit for Theory Calculation}}
+    \label{midterm10_theory}
+\end{figure}
+
+Based on the labeled circuit ($V_1 = +6\text{ V}$, $V_2 = -9\text{ V}$, $R_1 = 43\text{ k}\Omega$, $R_2 = 22\text{ k}\Omega$, $D_1$ connected from node $V_A$ to ground, and $D_2$ with cathode at $V_A$ and anode connected through $R_2$ to $V_2$):
+\begin{itemize}
+    \item Assume $D_1$ is \textbf{ON} ($V_{D1} = 0.7\text{ V}$) and $D_2$ is \textbf{OFF} ($I_{D2} = 0\text{ A}$).
+    \item Since $D_1$ is forward-biased to ground:
+          \[
+              V_A = V_{D1} = 0.7\text{ V}
+          \]
+    \item Calculate the current through $R_1$ and $D_1$:
+          \[
+              I_{R1} = \frac{V_1 - V_A}{R_1} = \frac{6 - 0.7}{43\text{ k}\Omega} \approx 123.26\text{ }\mu\text{A}
+          \]
+          \[
+              I_{D1} = I_{R1} + I_{D2} = 123.26\text{ }\mu\text{A} > 0
+          \]
+          Since $I_{D1} > 0$, the assumption that $D_1$ is \textbf{ON} is valid.
+    \item Check the voltage across $D_2$: with $I_{D2} = 0$, the anode voltage of $D_2$ equals $V_2 = -9\text{ V}$, while its cathode voltage is $V_A = +0.7\text{ V}$:
+          \[
+              V_{D2} = V_{\text{Anode}} - V_{\text{Cathode}} = -9 - 0.7 = -9.7\text{ V} < 0.7\text{ V}
+          \]
+          Since $V_{D2} < 0.7\text{ V}$, $D_2$ is reverse-biased, confirming that $D_2$ is \textbf{OFF} ($I_{D2} = 0\text{ A}$).
+\end{itemize}
+
+
+\newpage
+\section{Full-Wave Bridge Rectifier (Advanced)}
+Implement the full-wave bridge rectifier with a smoothing capacitor in LTspice. The AC sine source has an RMS voltage of $24\text{ V}$ ($V_p = 24\sqrt{2} \approx 34\text{ V}$) and frequency $f = 60\text{ Hz}$, with smoothing capacitor $C = 2200\text{ }\mu\text{F}$ and load resistor $R_L = 100\text{ }\Omega$.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm11.png}
+    \caption{\textit{Full-Wave Bridge Rectifier with Smoothing Capacitor}}
+    \label{bridge_rectifier_template}
+\end{figure}
+
+\subsection{LTspice Simulation}
+Run the Transient (\texttt{.tran 0.1}) simulation in LTspice to plot both the input AC voltage $V_{in}(t)$ and the rectified output voltage $V_{out}(t)$. Measure the peak output voltage $V_{out,\text{peak}}$ and the peak-to-peak ripple voltage $\Delta V_{\text{ripple}}$.
+
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm11_sim.png}
+    \caption{\textit{LTspice Transient Simulation for Full-Wave Bridge Rectifier}}
+    \label{midterm11_sim}
+\end{figure}
+
+\subsection{Theory calculation}
+In order to confirm with the simulation results above, calculate the theoretical peak output voltage and peak-to-peak ripple voltage assuming $V_F = 0.7\text{ V}$ per diode.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm11_circuit.png}
+    \caption{\textit{LTspice Full-Wave Bridge Rectifier circuit}}
+    \label{midterm11_circuit}
+\end{figure}
+\newpage
+\begin{itemize}
+    \item Peak input voltage:
+          \[
+              V_p = 24\sqrt{2} \approx 33.94\text{ V}\quad (\text{or } 34\text{ V in LTspice \texttt{SINE(0 34 60)}})
+          \]
+    \item During each half-cycle, two diodes conduct in series, giving the peak output voltage across $R_L$:
+          \[
+              V_{out,\text{peak}} = V_p - 2V_F = 34 - 2(0.7) = 32.6\text{ V}
+          \]
+    \item Approximate the DC load current and peak-to-peak ripple voltage for a full-wave rectifier ($f_{\text{ripple}} = 2f = 120\text{ Hz}$):
+          \[
+              I_{DC} \approx \frac{V_{out,\text{peak}}}{R_L} = \frac{32.6}{100} = 0.326\text{ A} = 326\text{ mA}
+          \]
+          \[
+              \Delta V_{\text{ripple}} \approx \frac{I_{DC}}{2 f C} = \frac{0.326}{2 \times 60 \times 2200 \times 10^{-6}} \approx 1.235\text{ V}
+          \]
+    \item Refined average DC output voltage:
+          \[
+              V_{DC} \approx V_{out,\text{peak}} - \frac{\Delta V_{\text{ripple}}}{2} = 32.6 - \frac{1.235}{2} \approx 31.98\text{ V}
+          \]
+\end{itemize}
+
+
+\newpage
+\section{BJT and Zener Series Voltage Regulator (Advanced)}
+Implement the series voltage regulator circuit below in LTspice with load resistor $R_L = 1\text{ k}\Omega$. Use \texttt{.model QBreakN NPN(Bf=50)} for $Q_1$ ($\beta = 50$, $V_{BE} = 0.7\text{ V}$) and a custom Zener model \texttt{.model DZ\_12V D(Is=1e-12 Rs=0.5 BV=12 IBV=1m)} for $V_Z = 12\text{ V}$.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/mid_term/Midterm12.png}
+    \caption{\textit{BJT and Zener Series Voltage Regulator}}
+    \label{bjt_zener_regulator_template}
+\end{figure}
+
+\subsection{LTspice Simulation}
+Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen showing all components along with the node voltages and branch currents. Optionally, run a DC Sweep (\texttt{.dc Vi 5 25 0.5}) to observe the input voltage threshold where $V_o$ becomes regulated.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm12_sim.png}
+    \caption{\textit{LTspice DC Operating Point Simulation for Series Voltage Regulator}}
+    \label{midterm12_sim}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=5in]{source/picture/mid_term/Midterm12_sweep.png}
+    \caption{\textit{LTspice DC Sweep Simulation of $V_o$ vs. $V_i$}}
+    \label{midterm12_sweep}
+\end{figure}
+\newpage
+\subsection{Theory calculation}
+Your calculations are required here to confirm the regulated output voltage $V_o$, load current $I_L$, base current $I_B$, Zener current $I_Z$, and the minimum input voltage $V_{i,\min}$ required to maintain regulation.
+
+\begin{itemize}
+    \item Assuming the Zener diode operates in reverse breakdown ($V_B = V_Z = 12\text{ V}$), the regulated output voltage at the emitter is:
+          \[
+              V_o = V_Z - V_{BE} = 12 - 0.7 = 11.3\text{ V}
+          \]
+    \item Load current $I_L$ (equal to emitter current $I_E$):
+          \[
+              I_L = I_E = \frac{V_o}{R_L} = \frac{11.3}{1\text{ k}\Omega} = 11.3\text{ mA}
+          \]
+    \item Base and collector currents of $Q_1$ ($\beta = 50$):
+          \[
+              I_B = \frac{I_E}{\beta + 1} = \frac{11.3\text{ mA}}{51} \approx 221.57\text{ }\mu\text{A}
+          \]
+          \[
+              I_C = \beta I_B \approx 11.08\text{ mA}
+          \]
+    \item Total current through bias resistor $R = 220\text{ }\Omega$ and Zener current $I_Z$:
+          \[
+              I_R = \frac{V_i - V_Z}{R} = \frac{20 - 12}{220} \approx 36.36\text{ mA}
+          \]
+          \[
+              I_Z = I_R - I_B = 36.36\text{ mA} - 0.22\text{ mA} \approx 36.14\text{ mA} > 0
+          \]
+          Since $I_Z > 0$, the Zener diode remains in breakdown and regulates $V_o$ at $11.3\text{ V}$.
+    \item Minimum input voltage $V_{i,\min}$ to keep the Zener in breakdown ($I_Z \ge 0 \Rightarrow I_R \ge I_B$):
+          \[
+              V_{i,\min} = V_Z + I_B R = 12 + (221.57\text{ }\mu\text{A} \times 220\text{ }\Omega) \approx 12.05\text{ V}
+          \]
+\end{itemize}
