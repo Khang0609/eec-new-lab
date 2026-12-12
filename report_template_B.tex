@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{vietnam}
+\usepackage{mathptmx} % Times-like serif matching the template
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% Exact Template B Colors
+\definecolor{navyblue}{HTML}{1B365D}
+\definecolor{forestgreen}{HTML}{1E7145}
+\definecolor{greenbg}{HTML}{F0F7F2}
+\definecolor{orangeborder}{HTML}{D98218}
+\definecolor{orangebg}{HTML}{FFF8EC}
+\definecolor{instrgray}{HTML}{555555}
+\definecolor{headgray}{HTML}{888888}
+\definecolor{tableborder}{HTML}{888888}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navyblue,
+    urlcolor=navyblue
+}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textit{\small\color{headgray} CO2037 -- Project 3: LTspice Lab Manual}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{headgray!60}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[C]{\small\color{headgray} HCMUT -- Computer Science and Engineering \ $|$ \ Page \thepage}
+\renewcommand{\footrulewidth}{0pt}
+
+% Section & Subsection Styling
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{navyblue}}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{forestgreen}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Caption Styling (Italic bold above table)
+\captionsetup[table]{
+    font={small,it,bf},
+    labelsep=colon,
+    position=top,
+    skip=4pt
+}
+
+% Custom Boxes
+\newtcolorbox{howtobox}{
+    colback=greenbg,
+    colframe=forestgreen,
+    boxrule=0.9pt,
+    arc=0pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{placeholderbox}{
+    enhanced,
+    colback=orangebg,
+    colframe=orangeborder,
+    borderline={0.9pt}{0pt}{dashed,orangeborder},
+    boxrule=0pt,
+    arc=0pt,
+    left=8pt, right=8pt, top=10pt, bottom=10pt,
+    halign=center
+}
+
+\newcommand{\instr}[1]{{\small\itshape\color{instrgray}#1}\par\vspace{4pt}}
+\newcommand{\tblhead}[1]{\textcolor{white}{\textbf{#1}}}
+\setlength{\arrayrulewidth}{0.5pt}
+\arrayrulecolor{tableborder}
+\renewcommand{\arraystretch}{1.35}
+
+\begin{document}
+
+% Title Banner
+\noindent{\Large\bfseries\color{navyblue} PART B. STUDENT REPORT (TEMPLATE)}\\[2pt]
+{\color{orangeborder}\rule{\linewidth}{1.2pt}}
+\vspace{8pt}
+
+\begin{howtobox}
+{\bfseries\color{forestgreen} How to use this template}\\[2pt]
+\small
+This report describes the \textbf{process} of the project; the new lab manual itself is submitted separately. Lines in \textbf{grey italics} are instructions -- delete them when finished. Boxes with an \textbf{orange border} mark where content goes.
+\end{howtobox}
+
+\vspace{6pt}
+
+% Table 5: Group information
+\begin{table}[!htp]
+    \centering
+    \caption{Group information}
+    \setcounter{table}{5}
+    \begin{tabular}{|p{6.8cm}|p{8.5cm}|}
+        \hline
+        \rowcolor{navyblue} \centering\tblhead{Item} & \centering\arraybackslash\tblhead{Details} \\
+        \hline
+        Member 1 (Full name -- Student ID) -- labs led & Trần Nguyên Khang -- 2550299 -- Lab 4, Lab 6 \\
+        \hline
+        Member 2 (Full name -- Student ID) -- labs led & Nguyễn Minh Quân -- 2550338 -- Lab 3, Lab 5 \\
+        \hline
+        Member 3 (Full name -- Student ID) -- labs led & Nguyễn Khoa Hải Đăng -- [Student ID] -- Lab 1, Lab 2 \\
+        \hline
+        Class / Group & CC01 -- Group X \\
+        \hline
+        LTspice version / operating system & LTspice 26.1.1 / Windows 11 \\
+        \hline
+        Authoring tool (LaTeX/Word) & LaTeX (MiKTeX / \texttt{pdflatex}) \\
+        \hline
+        AI tools used & Antigravity (LaTeX formatting) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Introduction}
+\instr{Project objectives, scope (6 labs), how the group organised the work.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert introduction: project objectives, 6-lab scope, and group organization]}
+\end{placeholderbox}
+
+\section{LTspice and Offline Installation}
+\instr{Introduce LTspice; download source, version; offline installation solution; deployment steps for lab computers; verification results. Include screenshots.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert installation and verification screenshots]}
+\end{placeholderbox}
+
+\section{PSpice for TI $\rightarrow$ LTspice Mapping}
+\instr{Complete Table 2 of Part A for the actual LTspice version, adding any further operations you found.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert the completed mapping table]}
+\end{placeholderbox}
+
+\section{Overview of the New Lab Manual}
+\begin{table}[!htp]
+    \centering
+    \caption{Number of exercises by status}
+    \begin{tabular}{|p{2.2cm}|p{2.1cm}|p{2.1cm}|p{2.1cm}|p{2.1cm}|p{3.2cm}|}
+        \hline
+        \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Kept} & \centering\tblhead{Adapted} & \centering\tblhead{Replaced} & \centering\tblhead{Advanced} & \centering\arraybackslash\tblhead{Lead} \\
+        \hline
+        Lab 1 & & & & & Nguyễn Khoa Hải Đăng \\
+        \hline
+        Lab 2 & & & & & Nguyễn Khoa Hải Đăng \\
+        \hline
+        Lab 3 & & & & & Nguyễn Minh Quân \\
+        \hline
+        Lab 4 & 10 & 0 & 0 & 2 & Trần Nguyên Khang \\
+        \hline
+        Lab 5 & & & & & Nguyễn Minh Quân \\
+        \hline
+        Lab 6 & 8 & 2 & 0 & 2 & Trần Nguyên Khang \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Details of Each Lab}
+\instr{One sub-section per lab, containing: a table of the 10 exercises (template below), the list of advanced exercises, and a screenshot of one representative exercise.}
+
+% Helper macro for Lab tables
+\newcommand{\labtable}[2]{
+    \begin{table}[!htp]
+        \centering
+        \caption{Exercise list of #1}
+        \begin{tabular}{|c|p{2.9cm}|p{3.1cm}|p{1.9cm}|p{2.6cm}|p{2.6cm}|}
+            \hline
+            \rowcolor{navyblue} \tblhead{\#} & \centering\tblhead{Original exercise} & \centering\tblhead{New exercise (LTspice)} & \centering\tblhead{Status} & \centering\tblhead{Simulation command} & \centering\arraybackslash\tblhead{Theory vs. sim. error} \\
+            \hline
+            #2
+        \end{tabular}
+    \end{table}
+}
+
+\subsection{Lab 1}
+\labtable{Lab 1}{
+    1 & & & & & \\ \hline
+    2 & & & & & \\ \hline
+    \dots & & & & & \\ \hline
+    10 & & & & & \\ \hline
+}
+\instr{Advanced exercises: title, objective, short description.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 1]}
+\end{placeholderbox}
+
+\subsection{Lab 2}
+\labtable{Lab 2}{
+    1 & & & & & \\ \hline
+    2 & & & & & \\ \hline
+    \dots & & & & & \\ \hline
+    10 & & & & & \\ \hline
+}
+\instr{Advanced exercises: title, objective, short description.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 2]}
+\end{placeholderbox}
+
+\subsection{Lab 3}
+\labtable{Lab 3}{
+    1 & & & & & \\ \hline
+    2 & & & & & \\ \hline
+    \dots & & & & & \\ \hline
+    10 & & & & & \\ \hline
+}
+\instr{Advanced exercises: title, objective, short description.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 3]}
+\end{placeholderbox}
+
+\subsection{Lab 4}
+\labtable{Lab 4}{
+    1 & Voltage Follower & \texttt{ex1.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
+    2 & High-Current Follower & \texttt{ex2.asc} & Kept & \texttt{.op} & $<0.1\%$ \\ \hline
+    3 & Follower with Gain & \texttt{ex3.asc} & Kept & \texttt{.op} & $<0.1\%$ \\ \hline
+    4 & Summing Amplifier & \texttt{ex4a.asc}, \texttt{ex4b.asc} & Kept & \texttt{.op} & $<0.1\%$ \\ \hline
+    5 & Low Pass Filter & \texttt{ex5.asc} & Kept & \texttt{.ac dec 100 10 100k}, \texttt{.tran 5ms} & $<1\%$ \\ \hline
+    6 & High Pass Filter & \texttt{ex6.asc} & Kept & \texttt{.ac dec 200 100 1meg} & $<1\%$ \\ \hline
+    7 & Schmitt Trigger & \texttt{ex7.asc} & Kept & \texttt{.tran 60ms} & $0\%$ \\ \hline
+    8 & Active Band-Pass Filter & \texttt{ex8.asc} & Added & \texttt{.ac dec 500 100 100k} & $<1\%$ \\ \hline
+    9 & Window Comparator & \texttt{ex9.asc} & Added & \texttt{.tran 3ms} & $<1\%$ \\ \hline
+    10 & Astable Multivibrator & \texttt{ex10.asc} & Added & \texttt{.tran 10m startup} & $<2\%$ \\ \hline
+    11 & Precision Rectifier & \texttt{ex11.asc} & Advanced & \texttt{.tran 10ms} & $<1\%$ \\ \hline
+    12 & Diff. Amp + LPF & \texttt{ex12.asc} & Advanced & \texttt{.tran 5ms}, \texttt{.ac dec 100 10 100k} & $<1\%$ \\ \hline
+}
+\instr{Advanced exercises: (1) Precision Half-Wave Rectifier (\texttt{ex11.asc}), (2) Differential Amplifier with Cascaded LPF (\texttt{ex12.asc}).}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 4]}
+\end{placeholderbox}
+
+\subsection{Lab 5}
+\labtable{Lab 5}{
+    1 & & & & & \\ \hline
+    2 & & & & & \\ \hline
+    \dots & & & & & \\ \hline
+    10 & & & & & \\ \hline
+}
+\instr{Advanced exercises: title, objective, short description.}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 5]}
+\end{placeholderbox}
+
+\subsection{Lab 6}
+\labtable{Lab 6}{
+    1 & Equivalent Resistance 1 & \texttt{ex1.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
+    2 & Equivalent Resistance 2 & \texttt{ex2.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
+    3 & Current Calculation & \texttt{ex3.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
+    4 & Diode Exercise 1 & \texttt{ex4.asc} & Kept & \texttt{.op} & $<1\%$ \\ \hline
+    5 & Diode Exercise 2 & \texttt{ex5.asc} & Kept & \texttt{.op} & $<0.2\%$ \\ \hline
+    6 & Zener Diode & \texttt{ex6.asc} & Kept & \texttt{.op} & $<1.5\%$ \\ \hline
+    7 & BJT Simulation Circuit & \texttt{ex7.asc} & Kept & \texttt{.op}, \texttt{.dc V1 2 10 0.1} & $<4\%$ \\ \hline
+    8 & BJT and Zener & \texttt{ex8.asc} & Kept & \texttt{.op} & $<15\%$ \\ \hline
+    9 & BJT Voltage Divider & \texttt{ex9.asc} & Added & \texttt{.op} & $<1\%$ \\ \hline
+    10 & Multi-Diode DC & \texttt{ex10.asc} & Added & \texttt{.op} & $<1\%$ \\ \hline
+    11 & Bridge Rectifier & \texttt{ex11.asc} & Advanced & \texttt{.tran 0.1} & $<2\%$ \\ \hline
+    12 & BJT + Zener Regulator & \texttt{ex12.asc} & Advanced & \texttt{.op}, \texttt{.dc Vi 5 25 0.5} & $<1\%$ \\ \hline
+}
+\instr{Advanced exercises: (1) Full-Wave Bridge Rectifier (\texttt{ex11.asc}), (2) BJT + Zener Series Voltage Regulator (\texttt{ex12.asc}).}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 6]}
+\end{placeholderbox}
+
+\section{Non-Migratable Exercises and Proposed Equivalents}
+\begin{placeholderbox}
+    {\small\itshape\bfseries\color{orangeborder} [Your group's content]}
+\end{placeholderbox}
+
+\section{Answers to Questions}
+\instr{Answer questions [1]--[9] from Section 9.1 of Part A.}
+
+\noindent{\small\bfseries\color{navyblue} Question [1]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [2]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [3]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [4]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [5]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [6]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [7]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [8]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\noindent{\small\bfseries\color{navyblue} Question [9]}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+
+\section{Cross-Testing}
+\begin{table}[!htp]
+    \centering
+    \caption{Cross-testing results}
+    \begin{tabular}{|p{1.5cm}|p{2.2cm}|p{2.2cm}|p{6.2cm}|p{1.6cm}|}
+        \hline
+        \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Author} & \centering\tblhead{Tester} & \centering\tblhead{Errors / unclear points found} & \centering\arraybackslash\tblhead{Fixed} \\
+        \hline
+        Lab 1 & & & & \\ \hline
+        Lab 2 & & & & \\ \hline
+        Lab 3 & & & & \\ \hline
+        Lab 4 & & & & \\ \hline
+        Lab 5 & & & & \\ \hline
+        Lab 6 & & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Instructor Guide for the Manual}
+\instr{Structure of the handover folder, how to update the .asc files, notes for deploying in the lab.}
+
+\section{AI Usage Log}
+\begin{table}[!htp]
+    \centering
+    \caption{AI usage log}
+    \begin{tabular}{|c|p{2.1cm}|p{2.5cm}|p{3.0cm}|p{3.0cm}|p{2.6cm}|}
+        \hline
+        \rowcolor{navyblue} \tblhead{\#} & \centering\tblhead{Tool} & \centering\tblhead{Purpose} & \centering\tblhead{Prompt summary} & \centering\tblhead{Result obtained} & \centering\arraybackslash\tblhead{Verification method} \\
+        \hline
+        1 & Antigravity & Schematic \texttt{.asc} & Split \& clean Lab 4 / Midterm \texttt{.asc} & Clean grid-aligned \texttt{.asc} & Connectivity check + LTspice \\ \hline
+        2 & Antigravity & Theory & Transcribe notes \& fix warnings & Updated \texttt{bai\_5.tex} & \texttt{pdflatex} build \\ \hline
+        3 & & & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Task Allocation}
+\begin{table}[!htp]
+    \centering
+    \caption{Task allocation}
+    \begin{tabular}{|p{5.5cm}|p{3.0cm}|p{3.0cm}|p{3.0cm}|}
+        \hline
+        \rowcolor{navyblue} \centering\tblhead{Task} & \centering\tblhead{Member 1} & \centering\tblhead{Member 2} & \centering\arraybackslash\tblhead{Member 3} \\
+        \hline
+        Offline installation, mapping table & & & \\ \hline
+        Lab 1, Lab 2 & & & \\ \hline
+        Lab 3, Lab 4 & & & \\ \hline
+        Lab 5, Lab 6 & & & \\ \hline
+        Solutions, \texttt{.asc} files & & & \\ \hline
+        Cross-testing, report & & & \\ \hline
+        Contribution (\%) & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Conclusion}
+\instr{Results achieved, limitations, recommendations for future semesters.}
+
+\end{document}

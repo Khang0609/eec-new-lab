@@ -1,43 +1,41 @@
+\begingroup\sloppy
 \chap{Operational Amplifier - OPAMP}
 \section{Introduction}
-Operational Amplifiers, also known as Op-amps, are basically a voltage amplifying device designed to be used with components like capacitors and resistors, between its in/out terminals. They are essentially a core part of analog devices. Feedback components like these are used to determine the operation of the amplifier. The amplifier can perform many different operations, giving it the name Operational Amplifier.\\
+Operational Amplifiers, also known as Op-amps, are basically a voltage amplifying device designed to be used with components like capacitors and resistors, between its in/out terminals. They are essentially a core part of analog devices. Feedback components like these are used to determine the operation of the amplifier. The amplifier can perform many different operations, giving it the name Operational Amplifier.
 
-One key to the usefulness of these little circuits is in the engineering principle of feedback, particularly negative feedback, which constitutes the foundation of almost all automatic control processes. The principles presented in this section, extend well beyond the immediate scope of electronics. It is well worth the electronics student’s time to learn these principles and learn them well.\\
+One key to the usefulness of these little circuits is in the engineering principle of feedback, particularly negative feedback, which constitutes the foundation of almost all automatic control processes. The principles presented in this section, extend well beyond the immediate scope of electronics. It is well worth the electronics student’s time to learn these principles and learn them well.
 
 Operational amplifiers can have either a closed-loop operation or an open-loop operation. The operation (closed-loop or open-loop) is determined by whether or not feedback is used. Without feedback the operational amplifier has an open-loop operation. This open-loop operation is practical only when the operational amplifier is used as a cooperator (a circuit which compares two input signals or compares an input signal to some fixed level of voltage). As an amplifier, the open-loop operation is not practical because the very high gain of the operational amplifier creates poor stability. (Noise and other unwanted signals are amplified so much in open-loop operation that the operational amplifier is usually not used in this way.) Therefore, most operational amplifiers are used with feedback (closed-loop operation).
 
 \newpage
 \section{Closed Loop Operation}
 
-Operational amplifiers are used with degenerative (or negative) feedback which reduces the gain of the operational amplifier but greatly increases the stability of the circuit. In the closed-loop configuration, the output signal is applied back to one of the input terminals. This feedback is always degenerative (negative). In other words, the feedback signal always opposes the effects of the original input signal. One result of degenerative feedback is that the inverting and non-inverting inputs to the operational amplifier will be kept at the same potential.\\
+Operational amplifiers are used with degenerative (or negative) feedback which reduces the gain of the operational amplifier but greatly increases the stability of the circuit. In the closed-loop configuration, the output signal is applied back to one of the input terminals. This feedback is always degenerative (negative). In other words, the feedback signal always opposes the effects of the original input signal. One result of degenerative feedback is that the inverting and non-inverting inputs to the operational amplifier will be kept at the same potential.
 
-Closed-loop circuits can be of the inverting configuration or non-inverting configuration.\\
+Closed-loop circuits can be of the inverting configuration or non-inverting configuration.
 
 \subsection{Non inverting configuration}
 
 The typical circuit for this configuration is shown in the figure bellow:
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_5/assignment/non_inverting_closed_loop.png}
+    \includegraphics[width = 4in]{source/picture/bai_5/assignment/template/intro1_sim.png}
     \caption{Non inverting configuration}
     \label{lab05_manual1}
 \end{figure}
 
-The new component, named also OPAMP (Operational Amplifier) is easily found in the favorite list of the PSPICE.\\
+The new component, named also OPAMP (Operational Amplifier) is easily found in the favorite list of the PSPICE.
 
 In order to explain the 4V at the ouput, it is obviously that $V(+) = V(-) = 2V$ in a closed loop configuration. Therefore, from a resistor bridge at the output, $V_{OUT} = 4V$.
 
 \subsection{Inverting configuration} In this configuration, the output is connected directly to a pin of the opamp as follow:
-\newpage
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/inverting_closed_loop.png}
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/template/intro2_sim.png}
     \caption{Inverting configuration}
     \label{lab05_manual2}
 \end{figure}
-As the output voltage is negative, which is inverted to the input, the name of this circuit is the invert connection. Students are proposed to perform calculations to confirm the output, which is $-2V$.\\
-
-
+As the output voltage is negative, which is inverted to the input, the name of this circuit is the invert connection. Students are proposed to perform calculations to confirm the output, which is $-2V$.
 
 \section{Exercise and Report}
 \subsection{Voltage Follower}
@@ -46,83 +44,40 @@ Voltage follower is one of the simplest uses of an operational amplifier, where 
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/voltage_follower.png}
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/template/ex1.png}
     \caption{Opamp follower circuit}
     \label{lab05_opamp_follower}
 \end{figure}
 
-A voltage follower has low output impedance and extremely high input impedance, and this makes it a simple and effective solution to problematic impedance relationships. If a high-output-impedance sub-circuit must transfer a signal to a low-input-impedance sub-circuit, a voltage follower placed between these two sub-circuits will ensure that the full voltage is delivered to the load.\\
+A voltage follower has low output impedance and extremely high input impedance, and this makes it a simple and effective solution to problematic impedance relationships. If a high-output-impedance sub-circuit must transfer a signal to a low-input-impedance sub-circuit, a voltage follower placed between these two sub-circuits will ensure that the full voltage is delivered to the load.
 
 \textbf{Students are propose to run the simulation with bias mode to confirm that $V_{OUT} = V(+)$. The feedback resistance is also required to change.\\}
 
 Your calculations are presented here to prove $V_{OUT} = V(+)$ with any value of R15.
 
-\subsubsection*{Method 1: Derivation Using the Ideal Op-Amp Model (KCL \& Ohm's Law)}
-An ideal Op-amp has infinite open-loop gain ($A_{OL} \to \infty$) and infinite input impedance ($Z_{in} \to \infty$). This gives two fundamental rules:
+\subsubsection*{Method 1: Derivation Using the Ideal Op-Amp Model}
 \begin{itemize}
-    \item \textbf{Zero Input Current:} No current flows into either input terminal ($I_+ = I_- = 0\text{ A}$).
-    \item \textbf{Virtual Short:} The voltage difference between the two input terminals is zero ($V_+ = V_-$).
-\end{itemize}
-
-Step-by-step analysis for Figure~\ref{lab05_opamp_follower}:
-\begin{itemize}
-    \item \textbf{Step 1: Determine the non-inverting input voltage ($V_+$)} \\
-          The non-inverting terminal ($+$) is connected directly to the independent voltage source $V_9 = 3\text{ Vdc}$, with its negative terminal grounded ($0\text{ V}$). Therefore:
+    \item Since a voltage follower has an extremely high input impedance $\implies$ no current enters the inverting input terminal $(-)$, the current flowing through the feedback resistor $R_{15}$ is zero:
           \[
-              V_+ = V_{IN} = 3\text{ V}
+              I_{R_{15}} = I_- = 0\text{ A}
           \]
-    \item \textbf{Step 2: Write the current equation for the feedback branch} \\
-          Consider the feedback loop connecting $V_{OUT}$ to the inverting terminal ($-$) through resistor $R_{15} = 1\text{ k}\Omega$. By Ohm's Law, the current flowing through $R_{15}$ is:
+    \item According to Ohm's Law:
           \[
-              I_{R15} = \frac{V_{OUT} - V_-}{R_{15}}
+              V_{R_{15}} = I_{R_{15}} \cdot R_{15} = 0 \cdot R_{15} = 0\text{ V}
           \]
-    \item \textbf{Step 3: Apply Kirchhoff's Current Law (KCL) at the inverting node ($-$)} \\
-          The current entering the inverting node equals the current entering the Op-amp's inverting terminal:
           \[
-              I_{R15} = I_-
-          \]
-          Applying Rule 1 ($I_- = 0$):
-          \[
-              \frac{V_{OUT} - V_-}{R_{15}} = 0 \implies V_{OUT} - V_- = 0 \implies V_{OUT} = V_-
-          \]
-    \item \textbf{Step 4: Apply the Virtual Short condition} \\
-          Using Rule 2 ($V_- = V_+$), substitute $V_-$ into the equation above:
-          \[
-              V_{OUT} = V_- = V_+ = V_{IN} = 3\text{ V}
+              \implies V(-) = V_{OUT} - V_{R_{15}} = V_{OUT} - 0 = V_{OUT}
           \]
 \end{itemize}
 
 \subsubsection*{Method 2: Derivation Using the Non-Ideal Op-Amp Model (Finite Open-Loop Gain)}
-Instead of assuming a virtual short, we can start from the fundamental differential amplifier equation of an Op-amp:
-\[
-    V_{OUT} = A_{OL} \cdot (V_+ - V_-)
-\]
-(where $A_{OL}$ is the open-loop voltage gain, typically $10^5$ to $10^6$ for standard Op-amp models).
-
-Step-by-step derivation:
 \begin{itemize}
-    \item \textbf{Step 1:} Since the input bias current into the inverting terminal is negligible ($I_- \approx 0$), there is virtually no voltage drop across $R_{15}$, giving:
-          \[
-              V_- \approx V_{OUT}
-          \]
-    \item \textbf{Step 2:} Substitute $V_- = V_{OUT}$ and $V_+ = V_{IN}$ into the main Op-amp equation:
-          \[
-              V_{OUT} = A_{OL} \cdot (V_{IN} - V_{OUT})
-          \]
-    \item \textbf{Step 3:} Expand the right side and group all $V_{OUT}$ terms on the left:
-          \begin{align*}
-              V_{OUT}                        & = A_{OL} \cdot V_{IN} - A_{OL} \cdot V_{OUT} \\
-              V_{OUT} + A_{OL} \cdot V_{OUT} & = A_{OL} \cdot V_{IN}                        \\
-              V_{OUT} \cdot (1 + A_{OL})     & = A_{OL} \cdot V_{IN}
-          \end{align*}
-    \item \textbf{Step 4:} Solve for the closed-loop voltage gain ($A_{CL}$):
-          \[
-              A_{CL} = \frac{V_{OUT}}{V_{IN}} = \frac{A_{OL}}{1 + A_{OL}}
-          \]
-    \item \textbf{Step 5:} Take the limit as $A_{OL} \to \infty$:
-          \[
-              \lim_{A_{OL} \to \infty} \frac{A_{OL}}{1 + A_{OL}} = 1 \implies V_{OUT} = V_{IN}
-          \]
+    \item We have: $V_{OUT} = A_{ol} \cdot \left(V(+) - V(-)\right)$
+    \item $\iff V_{OUT} = A_{ol} \cdot \left(V(+) - V_{OUT}\right)$
+    \item $\iff V_{OUT} \cdot (1 + A_{ol}) = A_{ol} \cdot V(+)$
+    \item $\iff \dfrac{V(+)}{V_{OUT}} = \dfrac{1}{A_{ol}} + 1$
+    \item $\implies \dfrac{V(+)}{V_{OUT}} \approx 1$ (Because $A_{ol} \gg 1$)
+    \item $\implies V(+) = V_{OUT}$ with any value of $R_{15}$.
 \end{itemize}
 
 \begin{figure}[!htp]
@@ -144,69 +99,35 @@ The voltage follower’s low output impedance makes it a good circuit for drivin
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/high_current_voltage_follower.png}
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/template/ex2.png}
     \caption{Opamp follower circuit}
     \label{lab05_opamp_follower_2}
 \end{figure}
 
-The voltage at the positive pin of the Opamp is copied to $V_{OUT}$. In this schematic, R16 is used to simulate a load device, which can be a motor or an high power LED. However, in this case, there is a high current can pass the load. \\
+The voltage at the positive pin of the Opamp is copied to $V_{OUT}$. In this schematic, R16 is used to simulate a load device, which can be a motor or an high power LED. However, in this case, there is a high current can pass the load.
 
-Students are proposed to run the simulation with bias configuration, capture the results and place them in the report. \\
+Students are proposed to run the simulation with bias configuration, capture the results and place them in the report.
 
 Finally, your computations go here to explain the results.
 
 \subsubsection*{Theoretical Computations for Figure~\ref{lab05_opamp_follower_2} (High-Current Voltage Follower)}
-
-\begin{enumerate}
-    \item \textbf{Output Voltage ($V_{OUT}$)} \\
-          Using the ideal Op-amp rules ($I_+ = I_- = 0\text{ A}$ and $V_+ = V_-$): \\
-          The non-inverting input is connected to the $3\text{ Vdc}$ source ($V_9$):
+\begin{itemize}
+    \item Since Op-amp has high input impedance $\implies I_- = 0\text{ A} \implies I_{R_{15}} = I_- = 0\text{ A} \implies V_{R_{15}} = I_{R_{15}} \cdot R_{15} = 0 \cdot R_{15} = 0\text{ V}$ and $V(-) = V_{OUT}$.
+    \item In a closed-loop configuration, $V(+) = V(-) = 3\text{ V} \implies V_{OUT} = V(+) = 3\text{ V}$.
+    \item The current passing through the load resistor $R_{16}$ is:
           \[
-              V_+ = 3\text{ V}
+              I_E = \frac{V_{OUT}}{R_{16}} = \frac{3}{1} = 3\text{ mA}
           \]
-          Because no current flows into the inverting terminal ($I_- = 0\text{ A}$), there is no voltage drop across the feedback resistor $R_{15} = 10\text{ k}\Omega$:
+    \item The collector and base currents are:
           \[
-              I_{R15} = \frac{V_{OUT} - V_-}{R_{15}} = 0 \implies V_{OUT} = V_-
+              I_C = \frac{\beta}{\beta + 1} \cdot I_E = \frac{100}{100 + 1} \cdot 3 = \frac{300}{101}\text{ mA} \approx 2.97\text{ mA}
           \]
-          Applying the virtual short condition ($V_- = V_+$), the negative feedback loop automatically compensates for the base-emitter voltage drop ($V_{BE}$) of transistor $Q_4$, forcing the emitter output voltage to match the input:
           \[
-              V_{OUT} = V_- = V_+ = 3\text{ V}
+              I_B = \frac{I_E}{\beta + 1} = \frac{3}{100 + 1} = \frac{3}{101}\text{ mA} \approx 29.7\ \mu\text{A}
           \]
-
-    \item \textbf{Load Current ($I_{LOAD}$)} \\
-          The load is modeled by resistor $R_{16} = 1\text{ k}\Omega$ connected between $V_{OUT}$ and ground. By Ohm's Law, the current flowing through the load is:
-          \[
-              I_{LOAD} = I_{R16} = \frac{V_{OUT}}{R_{16}} = \frac{3\text{ V}}{1\text{ k}\Omega} = 3\text{ mA}
-          \]
-          (Note: In practical high-current applications where $R_{16}$ is replaced by a low-impedance load such as a motor or high-power LED, $I_{LOAD}$ can reach hundreds of milliamps or several amperes while $V_{OUT}$ remains regulated at $3\text{ V}$.)
-
-    \item \textbf{Transistor Currents ($I_E, I_B, I_C$) and Current Buffering Effect} \\
-          Applying Kirchhoff's Current Law (KCL) at the $V_{OUT}$ (emitter) node:
-          \[
-              I_E = I_{LOAD} + I_{R15}
-          \]
-          Since $I_{R15} = 0\text{ A}$ (ideal Op-amp input), the entire load current is supplied by the emitter of transistor $Q_4$:
-          \[
-              I_E = I_{LOAD} = 3\text{ mA}
-          \]
-          For an NPN BJT (QbreakN) operating in the forward-active region ($V_{CE} = V_{10} - V_{OUT} = 12\text{ V} - 3\text{ V} = 9\text{ V} > V_{CE(sat)}$) with a typical forward current gain $\beta_F = 100$ (default PSpice QbreakN parameter):
-          \begin{itemize}
-              \item \textbf{Op-amp Output Current (Base Current $I_B$):}
-                    \[
-                        I_{OUT(\text{opamp})} = I_B = \frac{I_E}{\beta_F + 1} = \frac{3\text{ mA}}{100 + 1} \approx 29.7\ \mu\text{A}
-                    \]
-              \item \textbf{Collector Current from the $12\text{ V}$ Supply ($I_C$):}
-                    \[
-                        I_C = \frac{\beta_F}{\beta_F + 1} \cdot I_E = \frac{100}{101} \times 3\text{ mA} \approx 2.97\text{ mA}
-                    \]
-          \end{itemize}
-
-    \item \textbf{Conclusion Explaining Simulation Results}
-          \begin{itemize}
-              \item \textbf{Voltage Regulation:} $V_{OUT}$ accurately follows the $3\text{ V}$ input because the feedback loop encompasses the base-emitter junction of $Q_4$. (Consequently, the Op-amp output pin sits at $V_{OUT(\text{opamp})} = V_{OUT} + V_{BE} \approx 3\text{ V} + 0.7\text{ V} = 3.7\text{ V}$.)
-              \item \textbf{Current Amplification:} Instead of sourcing the full $3\text{ mA}$ load current directly, the Op-amp only supplies a tiny base current ($I_B \approx 29.7\ \mu\text{A}$), while the $12\text{ V}$ supply ($V_{10}$) provides 99\% of the load current ($I_C \approx 2.97\text{ mA}$) through $Q_4$. This protects the Op-amp from overcurrent saturation when driving heavy loads.
-          \end{itemize}
-\end{enumerate}
+    \item $V_B = V_{OUT} + V_{BE} = 3 + 0.7 = 3.7\text{ V}$.
+    \item Since $V_{CE} = V_C - V_{OUT} = 12 - 3 = 9\text{ V} > 0.2\text{ V} \implies$ BJT operates in the active region.
+\end{itemize}
 
 \begin{figure}[!htp]
     \centering
@@ -216,35 +137,35 @@ Finally, your computations go here to explain the results.
 \end{figure}
 
 The simulation results perfectly match the theoretical computations: $V_{OUT} = 3.000\text{ V}$, total load current is $3.000\text{ mA}$, with the transistor collector supplying $2.970\text{ mA}$ from the $12\text{ V}$ rail, and the Op-amp base output supplying only $29.70\ \mu\text{A}$. The Op-amp output voltage automatically shifts up to $3.802\text{ V}$ to overcome the $V_{BE} \approx 0.8\text{ V}$ drop of the transistor.
-
+\newpage
 \subsection{Voltage Follower with Gain}
 This basic circuit is not limited to the unity-gain configuration. As with a non-buffered op-amp, you can insert resistors into the feedback path to create overall gain from the input to the load voltage. Here is the non-unity-gain version of the circuit:
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_5/assignment/voltage_follower_with_gain.png}
+    \includegraphics[width = 4in]{source/picture/bai_5/assignment/template/ex3.png}
     \caption{Opamp follower with gain for the output}
     \label{lab05_opamp_follower_3}
 \end{figure}
 
-Students are proposed to implement this circuit on PSPICE with input is 2V and the gain is 3. The voltage supply for the load side is 12VDC. Value of $R_{LOAD}$ is 1K. \\
+Students are proposed to implement this circuit on PSPICE with input is 2V and the gain is 3. The voltage supply for the load side is 12VDC. Value of $R_{LOAD}$ is 1K.
 
 The simulation results in PSPICE (bias configuration) are presented here. Moreover, a short explanations are required in this report to explain the gain of the output follower voltage.
-
+\newpage
 \subsubsection*{Short Explanation}
-In this circuit, the Op-amp and the NPN transistor form a \textbf{non-inverting amplifier with a current buffer}. Due to negative feedback, the Op-amp maintains the virtual short condition ($V_- = V_+ = V_{IN} = 2\text{ V}$) and automatically compensates for the transistor's base-emitter voltage drop ($V_{BE}$).
-
-The feedback voltage divider ($R_2$ and $R_1$) sets the closed-loop voltage gain to:
-\[
-    A_{CL} = 1 + \frac{R_2}{R_1} = 1 + \frac{10\text{ k}\Omega}{5\text{ k}\Omega} = 3
-\]
-
-Therefore, the output voltage across the load resistor $R_{LOAD} = 1\text{ k}\Omega$ is amplified to:
-\[
-    V_{OUT} = A_{CL} \cdot V_{IN} = 3 \times 2\text{ V} = 6\text{ V}
-\]
-
-The resulting load current is $I_{LOAD} = \frac{V_{OUT}}{R_{LOAD}} = \frac{6\text{ V}}{1\text{ k}\Omega} = 6\text{ mA}$. Instead of the Op-amp sourcing this entire current directly, the $12\text{ Vdc}$ supply provides the bulk of the load current through the transistor's collector-emitter path, while the Op-amp only supplies a small base current ($I_B \approx 63.37\ \mu\text{A}$).
+\begin{itemize}
+    \item $R_1$ and $R_2$ form an unloaded voltage divider from $V_{OUT}$ to ground:
+          \[
+              V(-) = V_{OUT} \cdot \frac{R_1}{R_1 + R_2}
+          \]
+    \item In a closed-loop configuration, $V(+) = V(-) = V_{IN}$:
+          \[
+              \implies V_{IN} = V_{OUT} \cdot \frac{R_1}{R_1 + R_2}
+          \]
+          \[
+              \implies \text{Gain} = \frac{V_{OUT}}{V_{IN}} = \frac{R_1 + R_2}{R_1} = 1 + \frac{R_2}{R_1}
+          \]
+\end{itemize}
 
 \begin{figure}[!htp]
     \centering
@@ -255,47 +176,45 @@ The resulting load current is $I_{LOAD} = \frac{V_{OUT}}{R_{LOAD}} = \frac{6\tex
 
 The simulation in Bias Point mode fully verifies the theoretical calculation: $V_{OUT} = 6.000\text{ V}$ ($A_{CL} = 3$ for $V_{IN} = 2.000\text{ V}$). The current divider between $R_1$ ($5\text{ k}\Omega$) and $R_2$ ($10\text{ k}\Omega$) draws $400.0\ \mu\text{A}$, while $R_{LOAD}$ draws $6.000\text{ mA}$, bringing the total emitter current to $6.400\text{ mA}$. The $12\text{ V}$ source provides $6.337\text{ mA}$ via the collector, while the Op-amp only needs to supply $63.37\ \mu\text{A}$ at its base output ($6.822\text{ V}$).
 
-
 \subsection{Summing Amplifier}
 
 Students are proposed to implement following schematic in PSPICE and run the simulation with R1 = 1K, R2 = 2K, R3 = 5K, Rf = 9K, Ri = 1K. There inputs are V1 = 1V, V2 = 2V and V3 = 3V. This circuit is a non inverting summing configuration using opamp.
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_5/assignment/non_inverting_summing_amplifier.png}
+    \includegraphics[width = 4in]{source/picture/bai_5/assignment/template/ex4a.png}
     \caption{Non inverse summing using OPAMP}
     \label{opamp_non_inv_sum_answer}
 \end{figure}
 
-Students are proposed to design the schematic and place the results in this report.\\
+Students are proposed to design the schematic and place the results in this report.
 
 \textbf{\textit{Your image goes here}}
 
 Your calculations go here to explain the value of $V_{OUT}$
 
 \subsubsection*{1. Non-Inverting Summing Amplifier}
-Using the ideal Op-amp rules ($I_+ = I_- = 0\text{ A}$ and $V_+ = V_-$):
 \begin{itemize}
-    \item \textbf{Step 1: Find the non-inverting input voltage ($V_+$) using KCL} \\
-          Since no current flows into the non-inverting terminal ($I_+ = 0\text{ A}$), applying KCL at the $V_+$ node gives:
+    \item Applying KCL at the non-inverting input node $V_{IN}$:
           \[
-              \frac{V_1 - V_+}{R_1} + \frac{V_2 - V_+}{R_2} + \frac{V_3 - V_+}{R_3} = 0
-          \]
-          Substitute $R_1 = 1\text{ k}\Omega$, $R_2 = 2\text{ k}\Omega$, $R_3 = 5\text{ k}\Omega$, and $V_1 = 1\text{ V}$, $V_2 = 2\text{ V}$, $V_3 = 3\text{ V}$:
-          \[
-              V_+ \left(\frac{1}{1\text{ k}\Omega} + \frac{1}{2\text{ k}\Omega} + \frac{1}{5\text{ k}\Omega}\right) = \frac{1\text{ V}}{1\text{ k}\Omega} + \frac{2\text{ V}}{2\text{ k}\Omega} + \frac{3\text{ V}}{5\text{ k}\Omega}
+              \frac{V_1 - V_{IN}}{R_1} + \frac{V_2 - V_{IN}}{R_2} + \frac{V_3 - V_{IN}}{R_3} = I_+
           \]
           \[
-              V_+ (1 + 0.5 + 0.2) = 1 + 1 + 0.6 \implies 1.7\, V_+ = 2.6 \implies V_+ = \frac{2.6}{1.7} \approx 1.529\text{ V}
+              \iff \frac{V_1}{R_1} + \frac{V_2}{R_2} + \frac{V_3}{R_3} - V_{IN}\left(\frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}\right) = 0
           \]
-    \item \textbf{Step 2: Calculate the output voltage ($V_{OUT}$)} \\
-          The feedback network ($R_f = 9\text{ k}\Omega$, $R_i = 1\text{ k}\Omega$) forms a non-inverting amplifier with closed-loop gain:
           \[
-              A_{CL} = 1 + \frac{R_f}{R_i} = 1 + \frac{9\text{ k}\Omega}{1\text{ k}\Omega} = 10
+              \implies V_{IN} = \frac{V_1/R_1 + V_2/R_2 + V_3/R_3}{1/R_1 + 1/R_2 + 1/R_3}
           \]
-          Therefore, the theoretical output voltage is:
           \[
-              V_{OUT} = A_{CL} \cdot V_+ = 10 \times \frac{2.6}{1.7} \approx 15.29\text{ V}
+              \iff V_{IN} = \frac{1/1 + 2/2 + 3/5}{1/1 + 1/2 + 1/5} = \frac{26}{17}\text{ V} \approx 1.529\text{ V}
+          \]
+    \item $R_i$ and $R_f$ form an unloaded voltage divider from $V_{OUT}$ to ground:
+          \[
+              V(-) = V_{OUT} \cdot \frac{R_i}{R_i + R_f}
+          \]
+    \item In a closed-loop configuration, $V(+) = V(-) = V_{IN} \implies V_{IN} = V_{OUT} \cdot \frac{R_i}{R_i + R_f}$:
+          \[
+              \implies V_{OUT} = \frac{R_i + R_f}{R_i} \cdot V_{IN} = \frac{1 + 9}{1} \cdot \frac{26}{17} = \frac{260}{17} \approx 15.29\text{ V}
           \]
 \end{itemize}
 
@@ -311,7 +230,7 @@ The simulation result shows $V_+ = 1.529\text{ V}$ and $V_{OUT} = 15.29\text{ V}
 The second type of the summing amplifier is proposed as follows:
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_5/assignment/inverting_summing_amplifier.png}
+    \includegraphics[width = 4in]{source/picture/bai_5/assignment/template/ex4b.png}
     \caption{Inverse summing using OPAMP}
     \label{lab05_opamp_non_inv_sum}
 \end{figure}
@@ -319,16 +238,22 @@ The second type of the summing amplifier is proposed as follows:
 Students are proposed to do the same steps above, with R1 = 1K, R2 = 2K, R3 = 10K and V1 = 1V, V2 = 5V.
 
 \subsubsection*{2. Inverting Summing Amplifier}
-Using the ideal Op-amp rules ($I_+ = I_- = 0\text{ A}$ and $V_- = V_+$):
 \begin{itemize}
-    \item Since the non-inverting terminal ($+$) is grounded, the inverting terminal ($-$) is at virtual ground ($V_- = V_+ = 0\text{ V}$).
-    \item Applying KCL at the inverting node ($-$), with $R_3 = 10\text{ k}\Omega$ as the feedback resistor:
+    \item We have $V(+) = V(-) = 0\text{ V}$.
+    \item Applying Ohm's Law to each input branch $R_1$ and $R_2$, we have:
           \[
-              \frac{V_1 - 0}{R_1} + \frac{V_2 - 0}{R_2} + \frac{V_{OUT} - 0}{R_3} = 0
+              I_1 = \frac{V_1 - V(-)}{R_1} = \frac{1 - 0}{1} = 1\text{ mA}
           \]
-    \item Solving for $V_{OUT}$:
           \[
-              V_{OUT} = -R_3 \left(\frac{V_1}{R_1} + \frac{V_2}{R_2}\right) = -10\text{ k}\Omega \left(\frac{1\text{ V}}{1\text{ k}\Omega} + \frac{5\text{ V}}{2\text{ k}\Omega}\right) = -10\,(1 + 2.5) = -35\text{ V}
+              I_2 = \frac{V_2 - V(-)}{R_2} = \frac{5 - 0}{2} = 2.5\text{ mA}
+          \]
+    \item Applying KCL at the inverting node:
+          \[
+              I_3 = I_1 + I_2 \iff I_3 = 1 + 2.5 = 3.5\text{ mA}
+          \]
+    \item The output voltage of the inverting summing amplifier is expressed as:
+          \[
+              V_{OUT} = V(-) - I_3 R_3 \iff V_{OUT} = 0 - 3.5 \cdot 10 = -35\text{ V}
           \]
 \end{itemize}
 
@@ -340,7 +265,7 @@ Using the ideal Op-amp rules ($I_+ = I_- = 0\text{ A}$ and $V_- = V_+$):
 \end{figure}
 
 By configuring the negative rail $VNEG \le -40\text{ V}$, the Op-amp operates safely in the linear region, establishing an ideal virtual ground ($V_- \approx 35.00\ \mu\text{V} \approx 0\text{ V}$). The currents entering from the two inputs are $I_{R1} = 1.000\text{ mA}$ and $I_{R2} = 2.500\text{ mA}$, summing into a total feedback current of $3.500\text{ mA}$ through $R_3$, which accurately results in $V_{OUT} = -35.00\text{ V}$.
-
+\newpage
 \subsection{Low Pass Filter}
 % https://www.allaboutcircuits.com/video-tutorials/op-amps-low-pass-and-high-pass-active-filters/
 Low pass filter is a filter which passes all frequencies from 0Hz (DC current) to upper cut-off frequency $f_H$ and rejects any signals above this frequency. A picture to demonstrate a low pass filter behavior is shown in the figure bellow:
@@ -365,7 +290,7 @@ The cut-off frequency is determined by this equation:
 \begin{equation*}
     f_H = \frac{1}{2\pi R_2 C}
 \end{equation*}
-
+\newpage
 By applying the value of $R2 = 10KOhm$ and $C=1nF$, the cut-off frequency is around $16KHz$. In order to see the results, students are proposed to run the AC Sweep simulation profile (\textbf{Linear Type, Start and Stop frequency are 1Hz and 50kHz, 200 points}), as follows:
 
 \begin{figure}[!htp]
@@ -375,7 +300,6 @@ By applying the value of $R2 = 10KOhm$ and $C=1nF$, the cut-off frequency is aro
     \label{lab05_low_filter3}
 \end{figure}
 
-\newpage
 The final results can be archived like the figure bellow:
 
 \begin{figure}[!htp]
@@ -385,7 +309,7 @@ The final results can be archived like the figure bellow:
     \label{lab05_low_filter4}
 \end{figure}
 
-\textbf{It is said that the cut-off frequency point having the gain reduced 3dB}. The gain at 0Hz is 10 (input voltage is 2V and output voltage is 20V), or $20log(10) = 20dB$, meanwhile, the gain at 16kHz is 7 (input voltage is 2V and output voltage is 14V), or $20log(7) = 16.9$. \\
+\textbf{It is said that the cut-off frequency point having the gain reduced 3dB}. The gain at 0Hz is 10 (input voltage is 2V and output voltage is 20V), or $20log(10) = 20dB$, meanwhile, the gain at 16kHz is 7 (input voltage is 2V and output voltage is 14V), or $20log(7) = 16.9$.
 
 The second type of a low pass filter, the non-inverting configuration, is presented as follows:
 
@@ -398,30 +322,17 @@ The second type of a low pass filter, the non-inverting configuration, is presen
 
 \textbf{Students are proposed to calculate the value of R and C to have the amplifier factor equal to 10 and the cut-off frequency is the same as the previous example. The simulation result with AC Sweep mode is required to plot in this report as well.}
 
-\newpage
 \subsubsection*{Calculations for Non-Inverting Low Pass Filter}
-\begin{enumerate}
-    \item \textbf{Passband Voltage Gain ($A_v = 10$):} \\
-          In this non-inverting low pass configuration, the low-frequency passband gain is determined by the feedback resistor $R_2$ and grounding resistor $R_{11}$:
+\begin{itemize}
+    \item To obtain an amplifier factor equal to 10:
           \[
-              A_v = 1 + \frac{R_2}{R_{11}} = 10 \implies \frac{R_2}{R_{11}} = 9
+              A = 1 + \frac{R}{R_{11}} \iff 10 = 1 + \frac{R}{1} \iff R = 10 - 1 = 9\text{ k}\Omega
           \]
-          Choosing $R_{11} = 1\text{ k}\Omega$, we obtain:
+    \item To maintain the same upper cut-off frequency as the inverting low-pass filter $f_H \approx 16\text{ kHz}$:
           \[
-              R_2 = 9 \times 1\text{ k}\Omega = 9\text{ k}\Omega
+              f_H = \frac{1}{2\pi R C} \implies C = \frac{1}{2\pi R f_H} = \frac{1}{2\pi \cdot 9 \cdot 10^3 \cdot 15.92 \cdot 10^3} \approx 1.11 \cdot 10^{-9}\text{ F} \approx 1.11\text{ nF}
           \]
-
-    \item \textbf{Cut-off Frequency ($f_H$):} \\
-          The upper cut-off frequency is governed by the feedback RC pair ($R_2$ and $C$):
-          \[
-              f_H = \frac{1}{2\pi R_2 C}
-          \]
-          With $R_2 = 9\text{ k}\Omega$ and $C = 1\text{ nF}$:
-          \[
-              f_H = \frac{1}{2\pi \times 9\text{ k}\Omega \times 1\text{ nF}} \approx 17.68\text{ kHz}
-          \]
-          (To get exactly $15.92\text{ kHz}$, a capacitor value of $C \approx 1.11\text{ nF}$ can be used).
-\end{enumerate}
+\end{itemize}
 
 \begin{figure}[!htp]
     \centering
@@ -438,16 +349,14 @@ The second type of a low pass filter, the non-inverting configuration, is presen
 \end{figure}
 
 The AC Sweep simulation validates the designed filter: at low frequencies ($1\text{ Hz}$ to $1\text{ kHz}$), the output voltage is $20.0\text{ V}$ (corresponding to an input of $2\text{ Vac}$ with gain $A_v = 10$). At the cut-off frequency, the gain decreases by $-3\text{ dB}$ (from $20\text{ V}$ down to $20/\sqrt{2} \approx 14.14\text{ V}$), matching the cursor readout where at $16.0\text{ kHz}$ the amplitude drops to $14.89\text{ V}$.
-
+\newpage
 \subsection{High Pass Filter}
 In contrast to the low pass filter, there is a high pass filter, which can be referred from this link:
 \begin{center}
-    \link{https://www.allaboutcircuits.com/video-tutorials/op-amps-low-pass-and-high-pass-active-filters/}
+    {\footnotesize\sloppy\link{https://www.allaboutcircuits.com/video-tutorials/op-amps-low-pass-and-high-pass-active-filters/}}
 \end{center}
 
-Students are proposed to implement a high pass filter in PSPICE and explain the behaviors of your high pass filter.
-
-\begin{figure}[!htp]
+Students are proposed to implement a high pass filter in PSPICE and explain the behaviors of your high pass filter.\begin{figure}[!htp]
     \centering
     \includegraphics[width = 4.5in]{source/picture/bai_5/high-pass-filter.png}
     \caption{Second-order Sallen--Key active high-pass filter}
@@ -455,19 +364,21 @@ Students are proposed to implement a high pass filter in PSPICE and explain the 
 \end{figure}
 
 \subsubsection*{Explanation of High-Pass Filter Behavior}
-The circuit shown in Figure~\ref{lab05_high_filter} is a \textbf{second-order (two-pole) Sallen--Key active high-pass filter} with non-inverting gain:
 \begin{itemize}
-    \item \textbf{Frequency-Selective Behavior:} Capacitors $C_1$ and $C_2$ are placed in series along the signal path to the non-inverting input ($+$). At DC ($0\text{ Hz}$) and low frequencies ($f < f_c$), the capacitive reactance $X_C = \frac{1}{2\pi f C}$ is very high, blocking the signal from reaching the Op-amp. As frequency increases above the cut-off frequency ($f > f_c$), $X_C$ decreases, allowing high-frequency signals to pass through with minimal attenuation.
-    \item \textbf{Cut-off Frequency ($f_c$) and Roll-off:} The cut-off frequency is determined by:
+    \item \textbf{Characteristic frequency:}
           \[
-              f_c = \frac{1}{2\pi \sqrt{R_1 C_1 R_2 C_2}}
+              f_0 = \frac{1}{2\pi \sqrt{R_1 R_2 C_1 C_2}} = \frac{1}{2\pi \sqrt{10 \cdot 10^3 \cdot 10 \cdot 10^3 \cdot 10^{-9} \cdot 10^{-9}}} \approx 15.92\text{ kHz}
           \]
-          Because this is a second-order filter, it provides a steeper attenuation slope of \textbf{$-40\text{ dB/decade}$} (or $+40\text{ dB/decade}$ rising toward the passband) below $f_c$, compared to $-20\text{ dB/decade}$ for a simple first-order RC filter.
-    \item \textbf{Passband Gain:} Resistors $R_3$ and $R_4$ form a non-inverting feedback network, setting the passband voltage gain to:
+    \item \textbf{Amplifier factor:}
           \[
-              A_v = 1 + \frac{R_4}{R_3}
+              A = 1 + \frac{R_4}{R_3} = 1 + \frac{5}{1} = 6
           \]
-          Additionally, resistor $R_2$ provides positive feedback to control the quality factor ($Q$) near $f_c$, while the Op-amp acts as a buffer with high input impedance and low output impedance.
+    \item \textbf{Frequency response behavior:}
+          \begin{itemize}
+              \item \textbf{Stopband ($f < f_0$):} At low frequencies, capacitors $C_1$ and $C_2$ exhibit very high capacitive reactance ($X_C = \frac{1}{2\pi f C} \to \infty$), blocking the input signal and pulling the non-inverting input to the ground. Because it is a 2nd-order filter, the output attenuates sharply at $20\log_{10}\left(\frac{1}{100}\right) = -40\text{ dB/decade}$.
+              \item \textbf{$f = f_0$:} At $f_0$, the transfer function magnitude is $\frac{A}{|3 - A|} = \frac{6}{3} = 2$, yielding an output amplitude of $V_{OUT} = 2 \cdot 2 = 4\text{ V}$.
+              \item \textbf{Passband ($f > f_0$):} At high frequencies, $C_1$ and $C_2$ act nearly as short circuits ($X_C \to 0$), passing the full $2\text{ V}_{ac}$ to the op-amp.
+          \end{itemize}
 \end{itemize}
 
 \begin{figure}[!htp]
@@ -509,6 +420,7 @@ In LTspice, this trigger is implemented as follows, with 3 voltage markers:
     \label{lab05_schmitt_trigger_schematic}
 \end{figure}
 
+\newpage
 To configure the Op-amp in LTspice, press \textbf{P} to open the \textbf{Component} panel, select the \textbf{[OpAmps]} folder, and scroll to the last page to choose \textbf{UniversalOpAmp2}. Then, wire the power supply rails as shown in the image below to limit the output voltage to $-5\text{ V} < V < 5\text{ V}$ (to adjust this limit, simply change the values of the voltage sources):
 
 \begin{figure}[H]
@@ -518,7 +430,6 @@ To configure the Op-amp in LTspice, press \textbf{P} to open the \textbf{Compone
     \label{voltage_output_limitation}
 \end{figure}
 
-\newpage
 The simulation profile in this exercise is the \textbf{Time Domain}, and is configured as follows:
 
 \begin{figure}[H]
@@ -540,31 +451,24 @@ Finally, the simulation results can be archived as follows:
 \textbf{Students are proposed to explain the signal at the output of the opamp. Why the signal is toggled at +4V and -4V.}
 
 \subsubsection*{Explanation of Output Signal}
-In this inverting Schmitt trigger circuit, the Op-amp operates in \textbf{open-loop saturation} (comparator mode) with positive feedback:
 \begin{itemize}
-    \item \textbf{Why the output toggles between $+4\text{ V}$ and $-4\text{ V}$:}
-          The Op-amp power supply rails are set to $V_{POS} = +5\text{ V}$ and
-          $V_{NEG} = -5\text{ V}$. Because a real (non-rail-to-rail) Op-amp has an
-          internal output voltage drop of roughly $1\text{ V}$ from each supply rail,
-          its positive and negative saturation levels are limited to approximately
-          $+4\text{ V}$ and $-4\text{ V}$, respectively.
-    \item \textbf{Hysteresis Behavior:}
-          Positive feedback through the resistor divider ($R_1, R_2$) creates two
-          distinct switching thresholds (upper threshold $V_{TH}$ and lower threshold
-          $V_{TL}$). When the input voltage rises above $V_{TH}$, the output snaps
-          rapidly to $-4\text{ V}$; when the input voltage falls below $V_{TL}$, the
-          output snaps back to $+4\text{ V}$. Within the hysteresis band
-          ($V_{TL} < V_{IN} < V_{TH}$), the output holds its previous state,
-          preventing false triggering from input noise.
+    \item \textbf{Positive feedback and saturation:} Positive feedback is fed back from the output to the non-inverting terminal $(+)$ through the voltage divider, forcing the op-amp output to remain at one of two supply saturation levels: $+5\text{ V}$ or $-5\text{ V}$.
+    \item \textbf{Switching occurs at $+4\text{ V}$ and $-4\text{ V}$:}
+          \[
+              V(+) = \frac{R_{23}}{R_{22} + R_{23}} V_{OUT} = 0.8 V_{OUT}
+          \]
+          \begin{itemize}
+              \item When $V_{OUT} = +5\text{ V}$, the upper threshold is $V_{UTP} = +4\text{ V} \implies$ once $V_{in}$ exceeds $+4\text{ V}$, the output toggles down to $-5\text{ V}$.
+              \item When $V_{OUT} = -5\text{ V}$, the lower threshold is $V_{LTP} = -4\text{ V} \implies$ once $V_{in}$ drops below $-4\text{ V}$, the output toggles back up to $+5\text{ V}$.
+          \end{itemize}
 \end{itemize}
-
 
 \subsection{Active Band-Pass Filter}
 An active band-pass filter passes signals within a specific frequency band (between the lower cut-off frequency $f_L$ and the upper cut-off frequency $f_H$) while attenuating frequencies outside this range. Using a single Op-amp in an inverting configuration, a first-order band-pass filter can be constructed by placing a series $RC$ high-pass network ($R_{13}, C_2$) at the inverting input and a parallel $RC$ low-pass network ($R_{14}, C_3$) in the negative feedback path, as shown in Figure~\ref{lab05_band_pass_template}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/band_pass_filter_template.png}
+    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/template/ex8.png}
     \caption{Inverting active band-pass filter template in LTspice}
     \label{lab05_band_pass_template}
 \end{figure}
@@ -619,7 +523,7 @@ A window comparator uses two Op-amps ($U_{13}$ and $U_{14}$) to detect whether a
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/window_comparator_template.png}
+    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/template/ex9.png}
     \caption{Window comparator template in LTspice}
     \label{lab05_window_comparator_template}
 \end{figure}
@@ -649,13 +553,13 @@ The Time Domain simulation (\texttt{.tran 3ms}) verifies the window detection be
     \caption{Time Domain simulation results of the window comparator ($V_{IN}$ in blue, $V_{OUT}$ in green)}
     \label{lab05_window_comparator_transient}
 \end{figure}
-
+\newpage
 \subsection{Astable Multivibrator (Square-Wave Oscillator)}
 An astable multivibrator is a free-running oscillator that continuously switches between its positive and negative saturation levels without requiring any external trigger. It combines positive feedback (Schmitt trigger via $R_{17}, R_{18}$) with an $RC$ timing network ($R_{16}, C_4$) connected to the inverting input, as shown in Figure~\ref{lab05_astable_template}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/astable_multivibrator_template.png}
+    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/template/ex10.png}
     \caption{Astable multivibrator template in LTspice}
     \label{lab05_astable_template}
 \end{figure}
@@ -694,13 +598,13 @@ Students are proposed to implement this Op-amp astable multivibrator in LTspice 
 \end{figure}
 
 The Time Domain simulation (\texttt{.tran 10m startup}) confirms self-sustained oscillation with a period of approximately $T \approx 2.2\text{ ms}$ ($f \approx 455\text{ Hz}$), matching the theoretical calculation.
-
+\newpage
 \subsection{Precision Half-Wave Rectifier (Advanced)}
 Standard diode rectifiers suffer from a forward voltage drop of approximately $0.7\text{ V}$, which causes significant distortion for small-amplitude signals. By placing a diode ($D_3$) inside the negative feedback loop of an Op-amp (a ``super diode''), the Op-amp automatically compensates for the $0.7\text{ V}$ drop, allowing accurate rectification of millivolt-level signals, as shown in Figure~\ref{lab05_precision_rectifier_template}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/precision_rectifier_template.png}
+    \includegraphics[width = 4.2in]{source/picture/bai_5/assignment/template/ex11.png}
     \caption{Precision half-wave rectifier template in LTspice}
     \label{lab05_precision_rectifier_template}
 \end{figure}
@@ -729,13 +633,13 @@ Students are proposed to implement this precision half-wave rectifier in LTspice
 \end{figure}
 
 The Time Domain simulation (\texttt{.tran 10ms}) confirms that $V_{OUT}$ accurately tracks the positive half-cycles up to $500\text{ mV}$ ($0.5\text{ V}$) with zero threshold loss, while cleanly clipping the negative half-cycles at $0\text{ V}$.
-
+\newpage
 \subsection{Differential Amplifier with Cascaded Low-Pass Filter (Advanced)}
 In analog signal conditioning, a differential input signal often requires both amplification and high-frequency noise rejection. By cascading a differential amplifier with an active low-pass filter stage (using parallel $RC$ feedback networks in both stages), the circuit achieves a second-order low-pass frequency response while preserving the differential signal.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/diff_amp_lpf_template.png}
+    \includegraphics[width = 4.5in]{source/picture/bai_5/assignment/template/ex12.png}
     \caption{Differential amplifier with cascaded low-pass filter template in LTspice}
     \label{lab05_diff_amp_lpf_template}
 \end{figure}
@@ -798,3 +702,5 @@ Run both a \textbf{Time Domain} simulation (\texttt{.tran 5ms}) and an \textbf{A
 \end{figure}
 
 The Time Domain simulation (\texttt{.tran 5ms}) confirms a clean, unclipped sinusoidal output at $1\text{ kHz}$ with a peak amplitude of approximately $3.0\text{ V}$. The AC Analysis (\texttt{.ac dec 100 10 100k}) verifies the low-frequency gain of approximately $2\text{ V/V}$ and the second-order low-pass roll-off above the cutoff frequencies ($f_{c1} \approx 795.8\text{ Hz}$ and $f_{c2} \approx 1.59\text{ kHz}$).
+
+\endgroup
