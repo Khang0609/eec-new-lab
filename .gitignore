@@ -34,7 +34,7 @@ Thumbs.db
 *.swo
 *~
 
-main.pdf
+*.pdf
 
 # Automation scripts
 script/
