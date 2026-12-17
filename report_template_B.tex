@@ -3,6 +3,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{vietnam}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\AtBeginDocument{
+    \renewcommand{\figurename}{Figure}
+    \renewcommand{\tablename}{Table}
+}
 \usepackage{mathptmx} % Times-like serif matching the template
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -93,9 +99,9 @@
 \vspace{8pt}
 
 \begin{howtobox}
-{\bfseries\color{forestgreen} How to use this template}\\[2pt]
-\small
-This report describes the \textbf{process} of the project; the new lab manual itself is submitted separately. Lines in \textbf{grey italics} are instructions -- delete them when finished. Boxes with an \textbf{orange border} mark where content goes.
+    {\bfseries\color{forestgreen} How to use this template}\\[2pt]
+    \small
+    This report describes the \textbf{process} of the project; the new lab manual itself is submitted separately. Lines in \textbf{grey italics} are instructions -- delete them when finished. Boxes with an \textbf{orange border} mark where content goes.
 \end{howtobox}
 
 \vspace{6pt}
@@ -107,21 +113,21 @@ This report describes the \textbf{process} of the project; the new lab manual it
     \setcounter{table}{5}
     \begin{tabular}{|p{6.8cm}|p{8.5cm}|}
         \hline
-        \rowcolor{navyblue} \centering\tblhead{Item} & \centering\arraybackslash\tblhead{Details} \\
+        \rowcolor{navyblue} \centering\tblhead{Item}   & \centering\arraybackslash\tblhead{Details}           \\
         \hline
-        Member 1 (Full name -- Student ID) -- labs led & Trần Nguyên Khang -- 2550299 -- Lab 4, Lab 6 \\
+        Member 1 (Full name -- Student ID) -- labs led & Trần Nguyên Khang -- 2550299 -- Lab 4, Lab 6         \\
         \hline
-        Member 2 (Full name -- Student ID) -- labs led & Nguyễn Minh Quân -- 2550338 -- Lab 3, Lab 5 \\
+        Member 2 (Full name -- Student ID) -- labs led & Nguyễn Minh Quân -- 2550338 -- Lab 3, Lab 5          \\
         \hline
         Member 3 (Full name -- Student ID) -- labs led & Nguyễn Khoa Hải Đăng -- [Student ID] -- Lab 1, Lab 2 \\
         \hline
-        Class / Group & CC01 -- Group X \\
+        Class / Group                                  & CC01 -- Group X                                      \\
         \hline
-        LTspice version / operating system & LTspice 26.1.1 / Windows 11 \\
+        LTspice version / operating system             & LTspice 26.1.1 / Windows 11                          \\
         \hline
-        Authoring tool (LaTeX/Word) & LaTeX (MiKTeX / \texttt{pdflatex}) \\
+        Authoring tool (LaTeX/Word)                    & LaTeX (MiKTeX / \texttt{pdflatex})                   \\
         \hline
-        AI tools used & Antigravity (LaTeX formatting) \\
+        AI tools used                                  & Antigravity (LaTeX formatting)                       \\
         \hline
     \end{tabular}
 \end{table}
@@ -152,17 +158,17 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Kept} & \centering\tblhead{Adapted} & \centering\tblhead{Replaced} & \centering\tblhead{Advanced} & \centering\arraybackslash\tblhead{Lead} \\
         \hline
-        Lab 1 & & & & & Nguyễn Khoa Hải Đăng \\
+        Lab 1                                       &                          &                             &                              &                              & Nguyễn Khoa Hải Đăng                    \\
         \hline
-        Lab 2 & & & & & Nguyễn Khoa Hải Đăng \\
+        Lab 2                                       &                          &                             &                              &                              & Nguyễn Khoa Hải Đăng                    \\
         \hline
-        Lab 3 & & & & & Nguyễn Minh Quân \\
+        Lab 3                                       &                          &                             &                              &                              & Nguyễn Minh Quân                        \\
         \hline
-        Lab 4 & 10 & 0 & 0 & 2 & Trần Nguyên Khang \\
+        Lab 4                                       & 10                       & 0                           & 0                            & 2                            & Trần Nguyên Khang                       \\
         \hline
-        Lab 5 & & & & & Nguyễn Minh Quân \\
+        Lab 5                                       &                          &                             &                              &                              & Nguyễn Minh Quân                        \\
         \hline
-        Lab 6 & 8 & 2 & 0 & 2 & Trần Nguyên Khang \\
+        Lab 6                                       & 8                        & 2                           & 0                            & 2                            & Trần Nguyên Khang                       \\
         \hline
     \end{tabular}
 \end{table}
@@ -236,10 +242,12 @@ This report describes the \textbf{process} of the project; the new lab manual it
     12 & Diff. Amp + LPF & \texttt{ex12.asc} & Advanced & \texttt{.tran 5ms}, \texttt{.ac dec 100 10 100k} & $<1\%$ \\ \hline
 }
 \instr{Advanced exercises: (1) Precision Half-Wave Rectifier (\texttt{ex11.asc}), (2) Differential Amplifier with Cascaded LPF (\texttt{ex12.asc}).}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 4]}
-\end{placeholderbox}
-
+\begin{figure}[!htp]
+    \centering
+    \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab4_sample-10.png}}
+    \caption{\textit{Screenshot of a Representative Exercise in Lab 4 (Voltage Follower, Page 10)}}
+\end{figure}
+\newpage
 \subsection{Lab 5}
 \labtable{Lab 5}{
     1 & & & & & \\ \hline
@@ -251,7 +259,7 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \begin{placeholderbox}
     {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 5]}
 \end{placeholderbox}
-
+\newpage
 \subsection{Lab 6}
 \labtable{Lab 6}{
     1 & Equivalent Resistance 1 & \texttt{ex1.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
@@ -268,10 +276,12 @@ This report describes the \textbf{process} of the project; the new lab manual it
     12 & BJT + Zener Regulator & \texttt{ex12.asc} & Advanced & \texttt{.op}, \texttt{.dc Vi 5 25 0.5} & $<1\%$ \\ \hline
 }
 \instr{Advanced exercises: (1) Full-Wave Bridge Rectifier (\texttt{ex11.asc}), (2) BJT + Zener Series Voltage Regulator (\texttt{ex12.asc}).}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 6]}
-\end{placeholderbox}
-
+\begin{figure}[!htp]
+    \centering
+    \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab6_sample-40.png}}
+    \caption{\textit{Screenshot of a Representative Exercise in Lab 6 (Equivalent Resistance 1, Page 40)}}
+\end{figure}
+\newpage
 \section{Non-Migratable Exercises and Proposed Equivalents}
 \begin{placeholderbox}
     {\small\itshape\bfseries\color{orangeborder} [Your group's content]}
@@ -281,21 +291,62 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \instr{Answer questions [1]--[9] from Section 9.1 of Part A.}
 
 \noindent{\small\bfseries\color{navyblue} Question [1]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{itemize}
+    \item \textbf{Licence \& Registration:} PSpice for TI requires a TI account and periodic online activation, whereas LTspice is completely freeware with no account, activation key, or node-count limit.
+    \item \textbf{Operating Systems:} PSpice for TI is Windows-only; LTspice runs natively on Windows and macOS (and on Linux via Wine).
+    \item \textbf{Model Libraries:} PSpice for TI includes TI's encrypted catalog; LTspice ships with Analog Devices / Linear Technology models and standard discrete libraries (\texttt{standard.dio}, \texttt{standard.bjt}, etc.).
+    \item \textbf{Supported Analyses \& Specification:} Both support \texttt{.op}, \texttt{.dc}, \texttt{.tran}, \texttt{.ac}, and \texttt{.step}. PSpice uses GUI Simulation Profiles, while LTspice places SPICE directives directly as text on the \texttt{.asc} schematic.
+    \item \textbf{Data Export \& External Models:} LTspice exports \texttt{.raw} waveforms, \texttt{.log} measurement tables, and supports unencrypted \texttt{.lib}/\texttt{.subckt} imports.
+    \item \textbf{Pros/Cons for the Course:} Migration eliminates licensing/offline barriers in university labs and produces lightweight \texttt{.asc} files, though TI-specific encrypted ICs (e.g., LM2596) require ADI equivalents or custom \texttt{.model} directives.
+\end{itemize}
 \noindent{\small\bfseries\color{navyblue} Question [2]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [3]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{itemize}
+    \item \textbf{Default LTspice Diode (\texttt{D}) Parameters:} With no parameters specified, LTspice uses $I_S = 10^{-14}\text{ A}$, emission coefficient $N = 1$, series resistance $R_S = 0\ \Omega$, and $BV = \infty$.
+    \item \textbf{Comparison ($V_S = 5\text{ V}$, $R = 1\text{ k}\Omega$):}
+    \begin{itemize}
+        \item \textbf{Theory ($V_D = 0.7\text{ V}$):} $I_D = \frac{5 - 0.7}{1\text{ k}\Omega} = 4.3000\text{ mA}$.
+        \item \textbf{Default \texttt{D}:} $V_D = 0.6929\text{ V}$, $I_D = 4.3071\text{ mA}$ (error $0.17\%$).
+        \item \textbf{\texttt{1N4148}:} $V_D = 0.6532\text{ V}$, $I_D = 4.3468\text{ mA}$ (error $1.09\%$).
+    \end{itemize}
+    \item \textbf{Explanation:} \texttt{1N4148} has a higher saturation current ($I_S \approx 2.52\times 10^{-9}\text{ A}$) and $N \approx 1.752$, resulting in a slightly lower forward voltage drop ($\sim 0.653\text{ V}$) at $4.3\text{ mA}$ compared to the ideal $I_S = 10^{-14}\text{ A}$ default model and the $0.7\text{ V}$ hand-calculation approximation.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{source/picture/report/q3_diode_compare_sim.png}
+    \caption{\textit{LTspice \texttt{.op} Comparison: Default Diode \texttt{D} vs. \texttt{1N4148} (\texttt{q3\_diode\_compare.asc})}}
+\end{figure}
 \noindent{\small\bfseries\color{navyblue} Question [4]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{itemize}
+    \item \textbf{Import Procedure:} (1) Place the \texttt{.lib} or \texttt{.subckt} file in the schematic folder; (2) Add \texttt{.inc <filename>.lib} on the schematic (or open the \texttt{.lib} file in LTspice, right-click the \texttt{.SUBCKT} line, and select \textit{Create Symbol}); (3) Set component \texttt{Prefix = X} and \texttt{Value} to the subcircuit name.
+    \item \textbf{Testing a TI Model:} Unencrypted PSpice \texttt{.lib} models run normally in LTspice (occasionally requiring minor syntax adjustments such as \texttt{LIMIT} or \texttt{**} vs \texttt{\^}). However, \textbf{encrypted TI models} (containing \texttt{\$CDNENCSTART}) fail to run in LTspice because they are encrypted specifically for Cadence PSpice/OrCAD and cannot be decrypted by LTspice.
+\end{itemize}
 \noindent{\small\bfseries\color{navyblue} Question [5]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [6]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [7]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{itemize}
+    \item In \texttt{.tran} analysis of the full-wave bridge rectifier ($24\text{ V}_{\text{RMS}}$, $60\text{ Hz}$, $C = 2200\ \mu\text{F}$, $R_L = 100\ \Omega$), a large maximum timestep (e.g., \texttt{5ms}) causes the solver to step over the narrow diode conduction intervals, producing jagged charging peaks and inaccurate ripple/peak-current measurements.
+    \item Reducing the maximum timestep to \texttt{10us} forces fine sampling during diode turn-on, yielding a smooth waveform and accurate peak/ripple values.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{source/picture/report/q7_coarse_plot.png}\hfill
+    \includegraphics[width=0.48\linewidth]{source/picture/report/q7_fine_plot.png}
+    \caption{\textit{Effect of Maximum Timestep on Rectifier Output: \texttt{5ms} (Left) vs. \texttt{10us} (Right)}}
+\end{figure}
 \noindent{\small\bfseries\color{navyblue} Question [8]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{itemize}
+    \item Using \texttt{.step param RL\_val list 1k 10k} together with \texttt{.meas OP V\_load FIND V(Vout)} and \texttt{.meas OP I\_zener FIND -I(D1)} on the Zener regulator circuit (\texttt{q8\_step\_meas.asc}) automates multi-load testing in a single run.
+    \item The SPICE Error Log (\texttt{q8\_step\_meas.log}) directly reports exact numerical values (e.g., \texttt{v\_load = 11.944 V}, \texttt{i\_zener = 8.336 mA} at $R_L = 1\text{ k}\Omega$), eliminating manual cursor-reading errors and speeding up theory--simulation verification.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{source/picture/report/q8_step_meas_sim.png}
+    \caption{\textit{Automated Parameter Sweep and Measurement Setup (\texttt{q8\_step\_meas.asc})}}
+\end{figure}
 \noindent{\small\bfseries\color{navyblue} Question [9]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
 
@@ -307,12 +358,12 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Author} & \centering\tblhead{Tester} & \centering\tblhead{Errors / unclear points found} & \centering\arraybackslash\tblhead{Fixed} \\
         \hline
-        Lab 1 & & & & \\ \hline
-        Lab 2 & & & & \\ \hline
-        Lab 3 & & & & \\ \hline
-        Lab 4 & & & & \\ \hline
-        Lab 5 & & & & \\ \hline
-        Lab 6 & & & & \\ \hline
+        Lab 1                                       &                            &                            &                                                   &                                          \\ \hline
+        Lab 2                                       &                            &                            &                                                   &                                          \\ \hline
+        Lab 3                                       &                            &                            &                                                   &                                          \\ \hline
+        Lab 4                                       &                            &                            &                                                   &                                          \\ \hline
+        Lab 5                                       &                            &                            &                                                   &                                          \\ \hline
+        Lab 6                                       &                            &                            &                                                   &                                          \\ \hline
     \end{tabular}
 \end{table}
 
@@ -325,11 +376,11 @@ This report describes the \textbf{process} of the project; the new lab manual it
     \caption{AI usage log}
     \begin{tabular}{|c|p{2.1cm}|p{2.5cm}|p{3.0cm}|p{3.0cm}|p{2.6cm}|}
         \hline
-        \rowcolor{navyblue} \tblhead{\#} & \centering\tblhead{Tool} & \centering\tblhead{Purpose} & \centering\tblhead{Prompt summary} & \centering\tblhead{Result obtained} & \centering\arraybackslash\tblhead{Verification method} \\
+        \rowcolor{navyblue} \tblhead{\#} & \centering\tblhead{Tool} & \centering\tblhead{Purpose} & \centering\tblhead{Prompt summary}           & \centering\tblhead{Result obtained} & \centering\arraybackslash\tblhead{Verification method} \\
         \hline
-        1 & Antigravity & Schematic \texttt{.asc} & Split \& clean Lab 4 / Midterm \texttt{.asc} & Clean grid-aligned \texttt{.asc} & Connectivity check + LTspice \\ \hline
-        2 & Antigravity & Theory & Transcribe notes \& fix warnings & Updated \texttt{bai\_5.tex} & \texttt{pdflatex} build \\ \hline
-        3 & & & & & \\ \hline
+        1                                & Antigravity              & Schematic \texttt{.asc}     & Split \& clean Lab 4 / Midterm \texttt{.asc} & Clean grid-aligned \texttt{.asc}    & Connectivity check + LTspice                           \\ \hline
+        2                                & Antigravity              & Theory                      & Transcribe notes \& fix warnings             & Updated \texttt{bai\_5.tex}         & \texttt{pdflatex} build                                \\ \hline
+        3                                &                          &                             &                                              &                                     &                                                        \\ \hline
     \end{tabular}
 \end{table}
 
@@ -341,13 +392,13 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         \rowcolor{navyblue} \centering\tblhead{Task} & \centering\tblhead{Member 1} & \centering\tblhead{Member 2} & \centering\arraybackslash\tblhead{Member 3} \\
         \hline
-        Offline installation, mapping table & & & \\ \hline
-        Lab 1, Lab 2 & & & \\ \hline
-        Lab 3, Lab 4 & & & \\ \hline
-        Lab 5, Lab 6 & & & \\ \hline
-        Solutions, \texttt{.asc} files & & & \\ \hline
-        Cross-testing, report & & & \\ \hline
-        Contribution (\%) & & & \\ \hline
+        Offline installation, mapping table          &                              &                              &                                             \\ \hline
+        Lab 1, Lab 2                                 &                              &                              &                                             \\ \hline
+        Lab 3, Lab 4                                 &                              &                              &                                             \\ \hline
+        Lab 5, Lab 6                                 &                              &                              &                                             \\ \hline
+        Solutions, \texttt{.asc} files               &                              &                              &                                             \\ \hline
+        Cross-testing, report                        &                              &                              &                                             \\ \hline
+        Contribution (\%)                            &                              &                              &                                             \\ \hline
     \end{tabular}
 \end{table}
 
