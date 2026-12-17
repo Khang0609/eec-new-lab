@@ -51,7 +51,7 @@ The simulation results confirm that \textbf{$I_{DSS} = 400\,\mu\text{A}$ ($0.4\,
 \subsection{JFET Output Characteristics (Drain curves)}
 In this simulation, more details for the I-V characteristics are obtained. Instead of varying only source $V_1$, $V_2$ is also varied in a nested DC Sweep simulation. The primary ($V_2$) and secondary ($V_1$) DC sweep sources are configured as follows:
 
-\textbf{\textit{LTspice Guide (New Technique -- Nested 2-Source DC Sweep):}} Open \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep}, configure \texttt{V2} under the \textit{1st Source} tab, then select the \textit{2nd Source} tab to step \texttt{V1} linearly from \texttt{0} to \texttt{-2} with increment \texttt{-0.1} so LTspice plots the full family of drain curves.
+\textbf{\textit{LTspice Guide (New Technique -- Nested 2-Source DC Sweep):}} Open \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep}, configure \texttt{V2} under the \textit{1st Source} tab (\texttt{0} to \texttt{6}, increment \texttt{0.1}), then select the \textit{2nd Source} tab to step \texttt{V1} linearly from \texttt{0} to \texttt{-3} with increment \texttt{-0.5} (generating \texttt{.dc V2 0 6 0.1 V1 0 -3 -0.5}) so LTspice plots the full family of drain curves.
 
 \begin{figure}[H]
     \centering

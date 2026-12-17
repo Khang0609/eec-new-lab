@@ -271,7 +271,7 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \subsection{Lab 5}
 \labtable{Lab 5}{
     1 & JFET Transfer Char. & \texttt{Sec. 2.1} & Kept & \texttt{.dc V1 -3 0 0.1} & $0\%$ \\ \hline
-    2 & JFET Output Curves & \texttt{Sec. 2.2} & Kept & \texttt{.dc V2 0 12 0.1 V1 0 -2 -0.1} & $0\%$ \\ \hline
+    2 & JFET Output Curves & \texttt{Sec. 2.2} & Kept & \texttt{.dc V2 0 6 0.1 V1 0 -3 -0.5} & $0\%$ \\ \hline
     3 & JFET Self-Bias Config. & \texttt{Sec. 2.3} & Kept & \texttt{.op} & $<0.1\%$ \\ \hline
     4 & JFET Divider Bias & \texttt{Sec. 2.4} & Kept & \texttt{.op} & $<0.8\%$ \\ \hline
     5 & D-MOSFET I-V Char. & \texttt{Sec. 2.5} & Adapted & \texttt{.dc V1 -5 0 0.1} & $0\%$ \\ \hline
@@ -369,11 +369,11 @@ Automated comparison was implemented using \texttt{.step} and \texttt{.meas} in 
 .meas OP VCE_meas PARAM V(C,E)
 .meas OP IB_meas PARAM Ib(Q1)
 \end{verbatim}
-automatically computes operating-point currents and collector--emitter voltages across gain variations without redrawing four separate schematics. Similarly, in Lab 5 Adv 5.1, eight \texttt{.meas DC ... FIND ... AT=} statements automatically extract exact $I_D$ and $R_{DS(\text{on})} = V(D)/I_D(M_1)$ at $V_{GS} \in \{3, 5, 8, 10\}\,\text{V}$ into the SPICE Output Log (\texttt{Ctrl+L}). Compared to manual cursor placement, \texttt{.step} + \texttt{.meas} eliminates cursor reading errors, prints full-precision scalars directly for percentage-error tables, and makes multi-parameter runs instantly reproducible.
+automatically computes operating-point currents and collector--emitter voltages across gain variations without redrawing four separate schematics (e.g., yielding \texttt{ic\_meas = 1.9431 mA} and \texttt{vce\_meas = 5.7756 V} at the final step $\beta = 300$). Similarly, in Lab 5 Adv 5.1, eight \texttt{.meas DC ... FIND ... AT=} statements automatically extract exact $I_D$ and $R_{DS(\text{on})} = V(D)/I_D(M_1)$ at $V_{GS} \in \{3, 5, 8, 10\}\,\text{V}$ into the SPICE Output Log (\texttt{Ctrl+L}; e.g., $I_D = 101.82\,\text{mA}$ at $3\,\text{V}$ down to $R_{DS(\text{on})} = 0.627\,\Omega$ at $10\,\text{V}$). Compared to manual cursor placement, \texttt{.step} + \texttt{.meas} eliminates cursor reading errors, prints full-precision scalars directly for percentage-error tables, and makes multi-parameter runs instantly reproducible.
 
 \noindent{\small\bfseries\color{navyblue} Question [9]}
 \par\vspace{2pt}
-Cross-testing was initiated by reviewing peer submissions between the \texttt{minh\_quan} and\linebreak \texttt{nguyen-khang} Git branches. Specifically, Nguyễn Minh Quân compiled and audited Lab 4 (\texttt{bai\_5.tex}) and Lab 6 (\texttt{mid\_term.tex}) authored by Trần Nguyên Khang, identifying build blockers (\texttt{\textbackslash usepackage\{tabvar\}}), remaining PSpice terminology in Lab 4 Ex 1--6, and missing Theory-vs-Simulation comparison tables and \texttt{.meas} directives in both labs (recorded in Table 13). Peer testing of Lab 1, Lab 2, Lab 3, and Lab 5 is scheduled prior to final submission.
+Cross-testing was conducted bidirectionally between the \texttt{minh\_quan} and \texttt{nguyen-khang} Git branches (Pull Request \#1 on GitHub). Trần Nguyên Khang reviewed Lab 3 (\texttt{bai\_3.tex}) authored by Nguyễn Minh Quân and caught five remaining legacy PSpice screenshots in Section 2 (\texttt{manual\_pic1}, \texttt{manual\_pic2}) and the optional Section 3.10 Open-Collector bonus diagrams (\texttt{lab3\_openCollector\_example}, \texttt{lab3\_externalPullUp}, \texttt{lab3\_wiredOC}); Section 2 was recaptured in LTspice 26.1.1, the three non-required bonus figures were removed, and the notation mismatches were resolved. Conversely, Nguyễn Minh Quân compiled and audited Lab 4 (\texttt{bai\_5.tex}) and Lab 6 (\texttt{mid\_term.tex}) authored by Trần Nguyên Khang, identifying build blockers (\texttt{\textbackslash usepackage\{tabvar\}}), remaining PSpice terminology in Lab 4 Ex 1--6, and missing Theory-vs-Simulation comparison tables and \texttt{.meas} directives in both labs (summarized in Table 13). Peer testing of Lab 1, Lab 2, and Lab 5 is scheduled prior to final submission.
 
 \section{Cross-Testing}
 \begin{table}[!htp]
@@ -385,7 +385,7 @@ Cross-testing was initiated by reviewing peer submissions between the \texttt{mi
         \hline
         Lab 1 & & & & \\ \hline
         Lab 2 & & & & \\ \hline
-        Lab 3 & Nguyễn Minh Quân & & & \\ \hline
+        Lab 3 & Nguyễn Minh Quân & Trần Nguyên Khang & PR \#1 review: legacy PSpice figures in Sec. 2 (\texttt{manual\_pic1/2}) and optional Sec. 3.10 Open-Collector bonus figures; minor \texttt{V\_BB}/\texttt{V\_CC} notation mismatches & Yes \\ \hline
         Lab 4 & Trần Nguyên Khang & Nguyễn Minh Quân & Text/captions in Ex 1--6 still mention \texttt{PSpice}/\texttt{Bias Point mode}; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; no baseline drawing guide; \texttt{.asc} files missing for Lab 4 & Pending \\ \hline
         Lab 5 & Nguyễn Minh Quân & & & \\ \hline
         Lab 6 & Trần Nguyên Khang & Nguyễn Minh Quân & \texttt{\textbackslash usepackage\{tabvar\}} in \texttt{main.tex} fails default \texttt{pdflatex} build; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; extra hard page breaks in \texttt{mid\_term.tex} & Pending \\ \hline
@@ -393,7 +393,7 @@ Cross-testing was initiated by reviewing peer submissions between the \texttt{mi
 \end{table}
 
 \section{Instructor Guide for the Manual}
-For \textbf{Lab 3 (BJT)} and \textbf{Lab 5 (FET)}, the manual and solution content are maintained in LaTeX under \texttt{source/content/bai\_3.tex} and \texttt{source/content/bai\_6.tex} with LTspice 26.1.1 figures stored in \texttt{source/\allowbreak picture/\allowbreak bai\_3/} and \texttt{source/\allowbreak picture/\allowbreak bai\_6/}. Both labs follow an incremental guide structure: a full baseline drawing/simulation walkthrough is introduced at the start of Lab 3, and subsequent exercises add targeted \textit{LTspice Guide} blocks only when introducing new components (\texttt{pnp}, \texttt{njf}, \texttt{nmos}, \texttt{1N4148}, \texttt{zener}) or directives (\texttt{.dc}, \texttt{.step}, \texttt{.ac}, \texttt{.tran}, \texttt{.meas}). All exercises rely strictly on built-in LTspice symbols paired with explicit on-schematic \texttt{.model} text (\texttt{QbreakN}, \texttt{QbreakP}, \texttt{JbreakN}, \texttt{MbreakND}, \texttt{MbreakN}, \texttt{EMOS\_N}) so circuits run offline without library modifications; instructors can verify automated \texttt{.meas} metrics directly via \textit{View $\to$ SPICE Output Log} (\texttt{Ctrl+L}). To produce the blank student version from the solution source, omit the derivation, comparison-table simulation columns, and discrepancy insight blocks.
+For \textbf{Lab 3 (BJT)} and \textbf{Lab 5 (FET)}, the manual and solution content are maintained in LaTeX under \texttt{source/content/bai\_3.tex} and \texttt{source/content/bai\_6.tex} with LTspice 26.1.1 figures stored in \texttt{source/\allowbreak picture/\allowbreak bai\_3/} and \texttt{source/\allowbreak picture/\allowbreak bai\_6/} (with standalone schematics organized cleanly per Part A as \texttt{Lab3/Ex01.asc}--\texttt{Adv02.asc} and \texttt{Lab5/Ex01.asc}--\texttt{Adv02.asc}). Both labs follow an incremental guide structure: a full baseline drawing/simulation walkthrough is introduced at the start of Lab 3, and subsequent exercises add targeted \textit{LTspice Guide} blocks only when introducing new components (\texttt{pnp}, \texttt{njf}, \texttt{nmos}, \texttt{1N4148}, \texttt{zener}) or directives (\texttt{.dc}, \texttt{.step}, \texttt{.ac}, \texttt{.tran}, \texttt{.meas}). All exercises rely strictly on built-in LTspice symbols paired with explicit on-schematic \texttt{.model} text (\texttt{QbreakN}, \texttt{QbreakP}, \texttt{JbreakN}, \texttt{MbreakND}, \texttt{MbreakN}, \texttt{EMOS\_N}) so circuits run offline without library modifications; instructors can verify automated \texttt{.meas} metrics directly via \textit{View $\to$ SPICE Output Log} (\texttt{Ctrl+L}). To produce the blank student version from the solution source, omit the derivation, comparison-table simulation columns, and discrepancy insight blocks.
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Add final handover ZIP folder tree and Lab 1, 2, 4, 6 deployment notes]}\end{placeholderbox}
 
 \section{AI Usage Log}
@@ -408,7 +408,7 @@ For \textbf{Lab 3 (BJT)} and \textbf{Lab 5 (FET)}, the manual and solution conte
         2 & Antigravity & Theory & Transcribe notes \& fix warnings & Updated \texttt{bai\_5.tex} & \texttt{pdflatex} build \\ \hline
         3 & Antigravity & Lab 3 \& 5 LaTeX & Transcribe handwritten solutions, format tables \& guides & Updated \texttt{bai\_3.tex}, \texttt{bai\_6.tex} & Hand-checked equations + \texttt{pdflatex} \\ \hline
         4 & Antigravity & Advanced Ex. & Design \texttt{.step}, \texttt{.ac}, \texttt{.dc}, \texttt{.tran} + \texttt{.meas} exercises & Adv 3.1--3.2 \& Adv 5.1--5.2 + discrepancy notes & Actual LTspice 26.1.1 \texttt{.log} \& waveforms \\ \hline
-        5 & Antigravity & QA \& Part B & Audit symbol names vs. schematics \& fill Lab 3/5 report & Aligned symbols across \texttt{bai\_3/6.tex} \& Part B & Image check + \texttt{pdflatex} build \\ \hline
+        5 & Antigravity & QA \& Part B & Resolve PR \#1 review, remove bonus PSpice figs, sync Part A/B & Updated Sec. 2/3.10 of \texttt{bai\_3.tex}; marked PR \#1 fixed & Image audit + \texttt{pdflatex} build \\ \hline
     \end{tabular}
 \end{table}
 
@@ -425,7 +425,7 @@ For \textbf{Lab 3 (BJT)} and \textbf{Lab 5 (FET)}, the manual and solution conte
         Lab 3, Lab 4 & Lead (Lab 4) & Lead (Lab 3: BJT) & \\ \hline
         Lab 5, Lab 6 & Lead (Lab 6) & Lead (Lab 5: FET) & \\ \hline
         Solutions, \texttt{.asc} files & Lab 4, Lab 6 & Lab 3, Lab 5 solutions \& sims & Lab 1, Lab 2 \\ \hline
-        Cross-testing, report & Lab 4, Lab 6 report & Cross-tested Lab 4 \& 6; Part B Lab 3/5 & Report \\ \hline
+        Cross-testing, report & Tested Lab 3; Lab 4, Lab 6 report & Tested Lab 4 \& 6; Part B Lab 3/5 & Report \\ \hline
         Contribution (\%) & & & \\ \hline
     \end{tabular}
 \end{table}
