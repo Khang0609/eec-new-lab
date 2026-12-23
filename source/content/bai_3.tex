@@ -46,26 +46,26 @@ Implement the following circuit in LTspice. The new component used is \textbf{Qb
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_3/manual_pic1.PNG}
-        \caption{\textit{Simple connection with transistor}}
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_manual_circuit.png}
+        \caption{\textit{Simple connection with transistor in LTspice}}
         \label{bai3_manual_1}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_3/manual_pic2.PNG}
-        \caption{\textit{Bias profile simulation results}}
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_manual_sim.png}
+        \caption{\textit{LTspice operating point (\texttt{.op}) simulation results}}
         \label{bai3_manual_2}
     \end{minipage}
 \end{figure}
 
 It is assumed that $V_{BE} = 0.7\,\text{V}$; the simulation results are explained as follows:
 \begin{itemize}
-    \item According to the Ohm's Law, $I_B = (V_{BB} - V_{BE})/R1$ = (5V - 0.7V)/10k = 0.43mA
-    \item It is assumed that the transistor is in linear (or active) mode, $I_C = \beta * I_B$ = 43mA
-    \item Finally, in order to confirm the assumption above, $V_{CE} = V_{CC} - I_C*R2$ = 10V - 43mA * 100Ohm = 5.7V
+    \item According to Ohm's Law, $I_B = (V_1 - V_{BE})/R_1 = (5\,\text{V} - 0.7\,\text{V})/10\,\text{k}\Omega = 0.43\,\text{mA}$
+    \item It is assumed that the transistor is in linear (or active) mode, $I_C = \beta \cdot I_B = 43\,\text{mA}$
+    \item Finally, in order to confirm the assumption above, $V_{CE} = V_2 - I_C \cdot R_2 = 10\,\text{V} - 43\,\text{mA} \cdot 100\,\Omega = 5.7\,\text{V}$
 \end{itemize}
 
-Since $V_{CE} > V_{CE(Sat)}$, the transistor is working in the linear mode, confirming our assumption. Moreover, the theory calculation is very close to the simulation results.
+Since $V_{CE} > V_{CE(Sat)}$, the transistor operates in the linear active mode, confirming our assumption. Moreover, the LTspice simulation ($I_B \approx 413.0\,\mu\text{A}$, $I_C \approx 41.30\,\text{mA}$, $V_{CE} \approx 5.87\,\text{V}$) closely matches the theoretical calculation.
 
 \section{Exercise and Report}
 \subsection{BJT in Saturation Mode and DC Sweep Simulation}
@@ -836,12 +836,12 @@ In Figure \ref{lab3_notGate_de}, the input pulse source $V_{IN}$ ($V_1$) switche
         \]
         \item Check $Q_1$ state:
         \[
-            V_{CE} = V_{CC} - I_C \cdot R_2 = 5 - 43 \cdot 10 = -425\,\text{V} < 0.2\,\text{V}
+            V_{CE} = V_2 - I_C \cdot R_2 = 5 - 43 \cdot 10 = -425\,\text{V} < 0.2\,\text{V}
         \]
         $\Rightarrow$ Our active-mode assumption is not correct; $Q_1$ is driven deep into the \textbf{saturation region} ($V_{CE(sat)} \approx 0\,\text{V}$).
         \item Therefore, the collector saturation current and output voltage are:
         \[
-            I_{C(sat)} = \frac{V_{CC} - V_{CE(sat)}}{R_2} \approx \frac{5 - 0}{10} = 0.5\,\text{mA}
+            I_{C(sat)} = \frac{V_2 - V_{CE(sat)}}{R_2} \approx \frac{5 - 0}{10} = 0.5\,\text{mA}
         \]
         \[
             V_{OUT} = V_{CE(sat)} \approx 0\,\text{V} \quad (\text{Logic 0 / LOW})
@@ -867,34 +867,7 @@ In Figure \ref{lab3_notGate_de}, the input pulse source $V_{IN}$ ($V_1$) switche
     \label{lab3_notGate_sim}
 \end{figure}
 
-From the transient waveform in Figure \ref{lab3_notGate_sim}, the output voltage $V(\text{n002})$ is cleanly inverted ($180^\circ$ out of phase) relative to the input pulse $V(\text{n003})$ over the $200\,\text{ms}$ simulation window ($PER = 100\,\text{ms}$, $PW = 50\,\text{ms}$): during $0\text{--}50\,\text{ms}$ and $100\text{--}150\,\text{ms}$ when $V_{IN} = 5\,\text{V}$, $Q_1$ saturates and pulls $V_{OUT}$ down to $\approx 0\,\text{V}$; during $50\text{--}100\,\text{ms}$ and $150\text{--}200\,\text{ms}$ when $V_{IN} = 0\,\text{V}$, $Q_1$ cuts off and $R_2$ pulls $V_{OUT}$ up to $5\,\text{V}$, matching the theoretical NOT-gate analysis.\bigskip\\
-
-But, wait! How large is the maximum current this NOT gate can source? Of course, it cannot exceed 5V/10kOhm. How tiny it is! So, what if we want to use it to drive an LED? Just put an additional 220 Ohm resistor in parallel with the existing 10k one. And in this case, the 10k resistor is quite useless. Therefore, in many cases, people let the collector pin of the transistor open. This design is called open-collector output, as shown in Figure \ref{lab3_openCollector_example}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=11cm]{source/picture/bai_3/lab3_openCollector_example.png}
-    \caption{Open-collector output example}
-    \label{lab3_openCollector_example}
-\end{figure}
-
-But, with this design, the input of another IC can't read the voltage of this output. Because without a pull-up resistor, the voltage $V_C$ is floating. To read this voltage, the users have to pull it up using a resistor. There advantage here is to let the users choose the value of the pull-up resistor as their desire.
-
-\begin{figure}[H]
-    \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_externalPullUp.png}
-        \caption{External pull-up resistor selected by users}
-        \label{lab3_externalPullUp}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_wiredOC.png}
-        \caption{Wired open-collector outputs}
-        \label{lab3_wiredOC}
-    \end{minipage}
-\end{figure}
+From the transient waveform in Figure \ref{lab3_notGate_sim}, the output voltage $V(\text{n002})$ is cleanly inverted ($180^\circ$ out of phase) relative to the input pulse $V(\text{n003})$ over the $200\,\text{ms}$ simulation window ($PER = 100\,\text{ms}$, $PW = 50\,\text{ms}$): during $0\text{--}50\,\text{ms}$ and $100\text{--}150\,\text{ms}$ when $V_{IN} = 5\,\text{V}$, $Q_1$ saturates and pulls $V_{OUT}$ down to $\approx 0\,\text{V}$; during $50\text{--}100\,\text{ms}$ and $150\text{--}200\,\text{ms}$ when $V_{IN} = 0\,\text{V}$, $Q_1$ cuts off and $R_2$ pulls $V_{OUT}$ up to $5\,\text{V}$, matching the theoretical NOT-gate analysis.
 
 \section{Advanced Exercises}
 

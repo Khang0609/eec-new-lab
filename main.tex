@@ -60,6 +60,18 @@
   {2ex}
   {\titlerule\vspace{1ex}\filleft}
   [\vspace{1ex}\titlerule]
+
+% Start each section on a new page, and each subsequent subsection (exercise)
+% on a new page without leaving the first subsection orphaned from its section.
+\newif\ifaftersection
+\newcommand{\sectionbreak}{\clearpage\aftersectiontrue}
+\newcommand{\subsectionbreak}{%
+  \ifaftersection
+    \aftersectionfalse
+  \else
+    \clearpage
+  \fi
+}
   
 \addbibresource{references.bib} %Imports bibliography file
 

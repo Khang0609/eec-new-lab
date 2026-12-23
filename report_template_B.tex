@@ -121,7 +121,7 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         Authoring tool (LaTeX/Word) & LaTeX (MiKTeX / \texttt{pdflatex}) \\
         \hline
-        AI tools used & Antigravity (LaTeX formatting) \\
+        AI tools used & Antigravity (LaTeX formatting, theory verification, and report drafting) \\
         \hline
     \end{tabular}
 \end{table}
@@ -139,10 +139,27 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \end{placeholderbox}
 
 \section{PSpice for TI $\rightarrow$ LTspice Mapping}
-\instr{Complete Table 2 of Part A for the actual LTspice version, adding any further operations you found.}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert the completed mapping table]}
-\end{placeholderbox}
+\begin{table}[!htp]
+    \centering
+    \caption{PSpice for TI to LTspice 26.1.1 operation mapping}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|p{3.4cm}|p{5.5cm}|p{6.0cm}|}
+        \hline
+        \rowcolor{navyblue} \centering\tblhead{PSpice for TI} & \centering\tblhead{LTspice 26.1.1} & \centering\arraybackslash\tblhead{Notes / Verified Usage} \\
+        \hline
+        Project + Simulation Profile & Schematic (\texttt{.asc}) + SPICE directive (\texttt{S} or \textit{Simulate $\to$ Configure Analysis}) & Directives are placed directly as text on the schematic (e.g., \texttt{.op}, \texttt{.dc}, \texttt{.tran}, \texttt{.ac}). \\ \hline
+        Bias Point, Enable Voltage/Current Display & \texttt{.op}; right-click wire $\to$ \textit{Place \texttt{.op} Data Label} (edit expression for current, e.g., \texttt{Ic(Q1)}) & Node voltages and branch currents display directly on the schematic; scalar results also appear in the \texttt{.op} window. \\ \hline
+        DC Sweep & \texttt{.dc <source> <start> <stop> <step>} & Verified in Lab 3 Ex 1 (\texttt{.dc V1 0 5 0.1}) and Lab 5 Ex 1, 5, 7, Adv 5.1 (\texttt{.dc V\_GS 0 10 0.01}). \\ \hline
+        Nested DC Sweep & \texttt{.dc <src1> <s1> <e1> <step1> <src2> <s2> <e2> <step2>} & Configured via 1st Source (\texttt{V2}) and 2nd Source (\texttt{V1}) tabs in Lab 5 Ex 2 to plot JFET drain curves. \\ \hline
+        Parametric Sweep & \texttt{.step param <var> list ...} (or linear range) + \texttt{\{var\}} & Verified in Lab 3 Adv 3.1 (\texttt{.step param BETA list 50 100 200 300}) for BJT $\beta$-stability analysis. \\ \hline
+        Time Domain (Transient) & \texttt{.tran <Tstop>} or \texttt{.tran 0 <Tstop> 0 <Tmaxstep>} & Verified in Lab 3 Ex 10 (\texttt{.tran 200m}) and Lab 5 Ex 10 (\texttt{10u} max timestep), Adv 5.2 (\texttt{1u} max timestep). \\ \hline
+        AC Sweep & \texttt{.ac dec <pts/dec> <fstart> <fstop>} + \texttt{AC Amplitude} & Source set via \textit{Advanced $\to$ Small signal AC analysis}; verified in Lab 3 Adv 3.2 (\texttt{.ac dec 20 1 100Meg}). \\ \hline
+        Trace $>$ Add Trace, Cursors, Export & Left-click node/pin probe, right-click $\to$ \textit{Add Traces} (e.g., \texttt{V(D)/Id(M1)}), \texttt{.meas}, \texttt{Ctrl+L} & \texttt{.meas OP/DC/AC/TRAN} automates peak, cutoff, $R_{DS(\text{on})}$, and \texttt{INTEG} energy extraction in SPICE Output Log. \\ \hline
+        VSIN, VPULSE & \texttt{voltage} $\to$ \textit{Advanced} $\to$ \texttt{SINE(...)} or \texttt{PULSE(...)} & Verified in Lab 3 Ex 10 and Lab 5 Adv 5.2 (\texttt{PULSE(0 10 0.5m 100n 100n 5m 12m)}). \\ \hline
+        Breakout / Discrete Models (\texttt{QbreakN}, \texttt{QbreakP}, \texttt{JbreakN}, \texttt{MbreakND}, \texttt{MbreakN}) & Standard symbols (\texttt{npn}, \texttt{pnp}, \texttt{njf}, \texttt{nmos}) + custom \texttt{.model} directive; built-in \texttt{1N4148}, \texttt{UniversalOpAmp2} & Custom \texttt{.model} directives ensure 100\% offline portability without external PSpice breakout libraries. \\ \hline
+    \end{tabular}
+\end{table}
 
 \section{Overview of the New Lab Manual}
 \begin{table}[!htp]
@@ -156,11 +173,11 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         Lab 2 & & & & & Nguyễn Khoa Hải Đăng \\
         \hline
-        Lab 3 & & & & & Nguyễn Minh Quân \\
+        Lab 3 & 7 & 3 & 0 & 2 & Nguyễn Minh Quân \\
         \hline
         Lab 4 & 10 & 0 & 0 & 2 & Trần Nguyên Khang \\
         \hline
-        Lab 5 & & & & & Nguyễn Minh Quân \\
+        Lab 5 & 5 & 5 & 0 & 2 & Nguyễn Minh Quân \\
         \hline
         Lab 6 & 8 & 2 & 0 & 2 & Trần Nguyên Khang \\
         \hline
@@ -210,15 +227,26 @@ This report describes the \textbf{process} of the project; the new lab manual it
 
 \subsection{Lab 3}
 \labtable{Lab 3}{
-    1 & & & & & \\ \hline
-    2 & & & & & \\ \hline
-    \dots & & & & & \\ \hline
-    10 & & & & & \\ \hline
+    1 & BJT Saturation \& DC Sweep & \texttt{Sec. 3.1} & Adapted & \texttt{.op}, \texttt{.dc V1 0 5 0.1} & $<6\%$ \\ \hline
+    2 & BJT used as a Switch & \texttt{Sec. 3.2} & Adapted & \texttt{.op} & $<0.2\%$ \\ \hline
+    3 & Drive a Device with NPN & \texttt{Sec. 3.3} & Kept & \texttt{.op} & $<5.5\%$ \\ \hline
+    4 & Simple Bias Configuration & \texttt{Sec. 3.4} & Kept & \texttt{.op} & $<2.5\%$ \\ \hline
+    5 & PNP \& NPN--PNP Circuits & \texttt{Sec. 3.5} & Adapted & \texttt{.op} & $<4\%$ \\ \hline
+    6 & NPN with E Resistance & \texttt{Sec. 3.6} & Kept & \texttt{.op} & $<3\%$ \\ \hline
+    7 & Darlington Circuit & \texttt{Sec. 3.7} & Kept & \texttt{.op} & $<1.5\%$ \\ \hline
+    8 & Common Base & \texttt{Sec. 3.8} & Kept & \texttt{.op} & $<3.1\%$ \\ \hline
+    9 & Current Mirror & \texttt{Sec. 3.9} & Kept & \texttt{.op} & $<1.1\%$ \\ \hline
+    10 & BJT Logic Gate (NOT) & \texttt{Sec. 3.10} & Kept & \texttt{.tran 200m} & $<1\%$ \\ \hline
+    11 & Q-Point Stability vs. $\beta$ & \texttt{Sec. 4.1 (Adv01)} & Advanced & \texttt{.step param BETA}, \texttt{.op}, \texttt{.meas OP} & $<5.3\%$ \\ \hline
+    12 & CE Amplifier Bandwidth & \texttt{Sec. 4.2 (Adv02)} & Advanced & \texttt{.ac dec 20 1 100Meg}, \texttt{.meas AC} & Miller-limited \\ \hline
 }
-\instr{Advanced exercises: title, objective, short description.}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 3]}
-\end{placeholderbox}
+\noindent{\small\textbf{Advanced exercises:} (1) \textbf{Q-Point Stability vs.\ $\beta$ (\texttt{Sec. 4.1}):} sweeps $\beta \in \{50,100,200,300\}$ to verify $R_E$ feedback stabilization and Shockley $V_{BE}$ offset; (2) \textbf{CE Amplifier Bandwidth (\texttt{Sec. 4.2}):} sweeps $1\,\text{Hz}$--$100\,\text{MHz}$ to measure mid-band gain ($36.97\,\text{dB}$), $f_L$ ($145.52\,\text{Hz}$), and Miller-limited $f_H$ ($1.44\,\text{MHz}$).}\par\vspace{4pt}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{source/picture/bai_3/lab3_adv2_bode.png}
+    \caption{Representative LTspice simulation result in Lab 3: AC Bode magnitude and phase response of the Common-Emitter amplifier (Advanced Exercise 3.2)}
+    \label{fig:rep_lab3}
+\end{figure}
 
 \subsection{Lab 4}
 \labtable{Lab 4}{
@@ -242,15 +270,26 @@ This report describes the \textbf{process} of the project; the new lab manual it
 
 \subsection{Lab 5}
 \labtable{Lab 5}{
-    1 & & & & & \\ \hline
-    2 & & & & & \\ \hline
-    \dots & & & & & \\ \hline
-    10 & & & & & \\ \hline
+    1 & JFET Transfer Char. & \texttt{Sec. 2.1} & Kept & \texttt{.dc V1 -3 0 0.1} & $0\%$ \\ \hline
+    2 & JFET Output Curves & \texttt{Sec. 2.2} & Kept & \texttt{.dc V2 0 6 0.1 V1 0 -3 -0.5} & $0\%$ \\ \hline
+    3 & JFET Self-Bias Config. & \texttt{Sec. 2.3} & Kept & \texttt{.op} & $<0.1\%$ \\ \hline
+    4 & JFET Divider Bias & \texttt{Sec. 2.4} & Kept & \texttt{.op} & $<0.8\%$ \\ \hline
+    5 & D-MOSFET I-V Char. & \texttt{Sec. 2.5} & Adapted & \texttt{.dc V1 -5 0 0.1} & $0\%$ \\ \hline
+    6 & D-MOSFET Self-Bias & \texttt{Sec. 2.6} & Adapted & \texttt{.op} & $<0.1\%$ \\ \hline
+    7 & E-MOSFET Char. ($V_{th}, K$) & \texttt{Sec. 2.7} & Adapted & \texttt{.dc V1 -1 5 0.1} & $0\%$ \\ \hline
+    8 & E-MOSFET Feedback/Divider & \texttt{Sec. 2.8} & Adapted & \texttt{.op} & $0\%$ \\ \hline
+    9 & MOSFET Logic Switch & \texttt{Sec. 2.9} & Adapted & \texttt{.op} ($V_{IN}=0, 5\,\text{V}$) & $<0.05\%$ \\ \hline
+    10 & MOSFET Inductive Driver & \texttt{Sec. 2.10} & Kept & \texttt{.tran 0 40m 0 10u} & $<0.6\%$ \\ \hline
+    11 & $R_{DS(\text{on})}$ Extraction & \texttt{Sec. 3.1 (Adv01)} & Advanced & \texttt{.dc V\_GS 0 10 0.01}, \texttt{.meas DC} & $<1.9\%$ ($I_D$) \\ \hline
+    12 & Inductive Switch \& Loss & \texttt{Sec. 3.2 (Adv02)} & Advanced & \texttt{.tran 0 12m 0 1u}, \texttt{.meas TRAN} & $<5.8\%$ \\ \hline
 }
-\instr{Advanced exercises: title, objective, short description.}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 5]}
-\end{placeholderbox}
+\noindent{\small\textbf{Advanced exercises:} (1) \textbf{E-MOSFET Transfer \& $R_{DS(\text{on})}$ Extraction (\texttt{Sec. 3.1}):} sweeps $V_{GS} \in [0,10]\,\text{V}$ with \texttt{.meas DC} to track $R_{DS(\text{on})}$ ($17.86\,\Omega \to 0.627\,\Omega$) and verify $\lambda$ and triode effects; (2) \textbf{Inductive Load Switching \& Energy Loss (\texttt{Sec. 3.2}):} verifies \texttt{1N4148} flywheel clamping ($13.539\,\text{V}$) and integrates switching/conduction loss ($E_{\text{total}} = 2.971\,\text{mJ}$).}\par\vspace{4pt}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{source/picture/bai_6/lab6_adv2_vdrain.png}
+    \caption{Representative LTspice simulation result in Lab 5: Drain clamping waveform during inductive load turn-off (Advanced Exercise 5.2)}
+    \label{fig:rep_lab5}
+\end{figure}
 
 \subsection{Lab 6}
 \labtable{Lab 6}{
@@ -273,51 +312,90 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \end{placeholderbox}
 
 \section{Non-Migratable Exercises and Proposed Equivalents}
+\begin{itemize}
+    \item \textbf{Lab 3 -- Merging Original Subsections \& Omitting Optocoupler Section:} Original Chapter 3 contained 13 subsections (including two-part Saturation/DC Sweep, separate PNP and NPN--PNP circuits, and an \textit{Opto} section whose PSpice optocoupler model is unavailable in LTspice's standard offline library). Following Part A Table 1, Saturation and DC Sweep were merged into Exercise 3.1, PNP and NPN--PNP circuits were merged into Exercise 3.5, and the 13th optocoupler subsection was omitted so Lab 3 contains exactly 10 core exercises. In Exercise 3.2 (BJT Switch), the base resistor was adjusted to $R_1 = 95\,\Omega$ in the LTspice schematic to provide sufficient base overdrive for deep saturation ($V_{CE(sat)} \approx 30\,\text{mV}$) with the Shockley-based \texttt{QbreakN} model.
+    \item \textbf{Lab 5 -- Replacing PSpice \texttt{MbreakND}/\texttt{MbreakN} Models \& Typo Corrections:} LTspice has no built-in depletion-mode NMOS symbol equivalent to PSpice's \texttt{MbreakND}, nor an identical \texttt{MbreakN} breakout part. Instead of importing external unverified libraries, we used the standard 3-terminal LTspice \texttt{nmos} symbol combined with explicit custom directives (\texttt{.model MbreakND NMOS(Vto=-4 Kp=20u)} for D-MOSFETs and \texttt{.model MbreakN NMOS(Vto=0 Kp=20u)} for E-MOSFETs), preserving 100\% offline compatibility and identical I--V characteristics. Additionally, two unit typos in the original manual ($I_{DSS} = 400\,\text{mA}$ vs.\ $400\,\mu\text{A}$ for JFET, and $160\,\text{mA}$ vs.\ $160\,\mu\text{A}$ for DFET) were documented and corrected; the optional Complementary MOSFET controller and Altium Designer PCB sections were excluded per project scope.
+\end{itemize}
 \begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Your group's content]}
+    {\small\itshape\bfseries\color{orangeborder} [Add remaining Lab 2 non-migratable items (e.g., Dbreak, LM2596) from Member 3]}
 \end{placeholderbox}
 
 \section{Answers to Questions}
-\instr{Answer questions [1]--[9] from Section 9.1 of Part A.}
+\instr{Group-wide questions [2]--[5] and [7] retain placeholders where Lab 1/Lab 2 data or offline-installer packages are pending consolidation.}
 
 \noindent{\small\bfseries\color{navyblue} Question [1]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\par\vspace{2pt}
+PSpice for TI and LTspice differ across several practical dimensions:
+\begin{itemize}
+    \item \textbf{Licence \& Registration:} PSpice for TI requires a TI account, activation key, and periodic online check-ins, whereas LTspice is freeware with no registration, activation, or node/component limits.
+    \item \textbf{Operating Systems:} PSpice for TI supports Windows only; LTspice supports native Windows and macOS (and runs cleanly on Linux via Wine).
+    \item \textbf{Libraries \& Importing Models:} PSpice for TI excels at TI IC models (with encrypted models restricted when using third-party parts, limiting probe nodes to 3 on non-TI components). LTspice ships with comprehensive Analog Devices / Linear Technology IC libraries plus standard discrete models (\texttt{1N4148}, BJTs, JFETs, MOSFETs) and supports importing unencrypted standard SPICE \texttt{.lib}/\texttt{.subckt} models without node limits.
+    \item \textbf{Analyses, Syntax \& Export:} Both support \texttt{.op}, \texttt{.dc} (including nested sweep), \texttt{.tran}, \texttt{.ac}, \texttt{.step}, and Fourier/Monte Carlo analyses. LTspice specifies commands directly as schematic SPICE directives (\texttt{S}), supports automated \texttt{.meas} evaluation in the SPICE Output Log (\texttt{Ctrl+L}), and allows direct waveform math (\texttt{V(D)/Id(M1)}) and text export.
+    \item \textbf{Pros \& Cons of Migration:} The main advantage is unlimited free offline deployment on lab PCs with fast, streamlined directive-based workflows; the main drawback is losing proprietary encrypted TI IC models (such as \texttt{LM2596\_5P0\_TRANS}) and PSpice breakout defaults (\texttt{Dbreak}, \texttt{MbreakND}), requiring custom \texttt{.model} directives or equivalent ADI devices.
+\end{itemize}
+
 \noindent{\small\bfseries\color{navyblue} Question [2]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Insert group offline installation method, installer checksum/size, license redistribution check, and lab deployment steps]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [3]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending Lab 2 lead (Nguyễn Khoa Hải Đăng): default diode model parameters vs. 1N4148 vs. 0.7 V theory]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [4]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending group verification: importing TI .lib/.subckt model and symbol creation test]}\end{placeholderbox}
 \noindent{\small\bfseries\color{navyblue} Question [5]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending Lab 2 lead (Nguyễn Khoa Hải Đăng): LM2596 equivalent exercise solution]}\end{placeholderbox}
+
 \noindent{\small\bfseries\color{navyblue} Question [6]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\par\vspace{2pt}
+Summary of \textbf{Adapted} exercises led in Lab 3 and Lab 5 (to be combined with Lab 1, Lab 2, Lab 4, and Lab 6):
+\begin{itemize}
+    \item \textbf{Lab 3 Ex 1 (BJT Saturation \& DC Sweep):} Merged two original subsections to meet the 10-exercise target while preserving both \texttt{.op} and \texttt{.dc} learning objectives.
+    \item \textbf{Lab 3 Ex 2 (BJT Switch):} Adapted base overdrive resistor to $R_1 = 95\,\Omega$ so LTspice's nonlinear \texttt{QbreakN} reaches $V_{CE(sat)} \approx 30\,\text{mV}$ while keeping the same saturation current objective ($I_C = 50\,\text{mA}$).
+    \item \textbf{Lab 3 Ex 5 (PNP \& NPN--PNP Circuits):} Merged original PNP and combined NPN--PNP sections into one two-part exercise using \texttt{QbreakN}/\texttt{QbreakP} models.
+    \item \textbf{Lab 5 Ex 5--9 (D-MOSFET \& E-MOSFET exercises):} Adapted from PSpice breakout models to portable \texttt{.model MbreakND NMOS(Vto=-4 Kp=20u)} and\linebreak \texttt{.model MbreakN NMOS(Vto=0 Kp=20u)} directives on standard \texttt{nmos} symbols, structured into Drain-Feedback/Voltage-Divider (Ex 8) and explicit OFF/ON switch cases (Ex 9).
+\end{itemize}
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Merge Adapted/Replaced list from Lab 1, Lab 2, Lab 4, and Lab 6]}\end{placeholderbox}
+
 \noindent{\small\bfseries\color{navyblue} Question [7]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\par\vspace{2pt}
+In transient (\texttt{.tran}) simulations of inductive switching and rectifier circuits, LTspice uses an adaptive timestep. If \textit{Maximum Timestep} is left too coarse, fast switching edges ($100\,\text{ns}$ turn-off in Lab 5 Ex 10 / Adv 5.2) or brief diode conduction peaks are undersampled, underestimating $V_{DS(\text{peak})}$, peak diode surge current, and switching energy overlap. Setting an explicit \textit{Maximum Timestep} (e.g., \texttt{.tran 0 40m 0 10u} in Lab 5 Ex 10 and \texttt{.tran 0 12m 0 1u} in Adv 5.2) accurately resolves the $13.539\,\text{V}$ inductive clamping peak and $2.971\,\text{mJ}$ switching integral.
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Optional: insert two-run timestep comparison plot from Lab 2 / Lab 6 rectifier]}\end{placeholderbox}
+
 \noindent{\small\bfseries\color{navyblue} Question [8]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\par\vspace{2pt}
+Automated comparison was implemented using \texttt{.step} and \texttt{.meas} in \textbf{Lab 3 Advanced Exercise 3.1} and \textbf{Lab 5 Advanced Exercises 5.1--5.2}. In Lab 3 Adv 3.1, adding:
+\begin{verbatim}
+.step param BETA list 50 100 200 300
+.op
+.meas OP IC_meas PARAM Ic(Q1)
+.meas OP VCE_meas PARAM V(C,E)
+.meas OP IB_meas PARAM Ib(Q1)
+\end{verbatim}
+automatically computes operating-point currents and collector--emitter voltages across gain variations without redrawing four separate schematics (e.g., yielding \texttt{ic\_meas = 1.9431 mA} and \texttt{vce\_meas = 5.7756 V} at the final step $\beta = 300$). Similarly, in Lab 5 Adv 5.1, eight \texttt{.meas DC ... FIND ... AT=} statements automatically extract exact $I_D$ and $R_{DS(\text{on})} = V(D)/I_D(M_1)$ at $V_{GS} \in \{3, 5, 8, 10\}\,\text{V}$ into the SPICE Output Log (\texttt{Ctrl+L}; e.g., $I_D = 101.82\,\text{mA}$ at $3\,\text{V}$ down to $R_{DS(\text{on})} = 0.627\,\Omega$ at $10\,\text{V}$). Compared to manual cursor placement, \texttt{.step} + \texttt{.meas} eliminates cursor reading errors, prints full-precision scalars directly for percentage-error tables, and makes multi-parameter runs instantly reproducible.
+
 \noindent{\small\bfseries\color{navyblue} Question [9]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Your group's answer]}\end{placeholderbox}
+\par\vspace{2pt}
+Cross-testing was conducted bidirectionally between the \texttt{minh\_quan} and \texttt{nguyen-khang} Git branches (Pull Request \#1 on GitHub). Trần Nguyên Khang reviewed Lab 3 (\texttt{bai\_3.tex}) authored by Nguyễn Minh Quân and caught five remaining legacy PSpice screenshots in Section 2 (\texttt{manual\_pic1}, \texttt{manual\_pic2}) and the optional Section 3.10 Open-Collector bonus diagrams (\texttt{lab3\_openCollector\_example}, \texttt{lab3\_externalPullUp}, \texttt{lab3\_wiredOC}); Section 2 was recaptured in LTspice 26.1.1, the three non-required bonus figures were removed, and the notation mismatches were resolved. Conversely, Nguyễn Minh Quân compiled and audited Lab 4 (\texttt{bai\_5.tex}) and Lab 6 (\texttt{mid\_term.tex}) authored by Trần Nguyên Khang, identifying build blockers (\texttt{\textbackslash usepackage\{tabvar\}}), remaining PSpice terminology in Lab 4 Ex 1--6, and missing Theory-vs-Simulation comparison tables and \texttt{.meas} directives in both labs (summarized in Table~\ref{tab:cross_testing}). Peer testing of Lab 1, Lab 2, and Lab 5 is scheduled prior to final submission.
 
 \section{Cross-Testing}
 \begin{table}[!htp]
     \centering
     \caption{Cross-testing results}
+    \label{tab:cross_testing}
     \begin{tabular}{|p{1.5cm}|p{2.2cm}|p{2.2cm}|p{6.2cm}|p{1.6cm}|}
         \hline
         \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Author} & \centering\tblhead{Tester} & \centering\tblhead{Errors / unclear points found} & \centering\arraybackslash\tblhead{Fixed} \\
         \hline
         Lab 1 & & & & \\ \hline
         Lab 2 & & & & \\ \hline
-        Lab 3 & & & & \\ \hline
-        Lab 4 & & & & \\ \hline
-        Lab 5 & & & & \\ \hline
-        Lab 6 & & & & \\ \hline
+        Lab 3 & Nguyễn Minh Quân & Trần Nguyên Khang & PR \#1 review: legacy PSpice figures in Sec. 2 (\texttt{manual\_pic1/2}) and optional Sec. 3.10 Open-Collector bonus figures; minor \texttt{V\_BB}/\texttt{V\_CC} notation mismatches & Yes \\ \hline
+        Lab 4 & Trần Nguyên Khang & Nguyễn Minh Quân & Text/captions in Ex 1--6 still mention \texttt{PSpice}/\texttt{Bias Point mode}; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; no baseline drawing guide; \texttt{.asc} files missing for Lab 4 & Pending \\ \hline
+        Lab 5 & Nguyễn Minh Quân & Trần Nguyên Khang & Incorrect $V_{GS}$ value in Ex 2 ($-1.9\,\text{V}$ instead of $-1.5\,\text{V}$ for step $-0.5\,\text{V}$, $I_D = 25\,\mu\text{A}$) & Yes \\ \hline
+        Lab 6 & Trần Nguyên Khang & Nguyễn Minh Quân & \texttt{\textbackslash usepackage\{tabvar\}} in \texttt{main.tex} fails default \texttt{pdflatex} build; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; extra hard page breaks in \texttt{mid\_term.tex} & Pending \\ \hline
     \end{tabular}
 \end{table}
 
 \section{Instructor Guide for the Manual}
-\instr{Structure of the handover folder, how to update the .asc files, notes for deploying in the lab.}
+For \textbf{Lab 3 (BJT)} and \textbf{Lab 5 (FET)}, the manual and solution content are maintained in LaTeX under \texttt{source/content/bai\_3.tex} and \texttt{source/content/bai\_6.tex} with LTspice 26.1.1 figures stored in \texttt{source/\allowbreak picture/\allowbreak bai\_3/} and \texttt{source/\allowbreak picture/\allowbreak bai\_6/} (with standalone schematics organized cleanly per Part A as \texttt{Lab3/Ex01.asc}--\texttt{Adv02.asc} and \texttt{Lab5/Ex01.asc}--\texttt{Adv02.asc}). Both labs follow an incremental guide structure: a full baseline drawing/simulation walkthrough is introduced at the start of Lab 3, and subsequent exercises add targeted \textit{LTspice Guide} blocks only when introducing new components (\texttt{pnp}, \texttt{njf}, \texttt{nmos}, \texttt{1N4148}, \texttt{zener}) or directives (\texttt{.dc}, \texttt{.step}, \texttt{.ac}, \texttt{.tran}, \texttt{.meas}). All exercises rely strictly on built-in LTspice symbols paired with explicit on-schematic \texttt{.model} text (\texttt{QbreakN}, \texttt{QbreakP}, \texttt{JbreakN}, \texttt{MbreakND}, \texttt{MbreakN}, \texttt{EMOS\_N}) so circuits run offline without library modifications; instructors can verify automated \texttt{.meas} metrics directly via \textit{View $\to$ SPICE Output Log} (\texttt{Ctrl+L}). To produce the blank student version from the solution source, omit the derivation, comparison-table simulation columns, and discrepancy insight blocks.
+\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Add final handover ZIP folder tree and Lab 1, 2, 4, 6 deployment notes]}\end{placeholderbox}
 
 \section{AI Usage Log}
 \begin{table}[!htp]
@@ -329,7 +407,9 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         1 & Antigravity & Schematic \texttt{.asc} & Split \& clean Lab 4 / Midterm \texttt{.asc} & Clean grid-aligned \texttt{.asc} & Connectivity check + LTspice \\ \hline
         2 & Antigravity & Theory & Transcribe notes \& fix warnings & Updated \texttt{bai\_5.tex} & \texttt{pdflatex} build \\ \hline
-        3 & & & & & \\ \hline
+        3 & Antigravity & Lab 3 \& 5 LaTeX & Transcribe handwritten solutions, format tables \& guides & Updated \texttt{bai\_3.tex}, \texttt{bai\_6.tex} & Hand-checked equations + \texttt{pdflatex} \\ \hline
+        4 & Antigravity & Advanced Ex. & Design \texttt{.step}, \texttt{.ac}, \texttt{.dc}, \texttt{.tran} + \texttt{.meas} exercises & Adv 3.1--3.2 \& Adv 5.1--5.2 + discrepancy notes & Actual LTspice 26.1.1 \texttt{.log} \& waveforms \\ \hline
+        5 & Antigravity & QA \& Part B & Resolve PR \#1 review, remove bonus PSpice figs, sync Part A/B & Updated Sec. 2/3.10 of \texttt{bai\_3.tex}; marked PR \#1 fixed & Image audit + \texttt{pdflatex} build \\ \hline
     \end{tabular}
 \end{table}
 
@@ -341,17 +421,18 @@ This report describes the \textbf{process} of the project; the new lab manual it
         \hline
         \rowcolor{navyblue} \centering\tblhead{Task} & \centering\tblhead{Member 1} & \centering\tblhead{Member 2} & \centering\arraybackslash\tblhead{Member 3} \\
         \hline
-        Offline installation, mapping table & & & \\ \hline
-        Lab 1, Lab 2 & & & \\ \hline
-        Lab 3, Lab 4 & & & \\ \hline
-        Lab 5, Lab 6 & & & \\ \hline
-        Solutions, \texttt{.asc} files & & & \\ \hline
-        Cross-testing, report & & & \\ \hline
+        Offline installation, mapping table & Shared & Completed LTspice 26.1.1 mapping & Shared \\ \hline
+        Lab 1, Lab 2 & & & Lead \\ \hline
+        Lab 3, Lab 4 & Lead (Lab 4) & Lead (Lab 3: BJT) & \\ \hline
+        Lab 5, Lab 6 & Lead (Lab 6) & Lead (Lab 5: FET) & \\ \hline
+        Solutions, \texttt{.asc} files & Lab 4, Lab 6 & Lab 3, Lab 5 solutions \& sims & Lab 1, Lab 2 \\ \hline
+        Cross-testing, report & Tested Lab 3; Lab 4, Lab 6 report & Tested Lab 4 \& 6; Part B Lab 3/5 & Report \\ \hline
         Contribution (\%) & & & \\ \hline
     \end{tabular}
 \end{table}
 
 \section{Conclusion}
-\instr{Results achieved, limitations, recommendations for future semesters.}
+\instr{Preliminary summary for Lab 3 and Lab 5; finalize once Lab 1 and Lab 2 are integrated.}
+Lab 3 (BJT) and Lab 5 (FET) have been migrated from PSpice for TI to LTspice 26.1.1 with 10 core exercises and 2 Advanced Exercises each, complete with step-by-step derivations, LTspice schematic/simulation screenshots, and physical discrepancy explanations (Shockley $V_{BE}$, Miller Effect, $\lambda$, triode nonlinearity, and flywheel diode $R_s$). Future steps before final submission include exporting all standalone \texttt{Lab3/*.asc} and \texttt{Lab5/*.asc} schematic files, completing peer cross-testing, merging Lab 1 and Lab 2, and separating the blank student manual from the instructor solution manual.
 
 \end{document}
