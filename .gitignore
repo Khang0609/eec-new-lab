@@ -38,3 +38,6 @@ Thumbs.db
 
 # Automation scripts
 script/
+
+# Local error logs
+error-logs/
