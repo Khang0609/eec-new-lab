@@ -3,6 +3,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{vietnam}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\AtBeginDocument{
+    \renewcommand{\figurename}{Figure}
+    \renewcommand{\tablename}{Table}
+}
 \usepackage{mathptmx} % Times-like serif matching the template
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -264,10 +270,12 @@ This report describes the \textbf{process} of the project; the new lab manual it
     12 & Diff. Amp + LPF & \texttt{ex12.asc} & Advanced & \texttt{.tran 5ms}, \texttt{.ac dec 100 10 100k} & $<1\%$ \\ \hline
 }
 \instr{Advanced exercises: (1) Precision Half-Wave Rectifier (\texttt{ex11.asc}), (2) Differential Amplifier with Cascaded LPF (\texttt{ex12.asc}).}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 4]}
-\end{placeholderbox}
-
+\begin{figure}[!htp]
+    \centering
+    \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab4_sample-10.png}}
+    \caption{\textit{Screenshot of a Representative Exercise in Lab 4 (Voltage Follower, Page 10)}}
+\end{figure}
+\newpage
 \subsection{Lab 5}
 \labtable{Lab 5}{
     1 & JFET Transfer Char. & \texttt{Sec. 2.1} & Kept & \texttt{.dc V1 -3 0 0.1} & $0\%$ \\ \hline
@@ -290,7 +298,7 @@ This report describes the \textbf{process} of the project; the new lab manual it
     \caption{Representative LTspice simulation result in Lab 5: Drain clamping waveform during inductive load turn-off (Advanced Exercise 5.2)}
     \label{fig:rep_lab5}
 \end{figure}
-
+\newpage
 \subsection{Lab 6}
 \labtable{Lab 6}{
     1 & Equivalent Resistance 1 & \texttt{ex1.asc} & Kept & \texttt{.op} & $0\%$ \\ \hline
@@ -307,10 +315,12 @@ This report describes the \textbf{process} of the project; the new lab manual it
     12 & BJT + Zener Regulator & \texttt{ex12.asc} & Advanced & \texttt{.op}, \texttt{.dc Vi 5 25 0.5} & $<1\%$ \\ \hline
 }
 \instr{Advanced exercises: (1) Full-Wave Bridge Rectifier (\texttt{ex11.asc}), (2) BJT + Zener Series Voltage Regulator (\texttt{ex12.asc}).}
-\begin{placeholderbox}
-    {\small\itshape\bfseries\color{orangeborder} [Insert a screenshot of a representative exercise in Lab 6]}
-\end{placeholderbox}
-
+\begin{figure}[!htp]
+    \centering
+    \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab6_sample-40.png}}
+    \caption{\textit{Screenshot of a Representative Exercise in Lab 6 (Equivalent Resistance 1, Page 40)}}
+\end{figure}
+\newpage
 \section{Non-Migratable Exercises and Proposed Equivalents}
 \begin{itemize}
     \item \textbf{Lab 3 -- Merging Original Subsections \& Omitting Optocoupler Section:} Original Chapter 3 contained 13 subsections (including two-part Saturation/DC Sweep, separate PNP and NPN--PNP circuits, and an \textit{Opto} section whose PSpice optocoupler model is unavailable in LTspice's standard offline library). Following Part A Table 1, Saturation and DC Sweep were merged into Exercise 3.1, PNP and NPN--PNP circuits were merged into Exercise 3.5, and the 13th optocoupler subsection was omitted so Lab 3 contains exactly 10 core exercises. In Exercise 3.2 (BJT Switch), the base resistor was adjusted to $R_1 = 95\,\Omega$ in the LTspice schematic to provide sufficient base overdrive for deep saturation ($V_{CE(sat)} \approx 30\,\text{mV}$) with the Shockley-based \texttt{QbreakN} model.
@@ -321,7 +331,7 @@ This report describes the \textbf{process} of the project; the new lab manual it
 \end{placeholderbox}
 
 \section{Answers to Questions}
-\instr{Group-wide questions [2]--[5] and [7] retain placeholders where Lab 1/Lab 2 data or offline-installer packages are pending consolidation.}
+\instr{Group-wide questions [2] and [5] retain placeholders where Lab 2 data or offline-installer packages are pending consolidation.}
 
 \noindent{\small\bfseries\color{navyblue} Question [1]}
 \par\vspace{2pt}
@@ -336,10 +346,30 @@ PSpice for TI and LTspice differ across several practical dimensions:
 
 \noindent{\small\bfseries\color{navyblue} Question [2]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Insert group offline installation method, installer checksum/size, license redistribution check, and lab deployment steps]}\end{placeholderbox}
+
 \noindent{\small\bfseries\color{navyblue} Question [3]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending Lab 2 lead (Nguyễn Khoa Hải Đăng): default diode model parameters vs. 1N4148 vs. 0.7 V theory]}\end{placeholderbox}
+\begin{itemize}
+    \item \textbf{Default LTspice Diode (\texttt{D}) Parameters:} With no parameters specified, LTspice uses $I_S = 10^{-14}\text{ A}$, emission coefficient $N = 1$, series resistance $R_S = 0\ \Omega$, and $BV = \infty$.
+    \item \textbf{Comparison ($V_S = 5\text{ V}$, $R = 1\text{ k}\Omega$):}
+    \begin{itemize}
+        \item \textbf{Theory ($V_D = 0.7\text{ V}$):} $I_D = \frac{5 - 0.7}{1\text{ k}\Omega} = 4.3000\text{ mA}$.
+        \item \textbf{Default \texttt{D}:} $V_D = 0.6929\text{ V}$, $I_D = 4.3071\text{ mA}$ (error $0.17\%$).
+        \item \textbf{\texttt{1N4148}:} $V_D = 0.6532\text{ V}$, $I_D = 4.3468\text{ mA}$ (error $1.09\%$).
+    \end{itemize}
+    \item \textbf{Explanation:} \texttt{1N4148} has a higher saturation current ($I_S \approx 2.52\times 10^{-9}\text{ A}$) and $N \approx 1.752$, resulting in a slightly lower forward voltage drop ($\sim 0.653\text{ V}$) at $4.3\text{ mA}$ compared to the ideal $I_S = 10^{-14}\text{ A}$ default model and the $0.7\text{ V}$ hand-calculation approximation.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{source/picture/report/q3_diode_compare_sim.png}
+    \caption{\textit{LTspice \texttt{.op} Comparison: Default Diode \texttt{D} vs. \texttt{1N4148} (\texttt{q3\_diode\_compare.asc})}}
+\end{figure}
+
 \noindent{\small\bfseries\color{navyblue} Question [4]}
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending group verification: importing TI .lib/.subckt model and symbol creation test]}\end{placeholderbox}
+\begin{itemize}
+    \item \textbf{Import Procedure:} (1) Place the \texttt{.lib} or \texttt{.subckt} file in the schematic folder; (2) Add \texttt{.inc <filename>.lib} on the schematic (or open the \texttt{.lib} file in LTspice, right-click the \texttt{.SUBCKT} line, and select \textit{Create Symbol}); (3) Set component \texttt{Prefix = X} and \texttt{Value} to the subcircuit name.
+    \item \textbf{Testing a TI Model:} Unencrypted PSpice \texttt{.lib} models run normally in LTspice (occasionally requiring minor syntax adjustments such as \texttt{LIMIT} or \texttt{**} vs \texttt{\^}). However, \textbf{encrypted TI models} (containing \texttt{\$CDNENCSTART}) fail to run in LTspice because they are encrypted specifically for Cadence PSpice/OrCAD and cannot be decrypted by LTspice.
+\end{itemize}
+
 \noindent{\small\bfseries\color{navyblue} Question [5]}
 \begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Pending Lab 2 lead (Nguyễn Khoa Hải Đăng): LM2596 equivalent exercise solution]}\end{placeholderbox}
 
@@ -356,12 +386,21 @@ Summary of \textbf{Adapted} exercises led in Lab 3 and Lab 5 (to be combined wit
 
 \noindent{\small\bfseries\color{navyblue} Question [7]}
 \par\vspace{2pt}
-In transient (\texttt{.tran}) simulations of inductive switching and rectifier circuits, LTspice uses an adaptive timestep. If \textit{Maximum Timestep} is left too coarse, fast switching edges ($100\,\text{ns}$ turn-off in Lab 5 Ex 10 / Adv 5.2) or brief diode conduction peaks are undersampled, underestimating $V_{DS(\text{peak})}$, peak diode surge current, and switching energy overlap. Setting an explicit \textit{Maximum Timestep} (e.g., \texttt{.tran 0 40m 0 10u} in Lab 5 Ex 10 and \texttt{.tran 0 12m 0 1u} in Adv 5.2) accurately resolves the $13.539\,\text{V}$ inductive clamping peak and $2.971\,\text{mJ}$ switching integral.
-\begin{placeholderbox}{\small\itshape\bfseries\color{orangeborder} [Optional: insert two-run timestep comparison plot from Lab 2 / Lab 6 rectifier]}\end{placeholderbox}
+In transient (\texttt{.tran}) simulations of inductive switching and rectifier circuits, LTspice uses an adaptive timestep:
+\begin{itemize}
+    \item \textbf{Inductive Switching (Lab 5 Ex 10 / Adv 5.2):} Setting an explicit \textit{Maximum Timestep} (e.g., \texttt{.tran 0 40m 0 10u} and \texttt{.tran 0 12m 0 1u}) accurately resolves the $100\,\text{ns}$ turn-off edge, $13.539\,\text{V}$ inductive clamping peak, and $2.971\,\text{mJ}$ switching integral.
+    \item \textbf{Full-Wave Bridge Rectifier ($24\text{ V}_{\text{RMS}}$, $60\text{ Hz}$, $C = 2200\ \mu\text{F}$, $R_L = 100\ \Omega$):} A coarse maximum timestep (\texttt{5ms}) steps over narrow diode conduction intervals, producing jagged charging peaks and inaccurate ripple measurements; reducing it to \texttt{10us} yields a smooth waveform and accurate peak/ripple values.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{source/picture/report/q7_coarse_plot.png}\hfill
+    \includegraphics[width=0.48\linewidth]{source/picture/report/q7_fine_plot.png}
+    \caption{\textit{Effect of Maximum Timestep on Rectifier Output: \texttt{5ms} (Left) vs. \texttt{10us} (Right)}}
+\end{figure}
 
 \noindent{\small\bfseries\color{navyblue} Question [8]}
 \par\vspace{2pt}
-Automated comparison was implemented using \texttt{.step} and \texttt{.meas} in \textbf{Lab 3 Advanced Exercise 3.1} and \textbf{Lab 5 Advanced Exercises 5.1--5.2}. In Lab 3 Adv 3.1, adding:
+Automated comparison was implemented using \texttt{.step} and \texttt{.meas} in \textbf{Lab 3 Advanced Exercise 3.1}, \textbf{Lab 5 Advanced Exercises 5.1--5.2}, and the \textbf{Zener Regulator test (\texttt{q8\_step\_meas.asc})}. In Lab 3 Adv 3.1, adding:
 \begin{verbatim}
 .step param BETA list 50 100 200 300
 .op
@@ -369,7 +408,12 @@ Automated comparison was implemented using \texttt{.step} and \texttt{.meas} in 
 .meas OP VCE_meas PARAM V(C,E)
 .meas OP IB_meas PARAM Ib(Q1)
 \end{verbatim}
-automatically computes operating-point currents and collector--emitter voltages across gain variations without redrawing four separate schematics (e.g., yielding \texttt{ic\_meas = 1.9431 mA} and \texttt{vce\_meas = 5.7756 V} at the final step $\beta = 300$). Similarly, in Lab 5 Adv 5.1, eight \texttt{.meas DC ... FIND ... AT=} statements automatically extract exact $I_D$ and $R_{DS(\text{on})} = V(D)/I_D(M_1)$ at $V_{GS} \in \{3, 5, 8, 10\}\,\text{V}$ into the SPICE Output Log (\texttt{Ctrl+L}; e.g., $I_D = 101.82\,\text{mA}$ at $3\,\text{V}$ down to $R_{DS(\text{on})} = 0.627\,\Omega$ at $10\,\text{V}$). Compared to manual cursor placement, \texttt{.step} + \texttt{.meas} eliminates cursor reading errors, prints full-precision scalars directly for percentage-error tables, and makes multi-parameter runs instantly reproducible.
+automatically computes operating-point currents and collector--emitter voltages across gain variations without redrawing four separate schematics (e.g., yielding \texttt{ic\_meas = 1.9431 mA} and \texttt{vce\_meas = 5.7756 V} at the final step $\beta = 300$). Similarly, in Lab 5 Adv 5.1, eight \texttt{.meas DC ... FIND ... AT=} statements extract exact $I_D$ and $R_{DS(\text{on})} = V(D)/I_D(M_1)$ at $V_{GS} \in \{3, 5, 8, 10\}\,\text{V}$ into the SPICE Output Log (\texttt{Ctrl+L}; e.g., $I_D = 101.82\,\text{mA}$ at $3\,\text{V}$ down to $R_{DS(\text{on})} = 0.627\,\Omega$ at $10\,\text{V}$). On the Zener regulator circuit (\texttt{q8\_step\_meas.asc}), \texttt{.step param RL\_val list 1k 10k} with \texttt{.meas OP V\_load FIND V(Vout)} and \texttt{.meas OP I\_zener FIND -I(D1)} automates multi-load testing in a single run (e.g., \texttt{v\_load = 11.944 V}, \texttt{i\_zener = 8.336 mA} at $R_L = 1\text{ k}\Omega$). Compared to manual cursor placement, \texttt{.step} + \texttt{.meas} eliminates cursor reading errors and makes multi-parameter runs instantly reproducible.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{source/picture/report/q8_step_meas_sim.png}
+    \caption{\textit{Automated Parameter Sweep and Measurement Setup (\texttt{q8\_step\_meas.asc})}}
+\end{figure}
 
 \noindent{\small\bfseries\color{navyblue} Question [9]}
 \par\vspace{2pt}
