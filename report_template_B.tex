@@ -373,12 +373,13 @@ automatically computes operating-point currents and collector--emitter voltages 
 
 \noindent{\small\bfseries\color{navyblue} Question [9]}
 \par\vspace{2pt}
-Cross-testing was conducted bidirectionally between the \texttt{minh\_quan} and \texttt{nguyen-khang} Git branches (Pull Request \#1 on GitHub). Trần Nguyên Khang reviewed Lab 3 (\texttt{bai\_3.tex}) authored by Nguyễn Minh Quân and caught five remaining legacy PSpice screenshots in Section 2 (\texttt{manual\_pic1}, \texttt{manual\_pic2}) and the optional Section 3.10 Open-Collector bonus diagrams (\texttt{lab3\_openCollector\_example}, \texttt{lab3\_externalPullUp}, \texttt{lab3\_wiredOC}); Section 2 was recaptured in LTspice 26.1.1, the three non-required bonus figures were removed, and the notation mismatches were resolved. Conversely, Nguyễn Minh Quân compiled and audited Lab 4 (\texttt{bai\_5.tex}) and Lab 6 (\texttt{mid\_term.tex}) authored by Trần Nguyên Khang, identifying build blockers (\texttt{\textbackslash usepackage\{tabvar\}}), remaining PSpice terminology in Lab 4 Ex 1--6, and missing Theory-vs-Simulation comparison tables and \texttt{.meas} directives in both labs (summarized in Table 13). Peer testing of Lab 1, Lab 2, and Lab 5 is scheduled prior to final submission.
+Cross-testing was conducted bidirectionally between the \texttt{minh\_quan} and \texttt{nguyen-khang} Git branches (Pull Request \#1 on GitHub). Trần Nguyên Khang reviewed Lab 3 (\texttt{bai\_3.tex}) authored by Nguyễn Minh Quân and caught five remaining legacy PSpice screenshots in Section 2 (\texttt{manual\_pic1}, \texttt{manual\_pic2}) and the optional Section 3.10 Open-Collector bonus diagrams (\texttt{lab3\_openCollector\_example}, \texttt{lab3\_externalPullUp}, \texttt{lab3\_wiredOC}); Section 2 was recaptured in LTspice 26.1.1, the three non-required bonus figures were removed, and the notation mismatches were resolved. Conversely, Nguyễn Minh Quân compiled and audited Lab 4 (\texttt{bai\_5.tex}) and Lab 6 (\texttt{mid\_term.tex}) authored by Trần Nguyên Khang, identifying build blockers (\texttt{\textbackslash usepackage\{tabvar\}}), remaining PSpice terminology in Lab 4 Ex 1--6, and missing Theory-vs-Simulation comparison tables and \texttt{.meas} directives in both labs (summarized in Table~\ref{tab:cross_testing}). Peer testing of Lab 1, Lab 2, and Lab 5 is scheduled prior to final submission.
 
 \section{Cross-Testing}
 \begin{table}[!htp]
     \centering
     \caption{Cross-testing results}
+    \label{tab:cross_testing}
     \begin{tabular}{|p{1.5cm}|p{2.2cm}|p{2.2cm}|p{6.2cm}|p{1.6cm}|}
         \hline
         \rowcolor{navyblue} \centering\tblhead{Lab} & \centering\tblhead{Author} & \centering\tblhead{Tester} & \centering\tblhead{Errors / unclear points found} & \centering\arraybackslash\tblhead{Fixed} \\
@@ -387,7 +388,7 @@ Cross-testing was conducted bidirectionally between the \texttt{minh\_quan} and 
         Lab 2 & & & & \\ \hline
         Lab 3 & Nguyễn Minh Quân & Trần Nguyên Khang & PR \#1 review: legacy PSpice figures in Sec. 2 (\texttt{manual\_pic1/2}) and optional Sec. 3.10 Open-Collector bonus figures; minor \texttt{V\_BB}/\texttt{V\_CC} notation mismatches & Yes \\ \hline
         Lab 4 & Trần Nguyên Khang & Nguyễn Minh Quân & Text/captions in Ex 1--6 still mention \texttt{PSpice}/\texttt{Bias Point mode}; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; no baseline drawing guide; \texttt{.asc} files missing for Lab 4 & Pending \\ \hline
-        Lab 5 & Nguyễn Minh Quân & & & \\ \hline
+        Lab 5 & Nguyễn Minh Quân & Trần Nguyên Khang & Incorrect $V_{GS}$ value in Ex 2 ($-1.9\,\text{V}$ instead of $-1.5\,\text{V}$ for step $-0.5\,\text{V}$, $I_D = 25\,\mu\text{A}$) & Yes \\ \hline
         Lab 6 & Trần Nguyên Khang & Nguyễn Minh Quân & \texttt{\textbackslash usepackage\{tabvar\}} in \texttt{main.tex} fails default \texttt{pdflatex} build; no Theory-vs-Sim error tables or \texttt{.step}/\texttt{.meas} in Advanced exercises; extra hard page breaks in \texttt{mid\_term.tex} & Pending \\ \hline
     \end{tabular}
 \end{table}

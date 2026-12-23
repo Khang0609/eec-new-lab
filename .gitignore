@@ -19,6 +19,7 @@
 *.snm
 *.vrb
 *.xdv
+*.synctex(busy)
 
 # LTSpice temporary files
 *.raw
@@ -32,3 +33,8 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+*.pdf
+
+# Automation scripts
+script/
