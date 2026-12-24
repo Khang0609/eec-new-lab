@@ -1,177 +1,268 @@
-\chap{First Project on PSpice}
-
+\chap{First Project on LTspice}
 \section{Introduction}
-PSpice for TI is a design and simulation environment that helps evaluate functionality of analog circuits. This full-featured, design and simulation suite uses an analog analysis engine from Cadence®. Available at no cost, PSpice for TI includes one of the largest model libraries in the industry, spanning our analog and power portfolio, as well as select analog behavioral models.\\
+LTspice is a high-performance, free SPICE circuit simulator developed by Analog Devices. Built on an enhanced SPICE simulation engine, LTspice allows engineers and students to evaluate the functionality of analog and mixed-signal circuits rapidly and accurately. Available at no cost with no node-count limitations, LTspice runs natively on Windows and macOS and requires no online account registration or activation key, making it ideal for both personal study and offline laboratory environments.\\
 
-The PSpice for TI design and simulation environment allows you to simulate complex mixed-signal designs with its built-in library. Create complete end equipment designs and prototype your solutions before you commit to layout and fabrication, reducing time to market and development cost. \\
+LTspice includes extensive built-in model libraries covering Analog Devices and Linear Technology integrated circuits, alongside standard discrete components such as resistors, capacitors, inductors, diodes, BJTs, JFETs, and MOSFETs. Through schematic capture and waveform viewing tools, users can prototype circuits, verify theoretical calculations, and analyze circuit behavior before physical implementation.\\
 
-Within the PSpice for TI design and simulation tool, you can search for TI devices, explore the portfolio, open test benches and simulate your design to further analyze the selected device. You can also run co-simulation of multiple TI devices to better represent your system.\\
+A primary purpose of this first lab is to familiarize you with the LTspice environment and establish fundamental simulation skills that will be used throughout the course. Specifically, this lab introduces DC Operating Point analysis (\texttt{.op}), parametric sweep (\texttt{.step}), and automated measurement directives (\texttt{.meas}) to verify hand calculations of linear resistive networks (including Kirchhoff's laws, equivalent resistance, Wye--Delta transformations, and dependent sources).
 
-In addition to a full library of preloaded models, you can easily access the latest technical collateral for TI devices within the PSPICE-FOR-TI tool. After you have verified that you have the correct device for your application, you can access the TI store to purchase the product. Using PSpice for TI, you have access to tools to address your simulation needs as you progress through the design cycle, from circuit exploration to design development and verification. Available at no cost, it is easy to get started.\\
-
-A primary purpose of this lab is for you to become familiar with the use of PSpice and to learn to use it to assist you in the analysis of circuits (e.g. double check the results with your exercise). The software is required to  install in your computer. Moreover, it is your responsibility to learn its use in a more detailed way since you will be using it along the course of this semester and in the future.
-The targets in the first manual are summarized as follows:
+The main objectives of Lab 1 are summarized as follows:
 \begin{itemize}
-    \item PSpice installation on Windows OS
-    \item Create a project on PSpice
-    \item Create a bias analysis profile
-    \item Run the simulation and obtain results
+    \item \item Install LTspice and set up its component libraries.
+    \item Create a new schematic file (\texttt{.asc}), place passive components, independent sources, and dependent sources (\texttt{E}, \texttt{H}), and wire a complete circuit with a ground reference.
+    \item Configure and run DC Operating Point (\texttt{.op}) analysis to obtain node voltages and branch currents directly on the schematic.
+    \item Use \texttt{.meas} and \texttt{.step} directives to automate measurements and compare simulation results against theoretical calculations.
 \end{itemize}
 \newpage
-\section{PSpice installation}
-The homepage to install this tool is located at \link{https://www.ti.com/tool/PSPICE-FOR-TI}. 
+
+\section{LTspice installation}
+\textbf{Step 1: Download the Installer.}\\
+The homepage to install this tool is located at \url{https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html}.
+
+Under the \textbf{Download LTspice} section, click \textbf{Download for Windows 10/11 $\times$64} (Version 26.1.1) to obtain the standalone installer (native installers for macOS and Windows 11 ARM64 are also available on the same page).
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic1.PNG}
-    \caption{\textit{Homepage to download PSpice}}
-    \label{bai1_pic1}
+    \includegraphics[width=5.3in]{source/picture/bai_1/pic1.PNG}
+    \caption{\textit{Homepage to download LTspice}}
+    \label{lab1_install1}
 \end{figure}
 
-By clicking on the \textbf{Download} button, the website is navigated as follows:
+\textbf{Step 2: Launch the Setup Wizard.} Double-click the downloaded installer file to start the installation wizard, then click \textbf{Next >} on the welcome screen.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic2.PNG}
-    \caption{\textit{Request information for downloading}}
-    \label{bai1_pic2}
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic2.png}
+    \caption{\textit{LTspice Setup Wizard welcome screen}}
+    \label{lab1_install2}
 \end{figure}
 
-Basically, you need to login before requesting a setup file. Please follow the manuals from the website to accomplish this process. An email with an access key will be sent to your account to activate the PSpice software.
-
-\section{Create a project on PSpice}
-\textbf{Step 1: } Launch PSpice for TI from windows start menu.
+\textbf{Step 3: Accept the License Agreement.} Read the End-User License Agreement, select \textbf{I accept the terms in the License Agreement}, and click \textbf{Next >}.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic4.PNG}
-    \caption{\textit{Create a new project on PSpice}}
-    \label{bai1_pic3}
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic3.png}
+    \caption{\textit{Accepting the End-User License Agreement}}
+    \label{lab1_install3}
 \end{figure}
 
-From menu \textbf{File}, select \textbf{New}, then select \textbf{Project}.
+\textbf{Step 4: Review Release Notes.} Review the release notes for LTspice 26.1 in the \textit{Read me file} window and click \textbf{Next >}.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic4.png}
+    \caption{\textit{Release notes in the Read me file window}}
+    \label{lab1_install4}
+\end{figure}
 
-\textbf{Step 2: } Create an empty project as follows.
 \newpage
+
+\textbf{Step 5: Choose Installation Type.} Select \textbf{Only for me (recommended)} for a personal computer (or \textbf{All users of this computer} when deploying on shared laboratory workstations with administrator privileges), then click \textbf{Next >}.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic5.PNG}
-    \caption{\textit{Provide the name, location and select a blank project}}
-    \label{bai1_pic5}
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic5.png}
+    \caption{\textit{Selecting the installation scope}}
+    \label{lab1_install5}
 \end{figure}
 
-In the second dialog, please select \textbf{Create a blank project}. An empty project is created and the next UI is displayed as follow.
+\textbf{Step 6: Select Installation Folder.} Keep the default installation directory or click \textbf{Browse...} to choose a custom path, then click \textbf{Install}.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=5.5in]{source/picture/bai_1/pic3.PNG}
-    \caption{\textit{An empty project is created on PSpice}}
-    \label{bai1_pic3}
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic6.png}
+    \caption{\textit{Confirming the installation folder}}
+    \label{lab1_install6}
+\end{figure}
+
+\newpage
+
+\textbf{Step 7: Wait for Installation.}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic7.png}
+    \caption{\textit{LTspice installation progress}}
+    \label{lab1_install7}
+\end{figure}
+
+\textbf{Step 8: Complete Setup and Component Libraries.} On the final wizard screen:
+\begin{itemize}
+    \item \textbf{Online installation:} Click \textbf{Update libraries} so LTspice downloads the latest device models and symbols.
+    \item \textbf{Offline installation (Lab computers without Internet):} Click \textbf{Run without update (not recommended)} to launch LTspice immediately using the bundled base libraries, then extract the pre-packaged offline \texttt{lib} folder into \path{%LocalAppData%\LTspice\lib}.
+\end{itemize}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3.9in]{source/picture/bai_1/pic8.png}
+    \caption{\textit{Completing the setup wizard and selecting library update option}}
+    \label{lab1_install8}
+\end{figure}
+
+\newpage
+
+\textbf{Step 9: Configure Usage Data Preference.} Upon first launch, choose whether to share anonymous diagnostic data with the LTspice team and click \textbf{OK}.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic9.png}
+    \caption{\textit{First-launch usage data preference dialog}}
+    \label{lab1_install9}
+\end{figure}
+
+\section{Create a project on LTspice}
+
+LTspice manages each circuit as a standalone schematic file with the extension \texttt{.asc}. Organizing a project in LTspice simply involves creating a schematic and saving it inside a dedicated lab folder so that all generated simulation files (\texttt{.net}, \texttt{.log}, and \texttt{.raw}) remain grouped together.
+
+\textbf{Step 1: Create a New Schematic.} From the LTspice start screen or top menu bar, click \textbf{File $\rightarrow$ New Schematic} (or press \textbf{Ctrl + N}).
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=2.8in]{source/picture/bai_1/pic10.png}
+    \caption{\textit{Selecting New Schematic from the File menu in LTspice}}
+    \label{bai_1_sch1}
+\end{figure}
+
+\textbf{Step 2: Inspect the Blank Schematic Workspace.} An empty schematic editor window (defaulted to \texttt{Draft1.asc}) opens with the circuit-drawing toolbar enabled at the top.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=6.0in]{source/picture/bai_1/pic11.png}
+    \caption{\textit{Blank schematic workspace created in LTspice}}
+    \label{bai_1_sch2}
+\end{figure}
+
+\textbf{Step 3: Save the Schematic into a Project Folder.} Before placing components, select \textbf{File $\rightarrow$ Save As...}, create a dedicated folder for the lab session (e.g., \texttt{Lab1}), and save the file with a descriptive name such as \texttt{Ex01.asc}.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=2.68in]{source/picture/bai_1/pic12.png}
+    \caption{\textit{Saving the schematic file into the folder}}
+    \label{bai_1_sch3}
 \end{figure}
 
 \section{Design a circuit}
 
-\textbf{Step 1: } Double click on the Resistor in the device list and then move the mouse to the schematic design page. This device is in the \textbf{Favourite} library in default. While moving, \textbf{press R} to rotate the device before placing it (by left-mouse click), as follow:
-
+\textbf{Step 1: Place and Rotate a Resistor.} Click the \textbf{Resistor} icon on the top toolbar (or press \textbf{R}). While moving the component on the schematic canvas, press \textbf{Ctrl + R} to rotate its orientation, left-click to place \texttt{R1}, and press \textbf{Esc} to exit placement mode.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic6.PNG}
-    \caption{\textit{Place a resistor in PSpice}}
-    \label{bai1_pic6}
+    \includegraphics[width=3.8in]{source/picture/bai_1/pic13.png}
+    \caption{\textit{Placing and rotating a resistor in LTspice}}
+    \label{bai_1_design1}
+\end{figure}
+
+\textbf{Step 2: Assign Resistance Values and Place Remaining Resistors.} Right-click on the body of \textbf{R1} to open the \textit{Resistor Properties} dialog box and enter its value in the \textbf{Resistance[$\Omega$]} field (no unit symbol is required for Ohms, while \texttt{k} denotes kilo-ohms). Click \textbf{OK} to confirm.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3.2in]{source/picture/bai_1/pic14.png}
+    \caption{\textit{Assigning the resistance value in the Resistor Properties dialog}}
+    \label{bai_1_design2}
+\end{figure}
+
+Repeat the placement process—or use the \textbf{Duplicate} tool (shortcut \textbf{Ctrl + C})—to place and configure the remaining resistors (\textbf{R2}, \textbf{R3}, and \textbf{R4}). To reposition components after placement, click \textbf{Move Mode} on the top toolbar, select the component, and left-click to place it at the desired position.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3.7in]{source/picture/bai_1/pic15.png}
+    \caption{\textit{Placing and configuring all resistors on the schematic}}
+    \label{bai_1_design3}
+\end{figure}
+
+\textbf{Step 3: Place DC Voltage Sources.} Click the \textbf{Voltage Source} icon on the top toolbar. Left-click to place \texttt{V1} and \texttt{V2} on the schematic, press \textbf{Esc}, then right-click each source to set its DC voltage value (\texttt{3} and \texttt{6}, respectively).
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.6in]{source/picture/bai_1/pic16.png}
+    \caption{\textit{Placing DC voltage sources on the schematic}}
+    \label{bai_1_design4}
+\end{figure}
+
+\textbf{Step 4: Wire the Circuit.} Click the \textbf{Wire} icon on the top toolbar. Left-click a component terminal to start a wire, move to the destination terminal, and left-click again to complete the connection.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.6in]{source/picture/bai_1/pic17.png}
+    \caption{\textit{Wiring all components in the circuit}}
+    \label{bai_1_design5}
+\end{figure}
+
+\textbf{Step 5: Place and Connect the Ground Reference.} Every SPICE simulation requires a reference node ($0\,\text{V}$). Click the \textbf{Ground} icon on the top toolbar (or press \textbf{G}), place the ground symbol below the bottom branch, and wire it to the circuit.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.6in]{source/picture/bai_1/pic18.png}
+    \caption{\textit{Adding and wiring the Ground reference to the circuit}}
+    \label{bai_1_design6}
+\end{figure}
+
+\section{Configure and Run DC Operating Point Analysis}
+
+In LTspice, simulation modes are configured using SPICE directives placed directly on the schematic.\\
+
+\textbf{Step 1: Add the \texttt{.op} SPICE Directive.} Click the \textbf{SPICE Directive} icon (\textbf{.t}) on the top toolbar to open the \textit{Edit Text on the Schematic} dialog box. Select \textbf{SPICE directive}, type \texttt{.op} in the text field, click \textbf{OK}, and left-click below the circuit to place the directive.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic19.png}
+    \caption{\textit{Adding the \texttt{.op} SPICE directive on the schematic}}
+    \label{bai_1_sim1}
 \end{figure}
 
 \newpage
-\textbf{Step 2: } Double click on the value of the resistor, which is 1k in default, in order to change its resistance.
-
+\textbf{Step 2: Run the Simulation.} Click the \textbf{Run} button (the green play icon on the top toolbar) to execute the DC operating point analysis.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_1/pic7.PNG}
-    \caption{\textit{Assign the resistance}}
-    \label{bai1_pic7}
+    \includegraphics[width=5.4in]{source/picture/bai_1/pic20.png}
+    \caption{\textit{Running the DC operating point simulation in LTspice}}
+    \label{bai_1_sim2}
 \end{figure}
 
-If the resistance is Ohm, no unit is required in the \textbf{Value} field. Repeat the first 2 steps to finalize all resistors in the circuit.
-
+\textbf{Step 3: Inspect the Operating Point Text Output.} A text window titled \textit{Operating Point} automatically pops up, listing all node voltages (\texttt{V(n001)}, \texttt{V(n002)}, etc.) and branch currents through every component (\texttt{I(R1)}, \texttt{I(V1)}, etc.).
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_1/pic8.PNG}
-    \caption{\textit{Place other resistors in PSpice}}
-    \label{bai1_pic8}
+    \includegraphics[width=4.0in]{source/picture/bai_1/pic21.png}
+    \caption{\textit{DC operating point simulation results window}}
+    \label{bai_1_sim3}
 \end{figure}
 
-Some hot keys including \textbf{Ctrl + C} and \textbf{Ctrl + V} can be used to copy an old device.\\
-
-\textbf{Step 3: } In order to place a voltage supple, find the component named \textbf{VDC} (DC Voltage Source) in the favourite list, or filter it on the search area. Double click on the voltage supply and change to a desired value. The result after this step is expected as figure bellow.
-
+\textbf{Step 4: Display Node Voltages on the Schematic.} Close the text window. Right-click on any wire segment and select \textbf{Place .op Data Label}, then left-click to attach the voltage readout directly onto the wire. Repeat this step for all nodes of interest.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic9.PNG}
-    \caption{\textit{Place the power supply using VDC component}}
-    \label{bai1_pic9}
+    \includegraphics[width=4.6in]{source/picture/bai_1/pic22.png}
+    \caption{\textit{Displaying node voltages directly on the schematic using \texttt{.op Data Label}}}
+    \label{bai_1_sim4}
 \end{figure}
 
-\textbf{Step 4: } Wire all components by selecting the Wire command on the right panel (hot key is W).
-
-\begin{figure}[!htp]
-    \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic10.PNG}
-    \caption{\textit{Wire the whole circuit}}
-    \label{bai1_pic10}
-\end{figure}
-
-By clicking a start point and an end point, a wire is placed. In order to delete, select the wire and press \textbf{Delete}. The picture of the circuit after this step is depicted as follow.
 \newpage
+
+\textbf{Step 5: Display Branch Currents on the Schematic.} By default, a \texttt{.op Data Label} evaluates \texttt{\$}, which represents the voltage of the attached wire. To display a branch current instead, right-click the placed voltage label to open the \textit{Displayed Data} dialog, replace \texttt{\$} with the desired current expression (for example, \texttt{I(R2)}), and click \textbf{OK}.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic12.PNG}
-    \caption{\textit{Finish all wire in the circuit}}
-    \label{bai1_pic12}
+    \includegraphics[width=3.8in]{source/picture/bai_1/pic23.png}
+    \caption{\textit{Editing the \texttt{.op Data Label} expression to display branch current \texttt{I(R2)}}}
+    \label{bai_1_sim5}
 \end{figure}
 
-\textbf{Step 5: } Place a Ground symbol. This step is very important to analyze the voltage in a circuit as a reference voltage (0V) is required. The ground symbol is available on the right panel of the software.
+The label immediately updates to show the current through \textbf{R2} (\texttt{2.7272727mA}).
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=5in]{source/picture/bai_1/pic11.PNG}
-    \caption{\textit{Add a ground symbol to the circuit}}
-    \label{bai1_pic11}
+    \includegraphics[width=4.6in]{source/picture/bai_1/pic24.png}
+    \caption{\textit{Schematic displaying both node voltages and branch current in LTspice}}
+    \label{bai_1_sim6}
 \end{figure}
 
-Wiring the ground to a point in the circuit, the final result should be like the figure bellow.
+While \texttt{.op Data Labels} display direct node voltages and branch currents on the schematic, the \texttt{.meas} directive is used when you need LTspice to automatically calculate derived quantities—such as dissipated power, equivalent resistance, or percentage error—directly from the simulation results.\\
 
-\begin{figure}[!htp]
-    \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic13.PNG}
-    \caption{\textit{A ground point is added to the circuit}}
-    \label{bai1_pic13}
-\end{figure}
+\textbf{Step 1: Assign a Name to Node \texttt{A} using \textit{Label Net}.} By default, LTspice assigns generic internal names (\texttt{n001}, \texttt{n002}, etc.) to circuit nodes. To reference the central node reliably, press N (or select \textbf{Edit $\rightarrow$ Label Net}), type \texttt{A} in the \textit{Net Name} dialog, and click \textbf{OK}. Place the label's attachment square directly onto the central top wire so the label appears in black text anchored to the wire.\\
 
-\section{Create a simulation profile}
-Before the simulation is started, a simulation profile (or the simulation configuration) is required. From menu \textbf{PSpice}, select \textbf{New Simulation Profile} as follow:
-\begin{figure}[!htp]
-    \centering
-    \includegraphics[width=5.5in]{source/picture/bai_1/pic14.PNG}
-    \caption{\textit{Create a simulation profile}}
-    \label{bai1_pic14}
-\end{figure}
-
-When the simulation setting dialog is appeared, please select the \textbf{Bias Point} for analysis type. 
-\begin{figure}[!htp]
-    \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic15.PNG}
-    \caption{\textit{Select Bias Point simulation}}
-    \label{bai1_pic15}
-\end{figure}
-
-In PSpice, the bias point analysis calculates the node voltages and currents through the devices in the circuit. Bias point analysis also takes into account any voltage sources applied to the circuit and any initial conditions set on devices or nodes in the circuit. \\
-
-Finally, click on menu \textbf{PSpice} to select \textbf{Run}, or press \textbf{F11} to start the simulation. The simulation results are displayed directly on the circuit as follow:
+\textbf{Step 2: Add the \texttt{.meas} Directive to Calculate $P_{R1}$.} Click the \textbf{SPICE Directive} icon (\textbf{.t}) on the top toolbar to open the \textit{Edit Text on the Schematic} dialog box. Select \textbf{SPICE directive}, and enter the following statement:
+\begin{verbatim}
+.meas OP P_R1 PARAM V(A)*I(R1)
+\end{verbatim}
+Click \textbf{OK} and place the directive text in an open area near \texttt{.op}.
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_1/pic16.PNG}
-    \caption{\textit{Volate and Current in the whole circuit}}
-    \label{bai1_pic16}
+    \includegraphics[width=5.0in]{source/picture/bai_1/pic25.png}
+    \caption{\textit{Labeling node \texttt{A} and adding the \texttt{.meas} SPICE directive on the schematic}}
+    \label{bai_1_sim7}
 \end{figure}
 
-In order to display simulation results, go to menu \textbf{PSpice}, select \textbf{Bias Point} and enable the information you need. Students are also proposed to double check their solutions with the simulation results.
+\textbf{Step 3: Run the Simulation.} Click \textbf{Run} on the toolbar to execute the operating-point analysis and evaluate the \texttt{.meas} expression.\\
 
-\def\answer{1}
+\textbf{Step 4: View the Result in the \textit{SPICE Error Log}.} Because \texttt{.meas} outputs do not appear on the schematic canvas, press \textbf{Ctrl+L} (or select \textbf{View $\rightarrow$ SPICE Error Log}) and scroll to the bottom of the log window to read the calculated power.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3.8in]{source/picture/bai_1/pic26.png}
+    \caption{\textit{Reading the calculated power $P_{R1}$ in the \textit{SPICE Error Log}}}
+    \label{bai_1_sim8}
+\end{figure}
+
+\newpage
+
 \section{Exercise and Report}
 In this section, students are proposed to work in some circuit analysis, mostly based on resistors. Some explanations are required and will be considered as a part of the report. Note that the calculation subsection expects to see formulas and equations rather than only the results.
 
@@ -180,97 +271,229 @@ Given the following circuit. Calculate the value of the voltage $v_0$ and the cu
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 7cm]{source/picture/bai_1/Bai1_de.png}
+    \includegraphics[width = 8cm]{source/picture/bai_1/Bai1_de.png}
     \caption{Find the voltage and the current in the given circuit using KVL}
     \label{lab1_ex1_de}
 \end{figure}
 
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
 
-According to the: \dotfill\bigskip\\
-We have the first equation: \dotfill\bigskip(1)\\
-According to the: \dotfill\bigskip\\
-We have the second equation: \dotfill\bigskip(2)\\
-From (1) and (2) we have:\bigskip\\
-$v_0 = $ \dotfill\bigskip\\
-$i = $ \dotfill\bigskip\\
+\setcounter{equation}{0}
+Applying Ohm's Law for the $6\Omega$ resistor, we have:
+\begin{equation}
+    v_0 = -6i \label{eq:lab1_ex1_1}
+\end{equation}
+According to Kirchhoff's Voltage Law (KVL) for the whole circuit, we have:
+\begin{equation}
+    4i + 2v_0 - 4 - v_0 - 12 = 0 \Rightarrow 4i + v_0 = 16 \label{eq:lab1_ex1_2}
+\end{equation}
+From \eqref{eq:lab1_ex1_1} and \eqref{eq:lab1_ex1_2} we have:
+\[
+    \begin{cases}
+        4i + v_0 = 16 \\
+        6i + v_0 = 0
+    \end{cases}
+\]
+Solving the above system of equations, we have:
+\[
+    v_0 = 48\text{V}, \quad i = -8\text{A}
+\]
 
 \subsubsection{Simulation}
 
-\textbf{\textit{Tips:}}\\
-To get the Voltage Controlled Voltage Source (VCVS) from the PSpice, under the \textit{\textbf{Place}} menu, find \textbf{\textit{PSpice Component > Source > Controlled Sources > VCVS}}.
+\textbf{\textit{Tips:}} To place a Voltage Controlled Voltage Source (VCVS) in LTspice, click the \textbf{Component} icon on the top toolbar, type \texttt{e} in the search box, and click \textbf{OK}.
+\begin{itemize}
+    \item \textbf{Output terminals (right side):} The circle with \texttt{+} and \texttt{-} symbols acts as the dependent voltage source ($2v_0$) and is wired directly into the main circuit loop.
+    \item \textbf{Control terminals (left side):} The two pins on the left sense the controlling voltage $v_0$ (top pin is \texttt{+}, bottom pin is \texttt{-}). Connect these two pins in parallel across the $6\,\Omega$ resistor according to the polarity of $v_0$.
+    \item \textbf{Voltage gain:} Right-click the \texttt{e} symbol and set \textbf{Value} to \texttt{2} to represent $2v_0$.
+\end{itemize}
 
-A circuit used for the simulation in this exercise maybe like this:
+A circuit used for the simulation in this exercise may be constructed as follows:
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 10cm]{source/picture/bai_1/Bai1_ps.png}
-    \caption{A circuit containing a Voltage Controlled Voltage Source in PSpice}
-    \label{ab1_ex1_ps}
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_1_exp.png}
+    \caption{A circuit containing a Voltage Controlled Voltage Source in LTspice}
+    \label{lab1_ex1_ps}
 \end{figure}
 
 \textit{\textbf{Simulation result (image):}}
-\newpage
-
-\subsection{Exercise 2}
-Given the following circuit, students rearrange the circuit to clarify its serial and/or parallel topology. Then, apply the knowledge you've learned to find the equivalent resistance value between two circuit terminals A and F. Finally, perform the simulation to check if the current through the whole circuit is correctly calculated.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 10cm]{source/picture/bai_1/Bai2_de.png}
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_1.png}
+    \caption{The DC operating point simulation result of Exercise 1}
+    \label{lab1_ex_1}
+\end{figure}
+\newpage
+
+\subsection{Exercise 2}
+Given the following circuit. Rearrange the circuit to clearly show the series and parallel connections of resistors, calculate the equivalent resistance $R_{AF}$ between terminals A and F, and determine the current $I_{AB}$ flowing from the $12\text{V}$ source. Then, simulate the circuit in LTspice to verify your results.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/Bai2_de.png}
     \caption{Find the equivalent resistance value between terminals A and F}
     \label{lab1_ex2_de}
 \end{figure}
 
 \subsubsection{Rearrange the circuit}
-\textit{Insert the rearranged circuit here. Don't forget the resistance values and the nodes' names.}
-\newpage
+\textit{Insert the rearranged circuit here. Don't forget to put the resistor values as well as the name of terminals on the new circuit. All terminals from A to F should be highlighted.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_2.png}
+    \caption{Rearranged circuit of Exercise 2 in LTspice}
+    \label{lab1_ex2_ps}
+\end{figure}
 
 \subsubsection{Calculation}
 \textit{\textbf{Convention:}}\\
-\textit{The equivalent resistance between the two terminals A and B of a circuit segment containing only R1, R2, R3, and R4 may be named $R_{AB\_1234}$.}\\
-\\
+\textit{The equivalent resistance between the two terminals A and B of a circuit segment containing only R1, R2, R3, and R4 may be named $R_{AB\_1234}$.}
+
+\medskip
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
-\\
-$R_{CD\_3456} = $\dotfill\bigskip\\
-$R_{BE} = $\dotfill\bigskip\\
-$R_{AF} = $\dotfill\bigskip\\
-$I_{AB} = $\dotfill\bigskip\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+Resistors $R_3, R_4, R_5$ are in series and they are parallel with $R_6$, we have:
+\[
+    R_{CD\_3456} = \frac{R_6 \times (R_3 + R_4 + R_5)}{R_6 + (R_3 + R_4 + R_5)} = \frac{4 \times (4 + 5 + 3)}{4 + (4 + 5 + 3)} = \frac{4 \times 12}{16} = 3\,\Omega
+\]
+Resistor $R_7$ is in parallel with the series combination of $R_2$ and $R_{CD\_3456}$, we have:
+\[
+    R_{BE} = \frac{R_7 \times (R_2 + R_{CD\_3456})}{R_7 + (R_2 + R_{CD\_3456})} = \frac{6 \times (3 + 3)}{6 + (3 + 3)} = \frac{6 \times 6}{12} = 3\,\Omega
+\]
+The total equivalent resistance between terminals A and F is the series combination of $R_1$, $R_{BE}$, and $R_8$:
+\[
+    R_{AF} = R_1 + R_{BE} + R_8 = 2 + 3 + 1 = 6\,\Omega
+\]
+Using Ohm's Law to calculate $I_{AB}$ flowing from the $12\text{V}$ source:
+\[
+    I_{AB} = \frac{V_1}{R_{AF}} = \frac{12}{6} = 2\,\text{A}
+\]
 
 \subsubsection{Simulation}
 \textit{\textbf{Simulation result (image):}}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_2_1.png}
+    \caption{The DC operating point simulation result of Exercise 2 in LTspice}
+    \label{lab1_ex_2_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/ex_2_1a.png}
+    \caption{SPICE Output Log of Exercise 2 in LTspice}
+    \label{lab1_ex_2_1a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_2_2.png}
+    \caption{The DC operating point simulation result of the rearranged circuit in Exercise 2}
+    \label{lab1_ex_2_2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/ex_2_2b.png}
+    \caption{SPICE Output Log of the rearranged circuit in Exercise 2}
+    \label{lab1_ex_2_2b}
+\end{figure}
 
 \subsection{Exercise 3}
 Given the following circuit, students rearrange the circuit to clarify its serial and/or parallel topology. Next, apply the knowledge you've learned to find the equivalent resistance value between two circuit terminals A and F, the voltage values at A, B, C, D, and E. Finally, perform the simulation to check your calculation.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 11cm]{source/picture/bai_1/LAB1_EX3_de.png}
+    \includegraphics[width = 12cm]{source/picture/bai_1/LAB1_EX3_de.png}
     \caption{Find the whole-circuit equivalent resistance and the voltages at A, B, C, D, and E}
     \label{lab1_ex3_de}
 \end{figure}
 
+\textbf{\textit{Tips:}}\\
+To place an independent DC current source (\textbf{I1}) in LTspice, click the \textbf{Component} icon on the top toolbar, type \texttt{current} in the search box, and click \textbf{OK}.
+
 \subsubsection{Rearrange the circuit}
 \textit{Insert the rearranged circuit here. Don't forget the resistance values and the nodes' names.}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_3.png}
+    \caption{Rearranged circuit of Exercise 3 in LTspice}
+    \label{lab1_ex3_ps}
+\end{figure}
 
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
-\\
-$R_{AF} =$ \dotfill\bigskip\\
-$V_A = $ \dotfill\bigskip\\
-$V_B = $ \dotfill\bigskip\\
-$V_C = $ \dotfill\bigskip\\
-$V_D = $ \dotfill\bigskip\\
-$V_E = $ \dotfill\bigskip\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+Since $R_4$ and $R_5$ are in series and they are parallel with $R_9$, we have:
+\[
+    R_{DE} = \frac{R_9 \times (R_4 + R_5)}{R_9 + (R_4 + R_5)} = \frac{6 \times (1 + 2)}{6 + (1 + 2)} = 2\,\text{k}\Omega
+\]
+Since $R_3$ and $R_{DE}$ are in series and they are parallel with $R_6$, we have:
+\[
+    R_{CE} = \frac{R_6 \times (R_3 + R_{DE})}{R_6 + (R_3 + R_{DE})} = \frac{6 \times (10 + 2)}{6 + (10 + 2)} = 4\,\text{k}\Omega
+\]
+Since $R_2$ and $R_{CE}$ are in series and they are parallel with $R_{10}$, we have:
+\[
+    R_{BE} = \frac{R_{10} \times (R_2 + R_{CE})}{R_{10} + (R_2 + R_{CE})} = \frac{6 \times (2 + 4)}{6 + (2 + 4)} = 3\,\text{k}\Omega
+\]
+Since $R_7$ and $R_{BE}$ are in series and they are parallel with $R_8$, we have:
+\[
+    R_{BF} = \frac{R_8 \times (R_7 + R_{BE})}{R_8 + (R_7 + R_{BE})} = \frac{4 \times (9 + 3)}{4 + (9 + 3)} = 3\,\text{k}\Omega
+\]
+Since $R_1$ and $R_{BF}$ are in series, the total equivalent resistance between terminals A and F is:
+\[
+    R_{AF} = R_1 + R_{BF} = 2 + 3 = 5\,\text{k}\Omega
+\]
+Given the current source $I_1 = 18\,\text{mA}$, the voltage at node A (assuming $V_F = 0\,\text{V}$) is:
+\[
+    V_A = I_1 \times R_{AF} = 0.018 \times 5000 = 90\,\text{V}
+\]
+The voltage at node B is $V_A$ minus the voltage drop across resistor $R_1$:
+\[
+    V_B = V_A - I_1 R_1 = 90 - (0.018 \times 2000) = 54\,\text{V}
+\]
+The branch containing $R_{BE}$ and $R_7$ is in parallel with $R_8$, meaning the voltage across this entire branch is $V_B$. We can find $V_E$ (the voltage across $R_7$) using the voltage divider rule:
+\[
+    V_E = V_F + V_B \times \frac{R_7}{R_{BE} + R_7} = 0 + 54 \times \frac{9000}{3000 + 9000} = 40.5\,\text{V}
+\]
+Applying the voltage divider rule again for the sub-branch from B to E (which consists of $R_2$ and $R_{CE}$). The voltage difference is $V_B - V_E$, and we add $V_E$ to get the voltage at node C:
+\[
+    V_C = V_E + (V_B - V_E) \times \frac{R_{CE}}{R_2 + R_{CE}} = 40.5 + 13.5 \times \frac{4000}{2000 + 4000} = 49.5\,\text{V}
+\]
+Similarly, for the sub-branch from C to E (consisting of $R_3$ and $R_{DE}$), the voltage difference is $V_C - V_E$:
+\[
+    V_D = V_E + (V_C - V_E) \times \frac{R_{DE}}{R_3 + R_{DE}} = 40.5 + 9 \times \frac{2000}{10000 + 2000} = 42\,\text{V}
+\]
 
 \subsubsection{Simulation}
+
 \textit{\textbf{Simulation result (image):}}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 13cm]{source/picture/bai_1/ex_3_1.png}
+    \caption{The DC operating point simulation result of the original circuit in Exercise 3}
+    \label{lab1_ex_3_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/ex_3_1a.png}
+    \caption{SPICE Output Log of the original circuit in Exercise 3}
+    \label{lab1_ex_3_1a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/ex_3_2.png}
+    \caption{The DC operating point simulation result of the rearranged circuit in Exercise 3}
+    \label{lab1_ex_3_2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/ex_3_2b.png}
+    \caption{SPICE Output Log of the rearranged circuit in Exercise 3}
+    \label{lab1_ex_3_2b}
+\end{figure}
 
 \subsection{Exercise 4}
 Given the following circuit, find $I_1$, $I_2$, $I_3$, $V_a$, and $V_b$. Present your calculation steps and check them out by performing the simulation.
@@ -284,18 +507,47 @@ Given the following circuit, find $I_1$, $I_2$, $I_3$, $V_a$, and $V_b$. Present
 
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
-\\
-The whole circuit equivalent resistance: $R_{eq} =$ \dotfill\medskip\\
-$I_1 =$\dotfill\bigskip\\
-$I_2 =$\dotfill\bigskip\\
-$I_3 =$\dotfill\bigskip\\
-$V_a =$\dotfill\bigskip\\
-$V_b =$\dotfill\bigskip\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+The two $3\,\text{k}\Omega$ resistors on the right are in series, and their combination is in parallel with the $6\,\text{k}\Omega$ resistor. This entire parallel combination is in series with the $9\,\text{k}\Omega$ resistor:
+\[
+    R_{eq} = 9000 + \frac{6000 \times (3000 + 3000)}{6000 + (3000 + 3000)} = 9000 + \frac{6000 \times 6000}{6000 + 6000} = 12000\,\Omega = 12\,\text{k}\Omega
+\]
+Using Ohm's Law with the voltage source, we have:
+\[
+    I_1 = \frac{12}{R_{eq}} = \frac{12}{12000} = 0.001\,\text{A} = 1\,\text{mA}
+\]
+Using Ohm's Law with the voltage $V_a$ applied across $6\,\text{k}\Omega$ resistor:
+\[
+    I_2 = \frac{V_a}{6000} = \frac{3}{6000} = 0.0005\,\text{A} = 0.5\,\text{mA}
+\]
+Using KCL for the node that connects three resistors $9\,\text{k}\Omega$, $6\,\text{k}\Omega$ and $3\,\text{k}\Omega$ at the top of the circuit, we have:
+\[
+    I_3 = I_1 - I_2 = 0.001 - 0.0005 = 0.0005\,\text{A} = 0.5\,\text{mA}
+\]
+$V_a$ is the voltage across the parallel branch, which equals the total voltage minus the voltage drop across the $9\,\text{k}\Omega$ resistor:
+\[
+    V_a = 12 - (I_1 \times 9000) = 12 - (0.001 \times 9000) = 3\,\text{V}
+\]
+$V_b$ is the voltage drop across the rightmost $3\,\text{k}\Omega$ resistor caused by current $I_3$:
+\[
+    V_b = I_3 \times 3000 = 0.0005 \times 3000 = 1.5\,\text{V}
+\]
 
 \subsubsection{Simulation}
 \textit{\textbf{Simulation result (image):}}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 12cm]{source/picture/bai_1/ex_4_1.png}
+    \caption{The DC operating point simulation result of Exercise 4 in LTspice}
+    \label{lab1_ex_4_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_4_2.png}
+    \caption{SPICE Output Log of Exercise 4 in LTspice}
+    \label{lab1_ex_4_2}
+\end{figure}
 
 \subsection{Exercise 5}
 Given the network as shown below:
@@ -308,111 +560,257 @@ Given the network as shown below:
 \end{figure}
 
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
 
 \begin{enumerate}[label=\alph*.]
-    \item Find the required value for the resistor R.\bigskip\\
-    $R = $\dotfill\medskip
-    \item Use Table 2.1 in the lecture slide to select a standard 10\% tolerance resistor for R. R in the circuit may be a single resistor or a combination of many resistors as long as these resistors are meet the standard values and are available in the market.\bigskip\\
-    \\
-    The selected resistor:\dotfill
-    \dotfill\bigskip\par\mbox{}\dotfill
-    \item Using the resistor selected in (b), determine the voltage across the 3.9k resistor.\bigskip\\
-    The value of $V_1$ according to the selected resistor R:\dotfill
-    \dotfill\bigskip\par\mbox{}\dotfill
-    \item Calculate the percent error in the voltage V1, if the standard resistor selected in (b) is used.\\
-    \dotfill\par\mbox{}\dotfill
-    \item Determine the power rating for this standard component.\bigskip\\
-    $P_R =$\dotfill\
+    \item Find the required value for the resistor R.
+
+    Applying the voltage divider rule for the $3.9\,\text{k}\Omega$ resistor with $V = 24\,\text{V}$ and $V_1 = 5\,\text{V}$, we have:
+    \[
+        V_1 = V \cdot \frac{3.9\,\text{k}\Omega}{R + 3.9\,\text{k}\Omega} \Rightarrow 5 = 24 \cdot \frac{3.9\,\text{k}\Omega}{R + 3.9\,\text{k}\Omega}
+    \]
+    Solving for $R$:
+    \[
+        5(R + 3.9\,\text{k}\Omega) = 93.6\,\text{k}\Omega \Rightarrow 5R = 74.1\,\text{k}\Omega \Rightarrow R = \frac{74.1}{5}\,\text{k}\Omega = 14.82\,\text{k}\Omega
+    \]
+
+    \item Use Table 2.1 in the lecture slide to select a standard 10\% tolerance resistor for R. R in the circuit may be a single resistor or a combination of many resistors as long as these resistors are meet the standard values and are available in the market.
+
+    From the standard 10\% tolerance resistor series, the closest standard single resistor value to $14.82\,\text{k}\Omega$ is:
+    \[
+        R = 15\,\text{k}\Omega
+    \]
+
+    \item Using the resistor selected in (b), determine the voltage across the 3.9k resistor.
+
+    Applying the voltage divider rule with $R = 15\,\text{k}\Omega$, the actual voltage $V'_1$ across the $3.9\,\text{k}\Omega$ resistor is:
+    \[
+        V'_1 = V \cdot \frac{3.9\,\text{k}\Omega}{3.9\,\text{k}\Omega + R} = 24 \cdot \frac{3.9}{3.9 + 15} = \frac{104}{21}\,\text{V} \approx 4.952\,\text{V}
+    \]
+
+    \item Calculate the percent error in the voltage V1, if the standard resistor selected in (b) is used.
+
+    The percent error between the desired theoretical value ($V_1 = 5\,\text{V}$) and the actual value ($V'_1 = \frac{104}{21}\,\text{V}$) is:
+    \[
+        \text{Percent error} = \left| \frac{V_1 - V'_1}{V_1} \right| \times 100\% = \left| \frac{5 - \frac{104}{21}}{5} \right| \times 100\% = \frac{1}{105} \times 100\% \approx 0.95\%
+    \]
+
+    \item Determine the power rating for this standard component.
+
+    The voltage drop across the selected resistor $R = 15\,\text{k}\Omega$ is:
+    \[
+        V_R = V - V'_1 = 24 - \frac{104}{21} = \frac{400}{21}\,\text{V} \approx 19.048\,\text{V}
+    \]
+    The power dissipated by $R = 15\,\text{k}\Omega$ is:
+    \[
+        P_R = \frac{V_R^2}{R} = \frac{\left(\frac{400}{21}\right)^2}{15000} = \frac{32}{1323}\,\text{W} \approx 0.0242\,\text{W} = 24.19\,\text{mW}
+    \]
+    Since $P_R = 24.19\,\text{mW}$ is well below $0.125\,\text{W}$, a standard $\frac{1}{8}\,\text{W}$ ($0.125\,\text{W}$) or $\frac{1}{4}\,\text{W}$ ($0.25\,\text{W}$) resistor rating is suitable.
 \end{enumerate}
 
 \subsubsection{Simulation}
+
 \textit{\textbf{Simulation result (image):}}
-\newpage
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 8cm]{source/picture/bai_1/ex_5_1.png}
+    \caption{The DC operating point simulation result of Exercise 5 in LTspice}
+    \label{lab1_ex_5_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 11cm]{source/picture/bai_1/ex_5_2.png}
+    \caption{SPICE Output Log of Exercise 5 in LTspice}
+    \label{lab1_ex_5_2}
+\end{figure}
 
 \subsection{Exercise 6}
 Given the following circuit. Apply the knowledge you've learned to transform it into another form in which you can find total equivalent resistance $R_{ab}$ more easily. Next, find the value of the current $i$ through the circuit and perform a simulation to check it out.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 9cm]{source/picture/bai_1/lab1_ex6_de.png}
-    \caption{Transform the circuit, then find the equivalent resistance $R_{ab}$ and the current $i$ through the circuit.} 
+    \includegraphics[width = 8cm]{source/picture/bai_1/lab1_ex6_de.png}
+    \caption{Transform the circuit, then find the equivalent resistance $R_{ab}$ and the current $i$ through the circuit.}
     \label{lab1_ex6_de}
 \end{figure}
 
 \subsubsection{Circuit transformation}
 \textit{Insert the transformed circuit here.}
-\newpage
-\textit{Explain any calculations (i.e., write out the formulas you used).}\\
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 11cm]{source/picture/bai_1/ex_6.png}
+    \caption{The circuit transformation of Exercise 6}
+    \label{lab1_ex_6}
+\end{figure}
+
+\textit{Explain any calculations (i.e., write out the formulas you used).}
+
+To simplify the circuit, we apply a Delta-to-Wye ($\Delta$-Y) transformation. Converting $30\,\Omega$, $20\,\Omega$ and $50\,\Omega$ resistors into a Wye (Y) network with equivalent resistors $R_a$, $R_b$, and $R_c$, we have:
+\begin{align*}
+    R_a &= \frac{20 \times 30}{20 + 50 + 30} = \frac{600}{100} = 6\,\Omega \\
+    R_b &= \frac{20 \times 50}{20 + 50 + 30} = \frac{1000}{100} = 10\,\Omega \\
+    R_c &= \frac{30 \times 50}{20 + 50 + 30} = \frac{1500}{100} = 15\,\Omega
+\end{align*}
 
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\bigskip\\
-$R_{ab} = $\dotfill\bigskip\\
-$i =$\dotfill\bigskip
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+The circuit divides into two parallel branches. The first branch has $R_2$ and $R_a$ in series, and the second branch has $R_3$ and $R_b$ in series. The equivalent resistance $R_t$ of these two parallel branches is:
+\[
+    R_t = \frac{(R_2 + R_a) \times (R_3 + R_b)}{(R_2 + R_a) + (R_3 + R_b)} = \frac{(24 + 6) \times (10 + 10)}{(24 + 6) + (10 + 10)} = 12\,\Omega
+\]
+The total equivalent resistance of the entire circuit is the series combination of $R_1$, $R_t$, and $R_c$:
+\[
+    R_{eq} = R_1 + R_t + R_c = 13 + 12 + 15 = 40\,\Omega
+\]
+Using Ohm's Law, the total current $i$ provided by the $100\,\text{V}$ voltage source ($V_1$) is:
+\[
+    i = \frac{V_1}{R_{eq}} = \frac{100}{40} = 2.5\,\text{A}
+\]
 
 \subsubsection{Simulation}
 \textit{\textbf{Simulation result (image):}}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_6_1.png}
+    \caption{The DC operating point simulation result of the original circuit in Exercise 6}
+    \label{lab1_ex_6_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_6_1a.png}
+    \caption{SPICE Output Log of the original circuit in Exercise 6}
+    \label{lab1_ex_6_1a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 12cm]{source/picture/bai_1/ex_6_2.png}
+    \caption{The DC operating point simulation result of the transformed circuit in Exercise 6}
+    \label{lab1_ex_6_2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_6_2b.png}
+    \caption{SPICE Output Log of the transformed circuit in Exercise 6}
+    \label{lab1_ex_6_2b}
+\end{figure}
 
+\newpage
 \subsection{Exercise 7}
 Given the following circuit. Apply the knowledge you've learned to transform it into another form in which you can find total equivalent resistance more easily. Next, find the value of the current $I_S$ through the circuit and perform a simulation to check it out.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width = 6cm]{source/picture/bai_1/lab1_ex7_de.png}
-    \caption{Transform the circuit, then find the equivalent resistance and the current $I_S$ through the circuit.} 
+    \caption{Transform the circuit, then find the equivalent resistance and the current $I_S$ through the circuit.}
     \label{lab1_ex7_de}
 \end{figure}
 
 \subsubsection{Circuit transformation}
 \textit{Insert the transformed circuit here.}
-\newpage
-\textit{Explain any calculations (i.e., write out the formulas you used).}\\
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 12cm]{source/picture/bai_1/ex_7.png}
+    \caption{The circuit transformation of Exercise 7}
+    \label{lab1_ex_7}
+\end{figure}
+
+\textit{Explain any calculations (i.e., write out the formulas you used).}
+
+To simplify the circuit, we apply a Delta-to-Wye ($\Delta$-Y) transformation. Converting $12\,\text{k}\Omega$, $6\,\text{k}\Omega$ and $18\,\text{k}\Omega$ resistors into a Wye (Y) network with equivalent resistors $R_a$, $R_b$, and $R_c$, we have:
+\begin{align*}
+    R_a &= \frac{12 \times 18}{12 + 6 + 18} = 6\,\text{k}\Omega \\
+    R_b &= \frac{12 \times 6}{12 + 6 + 18} = 2\,\text{k}\Omega \\
+    R_c &= \frac{6 \times 18}{12 + 6 + 18} = 3\,\text{k}\Omega
+\end{align*}
 
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\bigskip\\
-$R_{equivalent} = $\dotfill\bigskip\\
-$I_S =$\dotfill\bigskip
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+The circuit divides into two parallel branches. The first branch has $R_b$ and $R_4$ in series, and the second branch has $R_c$ and $R_5$ in series. The equivalent resistance $R_t$ of these two parallel branches is:
+\[
+    R_t = \frac{(R_b + R_4) \times (R_c + R_5)}{(R_b + R_4) + (R_c + R_5)} = \frac{(2 + 4) \times (3 + 9)}{(2 + 4) + (3 + 9)} = 4\,\text{k}\Omega
+\]
+The total equivalent resistance of the entire circuit is the series combination of $R_a$ and $R_t$:
+\[
+    R_{eq} = R_a + R_t = 6 + 4 = 10\,\text{k}\Omega
+\]
+Using Ohm's Law, the total current $I_S$ provided by the $12\,\text{V}$ voltage source ($V_1$) is:
+\[
+    I_S = \frac{V_1}{R_{eq}} = \frac{12}{10000} = 0.0012\,\text{A} = 1.2\,\text{mA}
+\]
 
 \subsubsection{Simulation}
 \textit{\textbf{Simulation result (image):}}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/ex_7_1.png}
+    \caption{The DC operating point simulation result of the original circuit in Exercise 7}
+    \label{lab1_ex_7_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_7_1a.png}
+    \caption{SPICE Error Log of the original circuit in Exercise 7}
+    \label{lab1_ex_7_1a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 11.5cm]{source/picture/bai_1/ex_7_2.png}
+    \caption{The DC operating point simulation result of the transformed circuit in Exercise 7}
+    \label{lab1_ex_7_2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_7_2b.png}
+    \caption{SPICE Error Log of the transformed circuit in Exercise 7}
+    \label{lab1_ex_7_2b}
+\end{figure}
 \newpage
 
 \subsection{Exercise 8}
-Given the following circuit with $p_2$, $p_3$, and $p_4$ are absorbing powers of unknown electrical elements. First, use the knowledge you've learned to identify whether they are active or passive elements (supplying or absorbing power). To an element absorbing power, use a pure resistor with a proper value as a representative. To a power element, use an ideal DC voltage source with the corresponding value as a representative. Next, redraw the circuit and calculate the power that each element absorbs. Note that here we use the passive sign convention. Then, perform a simulation with the elements determined by the previous step.
+Given the following circuit with $p_2$, $p_3$, and $p_4$ are absorbing powers of unknown electrical elements. First, use the knowledge you've learned to identify whether they are active or passive elements (supplying or absorbing power). To an element absorbing power, use a pure resistor with a proper value as a representative. To a power element, use an ideal DC voltage source with the corresponding value as a representative. Next, redraw the circuit and calculate the power $p_2$, $p_3$, and $p_4$. Note that here we use the passive sign convention. Then, perform a simulation with the elements determined by the previous step.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width =  10cm]{source/picture/bai_1/lab1_ex8_de.png}
+    \includegraphics[width = 10cm]{source/picture/bai_1/lab1_ex8_de.png}
     \caption{Determine the unknown elements and calculate the absorbing power of each}
     \label{lab1_ex8_de}
 \end{figure}
 
-\subsubsection{Identify the unknown elements}
-In Figure \ref{lab1_ex8_de}:\bigskip\\
-$p_2 =$ \dotfill $\longrightarrow$ \dotfill element\bigskip\\
-$p_3 =$ \dotfill $\longrightarrow$ \dotfill element\bigskip\\
-$p_4 =$ \dotfill $\longrightarrow$ \dotfill element\bigskip\\
+\textbf{\textit{Tips:}}
 
+To model the Current-Controlled Current Source ($0.4I$) in LTspice, press \textbf{P}, select \texttt{f}, and rotate it (\textbf{Ctrl + R}) so the arrow points upward. Place a $0\,\text{V}$ sensing voltage source (\texttt{Vsense}) in series with the $10\,\text{A}$ branch (with its \texttt{+} terminal on the left to match the direction of $I$), then right-click \texttt{F1} and set its \textbf{Value} to \texttt{Vsense 0.4}.
+
+\subsubsection{Identify the unknown elements}
+
+\begin{align*}
+    p_2 &= 10 \times 10 = 100\,\text{W} > 0 \longrightarrow \text{passive element} \Rightarrow R_2 = \frac{V_2}{I_2} = \frac{10}{10} = 1\,\Omega \\
+    p_3 &= 20 \times 14 = 280\,\text{W} > 0 \longrightarrow \text{passive element} \Rightarrow R_3 = \frac{V_3}{I_3} = \frac{20}{14} = \frac{10}{7}\,\Omega \\
+    p_4 &= -8 \times 4 = -32\,\text{W} < 0 \longrightarrow \text{active element} \Rightarrow V_4 = 8\,\text{V}\text{ (DC source, } + \text{ on the left)}
+\end{align*}
+
+\newpage
 \subsubsection{Redraw the circuit for simulation}
 \textit{\textbf{Simulation result (image):}}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 14cm]{source/picture/bai_1/ex_8.png}
+    \caption{The redrawn circuit and DC operating point simulation result of Exercise 8}
+    \label{lab1_ex_8}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_8_1.png}
+    \caption{SPICE Error Log of Exercise 8 in LTspice}
+    \label{lab1_ex_8_1}
+\end{figure}
 \newpage
 
 \subsection{Exercise 9}
-Given the following circuit. Find the voltage $v$ and the current $i_x$. According to the result, determine the elements whose absorbing power respectively $p_1$ and $p_2$ are active or passive (calculations are required). Note that here we use the passive sign convention. If an element consumes power, use a pure resistor with an appropriate value as a representative. If it is a  power supply element, use a corresponding ideal DC voltage source to represent it. Perform a simulation to check how the circuit works.
+Given the following circuit. Find the voltage $v$ and the current $i_x$. According to the result, determine the elements whose absorbing power respectively $p_1$ and $p_2$ are active or passive (calculations are required). Note that here we use the passive sign convention. If an element consumes power, use a pure resistor with an appropriate value as a representative. If it is a power supply element, use a corresponding ideal DC voltage source to represent it. Perform a simulation to check how the circuit works.
 
 \begin{figure}[H]
     \centering
@@ -421,35 +819,53 @@ Given the following circuit. Find the voltage $v$ and the current $i_x$. Accordi
     \label{lab1_ex9_de}
 \end{figure}
 
+\textbf{\textit{Tips:}} To place a Current-Controlled Voltage Source (CCVS) in LTspice, press \textbf{P}, type \texttt{h} in the search box, and click \textbf{OK}. Because LTspice measures controlling currents through independent voltage sources (flowing from \texttt{+} to \texttt{-} internally), right-click \texttt{H1} and set its \textbf{Value} to \texttt{V2 3} so that $V_{CD} = 3\,I(V_2) = 3i_x$.
+
 \subsubsection{Calculation}
 \textit{\textbf{Notes:}}\\
-\textit{Explanations, formulas, and equations are expected rather than only results.}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
 
-According to the: \dotfill\bigskip\\
-We have:\bigskip\\
-$v =$\dotfill\bigskip\\
-$i_x =$\dotfill\bigskip\\
-So, we have:\bigskip\\
-$p_1 =$\dotfill $\longrightarrow$ \dotfill element.\bigskip\\
-$I_{AB} =$ \dotfill\bigskip\\
-$I_{BC} =$ \dotfill\bigskip\\
-$p_2 =$\dotfill $\longrightarrow$ \dotfill element.\bigskip\\
-$U_{CD} =$\dotfill\bigskip\\
+According to Kirchhoff's Voltage Law (KVL), we have:
+\[
+    \begin{cases}
+        -10 + 12I_{AB} + 4 = 0 \implies I_{AB} = 0.5\,\text{A} \\
+        4 - 16 - 3i_x = 0 \implies i_x = -4\,\text{A}
+    \end{cases}
+\]
+Using Ohm's Law across the $12\,\Omega$ resistor, the voltage $v$ is:
+\[
+    v = 12 \times I_{AB} = 12 \times 0.5 = 6\,\text{V}
+\]
+Using the passive sign convention, the power absorbed by the first unknown element ($p_1$) is:
+\[
+    p_1 = 4 \times i_x = 4 \times (-4) = -16\,\text{W} < 0 \longrightarrow \text{Active element (represented by } V_2 = 4\,\text{V DC source).}
+\]
+Applying KCL at node B, the current $I_{BC}$ flowing through the second unknown element is:
+\[
+    I_{BC} = I_{AB} - i_x = 0.5 - (-4) = 4.5\,\text{A}
+\]
+The power absorbed by the second unknown element ($p_2$) and its equivalent resistance $R_2$ are:
+\begin{align*}
+    p_2 &= 16 \times I_{BC} = 16 \times 4.5 = 72\,\text{W} > 0 \longrightarrow \text{Passive element} \\
+    R_2 &= \frac{16}{I_{BC}} = \frac{16}{4.5} = \frac{32}{9}\,\Omega
+\end{align*}
+Finally, the voltage across the dependent source is $V_{CD} = 3 \times i_x = 3 \times (-4) = -12\,\text{V}$.
 
 \subsubsection{Simulation}
-
-\textbf{\textit{Tips:}}\\
-To get the Current Controlled Voltage Source (CCVS) from the PSpice, under the \textit{\textbf{Place}} menu, find \textbf{\textit{PSpice Component > Source > Controlled Sources > CCVS}}.\\
-
-A circuit used for the simulation in this exercise maybe like this:
+\textit{\textbf{Simulation result (image):}}
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 10cm]{source/picture/bai_1/lab1_ex9_ps.png}
-    \caption{A circuit containing a Current Controlled Voltage Source in PSpice}
-    \label{lab1_ex9_ps}
+    \includegraphics[width = 13cm]{source/picture/bai_1/ex_9.png}
+    \caption{The DC operating point simulation result of Exercise 9 in LTspice}
+    \label{lab1_ex_9}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/ex_9_1.png}
+    \caption{SPICE Error Log of Exercise 9 in LTspice}
+    \label{lab1_ex_9_1}
 \end{figure}
 
-\textit{\textbf{Simulation result (image):}}
 \newpage
 
 \subsection{Exercise 10}
@@ -462,27 +878,184 @@ Given the following circuit. Find the voltage V. You can do this in any way but 
     \label{lab1_ex10_de}
 \end{figure}
 
-Answer:
+\subsubsection{Calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
 
-\vspace{6cm}
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
-\dotfill\bigskip\par\mbox{}\dotfill
+To find the voltage $V$ across the $35\,\Omega$ resistor ($R_2$), we apply Mesh Analysis using Kirchhoff's Voltage Law (KVL). We define four mesh currents flowing in the clockwise direction:
+\begin{itemize}
+    \item $I_1$: Mesh current in the bottom-left loop.
+    \item $I_2$: Mesh current in the bottom-middle loop.
+    \item $I_3$: Mesh current in the bottom-right loop.
+    \item $I_4$: Mesh current in the top loop.
+\end{itemize}
+Applying KVL to the four meshes, we obtain the following system of linear equations:
+\[
+    \begin{cases}
+        \textbf{Mesh 1: } -100 + 16I_1 + 35(I_1 - I_2) = 0 \\
+        \textbf{Mesh 2: } 35(I_2 - I_1) + 15(I_2 - I_4) + 12(I_2 - I_3) = 0 \\
+        \textbf{Mesh 3: } 12(I_3 - I_2) + 10(I_3 - I_4) + 20I_3 = 0 \\
+        \textbf{Mesh 4: } 30I_4 + 10(I_4 - I_3) + 15(I_4 - I_2) = 0
+    \end{cases}
+\]
+Simplifying the system of equations, we have:
+\[
+    \begin{cases}
+        51I_1 - 35I_2 = 100 \\
+        -35I_1 + 62I_2 - 12I_3 - 15I_4 = 0 \\
+        -12I_2 + 42I_3 - 10I_4 = 0 \\
+        -15I_2 - 10I_3 + 55I_4 = 0
+    \end{cases}
+\]
+Solving the system of equations, we get the values of the mesh currents:
+\[
+    \begin{cases}
+        I_1 \approx 3.6138\,\text{A} \\
+        I_2 \approx 2.4087\,\text{A} \\
+        I_3 \approx 0.8828\,\text{A} \\
+        I_4 \approx 0.8174\,\text{A}
+    \end{cases}
+\]
+The voltage $V$ across the $35\,\Omega$ resistor ($R_2$) is determined by the net current flowing downward through it, which is $I_1 - I_2$:
+\[
+    V = 35 \times (I_1 - I_2) \approx 35 \times (3.6138 - 2.4087) = 35 \times 1.2051 \approx 42.179\,\text{V}
+\]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation result (image):}}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 14cm]{source/picture/bai_1/ex_10.png}
+    \caption{The DC operating point simulation result of Exercise 10 in LTspice}
+    \label{lab1_ex_10}
+\end{figure}
 
 
+\section{Advanced Exercises}
+These advanced exercises combine parametric resistance sweeps (\texttt{.step}) with automated measurement directives (\texttt{.meas}) to verify the Maximum Power Transfer Theorem and quantify the percentage error between simulation results and analytical theory.
 
-% \dotfill\medskip\par\mbox{}\dotfill
+\subsection{Advanced Exercise 1}
+According to \textbf{Thévenin's Theorem}, any linear two-terminal DC network can be replaced by an equivalent circuit consisting of an independent voltage source $V_{th}$ in series with an equivalent resistor $R_{th}$. Specifically, $V_{th}$ is the open-circuit voltage measured across the output terminals with the load removed, while $R_{th}$ is the equivalent resistance looking into those terminals with all independent sources deactivated (ideal voltage sources replaced by short circuits and ideal current sources by open circuits). Based on this equivalent model, the \textbf{Maximum Power Transfer Theorem} states that maximum power is delivered to a variable load $R_L$ when $R_L = R_{th}$, yielding $P_{L,\max} = \frac{V_{th}^2}{4R_{th}}$.
 
-% \if\answer1
-%   Provide the solution here
-% \else
-%   The solution is hide
-% \fi \\
+\vspace{0.5cm}
+\noindent Given the following circuit, where $V_1 = 24\,\text{V}$ is connected between terminals $A$ and $F$, and a variable load resistor $R_L$ is connected across terminals $C$ and $D$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 9cm]{source/picture/bai_1/lab1_adv1_de.png}
+    \caption{Find the Thévenin equivalent across $C$--$D$ and verify maximum power transfer to $R_L$}
+    \label{lab1_adv1_de}
+\end{figure}
+
+\begin{enumerate}[label=\alph*.]
+    \item Calculate the Thévenin voltage $V_{th}$ and Thévenin resistance $R_{th}$ across terminals $C$ and $D$.
+    \item Determine the optimal load resistance $R_{L,\text{opt}}$ for maximum power transfer and the maximum power $P_{L,\max}$ absorbed by $R_L$.
+    \item Simulate the circuit in LTspice using \texttt{.step param RL 1 20 1} and \texttt{.meas} directives to plot $P_L(R_L)$, find $P_{L,\max}$ and $R_{L,\text{opt}}$, and compute the maximum percentage error against $P_{L,\text{theory}}(R_L) = \frac{V_{th}^2 R_L}{(R_{th} + R_L)^2}$.
+\end{enumerate}
+
+\subsubsection{Calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Thévenin Equivalent across $C$ and $D$:} Removing $R_L$ ($R_L \to \infty$), the open-circuit voltages at nodes $C$ and $D$ are:
+    \[
+        V_C = V_1 \times \frac{R_2}{R_1 + R_2} = 24 \times \frac{12}{6 + 12} = 16\,\text{V}, \qquad V_D = V_1 \times \frac{R_4}{R_3 + R_4} = 24 \times \frac{6}{12 + 6} = 8\,\text{V}
+    \]
+    \[
+        V_{th} = V_C - V_D = 16 - 8 = 8\,\text{V}
+    \]
+    Deactivating $V_1$ (shorting $A$--$B$ to $E$--$F$), $R_1 \parallel R_2$ is in series with $R_3 \parallel R_4$ between terminals $C$ and $D$:
+    \[
+        R_{th} = (R_1 \parallel R_2) + (R_3 \parallel R_4) = \frac{6 \times 12}{6 + 12} + \frac{12 \times 6}{12 + 6} = 4 + 4 = 8\,\Omega
+    \]
+    \item \textbf{Maximum Power Transfer:} Maximum power is delivered when $R_{L,\text{opt}} = R_{th} = 8\,\Omega$:
+    \[
+        P_{L,\max} = \frac{V_{th}^2}{4R_{th}} = \frac{8^2}{4 \times 8} = \frac{64}{32} = 2\,\text{W}
+    \]
+\end{enumerate}
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation result (image):}}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/adv_1_1.png}
+    \caption{Simulated load power $P_L$ versus $R_L$ sweep for the bridge circuit}
+    \label{lab1_adv_1_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/adv_1_2.png}
+    \caption{SPICE Output Log showing automated \texttt{.meas} results and zero theoretical error}
+    \label{lab1_adv_1_2}
+\end{figure}
+
+\subsection{Advanced Exercise 2}
+When a linear two-terminal DC network contains \textbf{dependent sources}, its Thévenin resistance $R_{th}$ cannot be found simply by combining resistors after deactivating independent sources. Instead, $R_{th}$ is determined by the \textbf{open-circuit / short-circuit method} as $R_{th} = \frac{V_{th}}{I_{sc}}$, where $V_{th}$ is the open-circuit output voltage and $I_{sc}$ is the short-circuit current flowing through a wire placed across the output terminals. Once $V_{th}$ and $R_{th}$ are obtained, the \textbf{Maximum Power Transfer Theorem} guarantees maximum load power $P_{L,\max} = \frac{V_{th}^2}{4R_{th}}$ at $R_{L,\text{opt}} = R_{th}$.
+
+\vspace{0.5cm}
+\noindent Given the following circuit, where $V_1 = 36\,\text{V}$ feeds node $A$, $I_x$ is the downward current through $R_2 = 12\,\Omega$, $H_1 = 3I_x$ is a Current-Controlled Voltage Source (CCVS), and a variable load resistor $R_L$ is connected between terminal $C$ and $D$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 10cm]{source/picture/bai_1/lab1_adv2_de.png}
+    \caption{Find the Thévenin equivalent at terminal $C$ and verify maximum power transfer to $R_L$}
+    \label{lab1_adv2_de}
+\end{figure}
+
+\begin{enumerate}[label=\alph*.]
+    \item Calculate the Thévenin voltage $V_{th}$ and Thévenin resistance $R_{th}$ across terminals $C$ and $D$.
+    \item Determine the optimal load resistance $R_{L,\text{opt}}$ for maximum power transfer and the maximum power $P_{L,\max}$ absorbed by $R_L$.
+    \item Simulate the circuit in LTspice using \texttt{.step param RL 1 20 1} and \texttt{.meas} directives to plot $P_L(R_L)$, find $P_{L,\max}$ and $R_{L,\text{opt}}$, and compute the maximum percentage error against $P_{L,\text{theory}}(R_L) = \frac{V_{th}^2 R_L}{(R_{th} + R_L)^2}$.
+\end{enumerate}
+
+\subsubsection{Calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Thévenin Equivalent ($V_{th}$ and $R_{th}$):} Removing $R_L$ ($R_L \to \infty$), no current flows through $R_3$ ($I_L = 0$). By voltage division at node $B$:
+    \[
+        I_x = \frac{V_1}{R_1 + R_2} = \frac{36}{6 + 12} = 2\,\text{A}, \qquad V_B = I_x R_2 = 2 \times 12 = 24\,\text{V}
+    \]
+    Including the CCVS gain $3I_x$ (with \texttt{-} on the left and \texttt{+} on the right), the open-circuit voltage at terminal $C$ is:
+    \[
+        V_{th} = V_{C,\text{oc}} = V_B + 3I_x = 24 + 3 \times 2 = 30\,\text{V}
+    \]
+    Next, shorting terminal $C$ to ground ($V_C = 0$) gives $V_B + 3I_x - R_3 I_{sc} = 0$. Substituting $I_x = \frac{V_B}{12}$ and $R_3 = 2\,\Omega$ yields:
+    \[
+        V_B + 3\left(\frac{V_B}{12}\right) - 2I_{sc} = 0 \implies 1.25V_B = 2I_{sc} \implies V_B = 1.6I_{sc}
+    \]
+    Applying KCL at node $B$:
+    \[
+        \frac{V_B - V_1}{R_1} + \frac{V_B}{R_2} + I_{sc} = 0
+    \]
+    Substituting $V_B = 1.6I_{sc}$, $V_1 = 36\,\text{V}$, $R_1 = 6\,\Omega$, and $R_2 = 12\,\Omega$ into the equation:
+    \begin{align*}
+        &\frac{1.6I_{sc} - 36}{6} + \frac{1.6I_{sc}}{12} + I_{sc} = 0 \\
+        \iff{} &2(1.6I_{sc} - 36) + 1.6I_{sc} + 12I_{sc} = 0 \\
+        \iff{} &16.8I_{sc} = 72 \\
+        \iff{} &I_{sc} = \frac{72}{16.8} = \frac{30}{7}\,\text{A}
+    \end{align*}
+    \[
+        R_{th} = \frac{V_{th}}{I_{sc}} = \frac{30}{30/7} = 7\,\Omega
+    \]
+    \item \textbf{Maximum Power Transfer:} Maximum power is delivered when $R_{L,\text{opt}} = R_{th} = 7\,\Omega$:
+    \[
+        P_{L,\max} = \frac{V_{th}^2}{4R_{th}} = \frac{30^2}{4 \times 7} = \frac{225}{7}\,\text{W} \approx 32.143\,\text{W}
+    \]
+    The theoretical load power curve is $P_{L,\text{theory}}(R_L) = \frac{900 R_L}{(7 + R_L)^2}\,\text{W}$.
+\end{enumerate}
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation result (image):}}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/adv_2_1.png}
+    \caption{Simulated load power $P_L$ versus $R_L$ sweep for Advanced Exercise 2}
+    \label{lab1_adv_2_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 15cm]{source/picture/bai_1/adv_2_2.png}
+    \caption{SPICE Output Log showing automated \texttt{.meas} verification for Advanced Exercise 2}
+    \label{lab1_adv_2_2}
+\end{figure}
