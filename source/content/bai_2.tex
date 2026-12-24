@@ -5,7 +5,7 @@ This laboratory exercise demonstrates fundamental diode circuits and wave-shapin
 \begin{itemize}
 	\item \textbf{DC Sweep analysis (\texttt{.dc}):} Calculates steady-state node voltages and branch currents while sweeping an independent source, model parameter, or temperature across a specified range. Results can be plotted directly in the LTspice waveform viewer or exported as a text table.
 	\item \textbf{Transient analysis (\texttt{.tran}):} Computes circuit voltages and currents as functions of time, allowing observation of dynamic switching, rectification, clipping, and clamping behaviors.
-\end{itemize}
+\end{itemize}  
 
 The main objectives of Lab 2 are summarized as follows:
 \begin{itemize}
@@ -13,7 +13,7 @@ The main objectives of Lab 2 are summarized as follows:
     \item Verify the ideal, practical ($V_D \approx 0.7\,\text{V}$), and complete piecewise-linear diode models against LTspice simulations.
     \item Analyze and simulate practical diode circuits, including series/parallel diode networks, clampers, power-switching circuits, half-wave/full-wave rectifiers, Zener voltage regulators and AC/DC supply.
 \end{itemize}
-\newpage
+\newpage 
 
 \section{Diode simulation circuit}
 In this tutorial, the simple series diode--resistor circuit shown below is used to demonstrate how to configure and run a DC Sweep simulation in LTspice.
@@ -1235,7 +1235,7 @@ Applying Kirchhoff's Voltage Law (KVL) and Ohm's Law around the series loop give
 \subsubsection{LTspice simulation}
 \begin{itemize}
     \item \textbf{Part 1 (DC Operating Point):} Run \texttt{.op} together with \texttt{.temp 25}, then change to \texttt{.temp 75}. Attach \texttt{.op Data Labels} to read $V_D = V(A)$ and $I_D = I(D1)$ directly on the schematic.
-    \item \textbf{Part 2 (V-I Curve Shift):} Comment out \texttt{.op} and \texttt{.temp}, then run \texttt{.dc V1 0 5 0.01} together with \texttt{.step temp 25 75 50}. Plot \texttt{I(D1)} and change the horizontal axis quantity from \texttt{V1} to \texttt{V(A)} (range \texttt{0V} to \texttt{1V}) to observe how the $V\text{--}I$ curve shifts across $0^\circ\text{C}$, $50^\circ\text{C}$, and $100^\circ\text{C}$.
+    \item \textbf{Part 2 (V-I Curve Shift):} Comment out \texttt{.op} and \texttt{.temp}, then run \texttt{.dc V1 0 5 0.01} together with \texttt{.step temp 25 75 50}. Plot \texttt{I(D1)} and change the horizontal axis quantity from \texttt{V1} to \texttt{V(A)} (range \texttt{0V} to \texttt{1V}) to observe how the $V\text{--}I$ curve shifts between $25^\circ\text{C}$ and $75^\circ\text{C}$.
 \end{itemize}
 
 \textit{\textbf{Simulation results (images):}}
