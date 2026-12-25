@@ -26,6 +26,22 @@
 
 % --- GÓI VẼ KHUNG & ĐỒ HỌA TIKZ ---
 \usetikzlibrary{calc}
+\newcommand{\labfig}[4][0.28\textheight]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[max width=\linewidth, max height=#1, keepaspectratio]{#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
+\newcommand{\labfigop}[4][0.42\textheight]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth, max height=#1, keepaspectratio]{#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
+}
 \input{preamble}
 \pagestyle{fancy}
 \lhead[]{}\chead[]{}\rhead[]{}

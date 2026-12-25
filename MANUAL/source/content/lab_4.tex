@@ -16,14 +16,24 @@ Closed-loop circuits can be of the inverting configuration or non-inverting conf
 \subsection{Non inverting configuration}
 
 The typical circuit for this configuration is shown in the figure bellow:
-\labfig[0.30\textheight]{source/picture/lab_4/assignment/template/intro1_sim.png}{Non inverting configuration}{lab05_manual1}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 6in]{source/picture/lab_4/assignment/template/intro1_sim.png}
+    \caption{Non inverting configuration}
+    \label{lab05_manual1}
+\end{figure}
 
 The new component, named also OPAMP (Operational Amplifier) is easily found in the favorite list of the PSPICE.
 
 In order to explain the 4V at the ouput, it is obviously that $V(+) = V(-) = 2V$ in a closed loop configuration. Therefore, from a resistor bridge at the output, $V_{OUT} = 4V$.
 
 \subsection{Inverting configuration} In this configuration, the output is connected directly to a pin of the opamp as follow:
-\labfig[0.30\textheight]{source/picture/lab_4/assignment/template/intro2_sim.png}{Inverting configuration}{lab05_manual2}
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 6in]{source/picture/lab_4/assignment/template/intro2_sim.png}
+    \caption{Inverting configuration}
+    \label{lab05_manual2}
+\end{figure}
 As the output voltage is negative, which is inverted to the input, the name of this circuit is the invert connection. Students are proposed to perform calculations to confirm the output, which is $-2V$.
 
 \section{Exercise and Report}
