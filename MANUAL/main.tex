@@ -31,11 +31,19 @@
   \begingroup
   \count255=0
   \loop\ifnum\count255<#1
-    \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
-    \advance\count255 by 1
+  \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
+  \advance\count255 by 1
   \repeat
   \endgroup
   \par\vspace{0.15cm}%
+}
+\newcommand{\labfig}[4][0.30\textheight]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[max width=\linewidth, max height=#1, keepaspectratio]{#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}
 }
 
 \input{preamble}
