@@ -1,0 +1,849 @@
+\chap{Diode Circuits Analysis}
+
+\section{Introduction}
+This laboratory exercise demonstrates fundamental diode circuits and wave-shaping applications. Through theoretical calculations and LTspice simulations, students will analyze how diodes operate under DC and time-varying conditions. In addition to DC Operating Point (\texttt{.op}) analysis introduced in Lab 1, this lab introduces two essential simulation modes in LTspice:
+\begin{itemize}
+	\item \textbf{DC Sweep analysis (\texttt{.dc}):} Calculates steady-state node voltages and branch currents while sweeping an independent source, model parameter, or temperature across a specified range. Results can be plotted directly in the LTspice waveform viewer or exported as a text table.
+	\item \textbf{Transient analysis (\texttt{.tran}):} Computes circuit voltages and currents as functions of time, allowing observation of dynamic switching, rectification, clipping, and clamping behaviors.
+\end{itemize}  
+
+The main objectives of Lab 2 are summarized as follows:
+\begin{itemize}
+    \item Create a schematic in LTspice and configure a DC Sweep (\texttt{.dc}) simulation to extract the $V\text{--}I$ characteristic curve of a diode.
+    \item Verify the ideal, practical ($V_D \approx 0.7\,\text{V}$), and complete piecewise-linear diode models against LTspice simulations.
+    \item Analyze and simulate practical diode circuits, including series/parallel diode networks, clampers, power-switching circuits, half-wave/full-wave rectifiers, Zener voltage regulators and AC/DC supply.
+\end{itemize}
+\newpage 
+
+\section{Diode simulation circuit}
+In this tutorial, the simple series diode--resistor circuit shown below is used to demonstrate how to configure and run a DC Sweep simulation in LTspice.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3in]{source/picture/bai_2/diode_1.PNG}
+    \caption{\textit{A simple series diode simulation circuit in LTspice}}
+    \label{bai2_pic01}
+\end{figure}
+
+\textbf{Step 1: Create a New Schematic.} Open LTspice, click \textbf{File $\rightarrow$ New Schematic} (or press \textbf{Ctrl + N}), and save the file into a dedicated \texttt{Lab2} folder (e.g., \texttt{Ex01.asc}).
+
+\textbf{Step 2: Place Components and Wire the Circuit.} Press \textbf{D} (or click the \textbf{Diode} icon on the toolbar) to place \texttt{D1}. By default, LTspice assigns the standard SPICE diode model \texttt{D}, which exhibits a forward threshold voltage around $0.7\,\text{V}$ and matches the generic \texttt{Dbreak} model. Place the DC voltage source \texttt{V1} (set \textbf{Value} to \texttt{5}), resistor \texttt{R1} (set \textbf{Value} to \texttt{1k}), and a \textbf{Ground} reference, then wire all components together. Press \textbf{N} (\textbf{Label Net}) to label the anode node of \texttt{D1} as \texttt{A}.
+
+\textbf{Step 3: Configure the DC Sweep Simulation Command (\texttt{.dc}).} Press \textbf{A} to open \textbf{Configure Analysis} and open the \textbf{DC sweep} tab to configure the sweep parameters:
+
+\begin{itemize}
+    \item \textbf{Name of 1st source to sweep:} Name of the independent voltage or current source to be swept, which is \texttt{V1} in this case.
+    \item \textbf{Type of sweep:} Linear.
+    \item \textbf{Start value:} Initial voltage value where the sweep begins, which is $0\,\text{V}$ in this case.
+    \item \textbf{Stop value:} Final voltage value where the sweep terminates, which is $5\,\text{V}$ in this case.
+    \item \textbf{Increment:} Voltage increment between consecutive simulation points, which is $0.1\,\text{V}$ in this case.
+\end{itemize}
+
+\textbf{Step 4: Run the Simulation and Plot Diode Current \texttt{I(D1)}.} Click the \textbf{Run} button on the toolbar. An empty waveform viewer window opens automatically with \texttt{V1} plotted along the horizontal axis:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=6in]{source/picture/bai_2/12_RunSimulationNotConfigAxis.png}
+    \caption{\textit{Waveform viewer window launched after running the DC Sweep simulation}}
+    \label{bai2_pic12}
+\end{figure}
+
+To plot the current flowing through the diode, right-click inside the black waveform window and select \textbf{Add Traces} (or simply move the cursor over the body of \texttt{D1} on the schematic until the current-clamp icon appears and left-click):
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_2/14_ChooseID1ToYAxis.png}
+    \caption{\textit{Selecting \texttt{I(D1)} in the Add Traces dialog}}
+    \label{bai2_pic14}
+\end{figure}
+
+\newpage
+Select \textbf{I(D1)} and click \textbf{OK}. The resulting diode current curve versus supply voltage \texttt{V1} is displayed as follows:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=6in]{source/picture/bai_2/15_ResultAfterAddYAxis.png}
+    \caption{\textit{Simulated diode current \texttt{I(D1)} versus input voltage sweep \texttt{V1}}}
+    \label{bai2_pic15}
+\end{figure}
+
+\textbf{Step 5: Adjust Trace Appearance and Export Simulation Data.} To make the plotted curve thicker and clearer, open \textbf{Tools $\rightarrow$ Settings $\rightarrow$ Waveforms} (or click the \textbf{Settings} gear icon) and increase \textbf{Data trace width} (e.g., to \texttt{4}). You can also right-click the \texttt{I(D1)} label at the top of the plot window to change its trace color.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_2/16_ChangeWidthTrace.png}
+    \caption{\textit{Increasing Data trace width for better readability}}
+    \label{bai2_pic16}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_2/17_ChangeColorTrace.png} 
+    \caption{\textit{Changing the colour of data trace width}}
+    \label{bai2_pic17}
+\end{figure}
+
+\newpage
+After updating the trace width, the waveform plot appears as follows:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=6in]{source/picture/bai_2/18_ResultAfterConfigTrace.png}
+    \caption{\textit{Simulation plot after increasing the trace width}}
+    \label{bai2_pic18}
+\end{figure}
+
+To export the numerical data of every sweep point to a text file, click the waveform window to make it active, select \textbf{File $\rightarrow$ Export data as text}, choose \texttt{I(D1)}, click \textbf{OK}, and open the generated \texttt{.txt} file in Notepad.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3in]{source/picture/bai_2/data.PNG}
+    \caption{\textit{Exported DC Sweep data viewed in Notepad}}  
+    \label{bai2_pic18a}
+\end{figure}
+
+From the exported data, when $V_1 < 0.7\,\text{V}$, the diode current is negligible (on the order of $10^{-9}\,\text{A}$ at $0.3\,\text{V}$). When $V_1 = 1\,\text{V}$, the current rises to approximately $0.37\,\text{mA}$, which closely matches the practical diode model estimate $I \approx \frac{1\,\text{V} - 0.7\,\text{V}}{1\,\text{k}\Omega} = 0.30\,\text{mA}$. Students should also verify the simulated current at $V_1 = 2\,\text{V}$ and $V_1 = 4\,\text{V}$.
+
+\textbf{Step 6: Plot the Diode $V\text{--}I$ Characteristic Curve.} To plot diode current $I(D_1)$ directly against the forward voltage drop across the diode rather than the supply voltage \texttt{V1}, move the cursor over the horizontal axis at the bottom of the plot window until it changes into a ruler icon, then \textbf{right-click} to open the \textbf{Horizontal Axis} settings dialog:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_2/horizontalAxis.png}
+    \caption{\textit{Configuring the Horizontal Axis quantity to diode voltage in LTspice}}
+    \label{bai2_pic18b}
+\end{figure}
+
+In the \textbf{Quantity Plotted} box, replace \texttt{V1} with the diode anode voltage \texttt{V(A)} (assuming the cathode is connected to ground), set the axis range from \textbf{Left:} \texttt{0V} to \textbf{Right:} \texttt{1V}, and click \textbf{OK}. The resulting diode $V\text{--}I$ characteristic curve is displayed below:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=6.0in]{source/picture/bai_2/diode_2.PNG}
+    \caption{\textit{Simulated $V\text{--}I$ characteristic curve of the diode}}
+    \label{bai2_pic18c}
+\end{figure}
+
+This characteristic confirms that in forward bias, the diode conducts sharply once the forward voltage reaches approximately $0.7\,\text{V}$.
+
+\textbf{Step 7: Run DC Operating Point (\texttt{.op}) Analysis.} To inspect the steady-state bias voltages and currents at the fixed $5\,\text{V}$ supply without sweeping, right-click the \texttt{.dc V1 0 5 0.1} directive on the schematic to open the \textbf{Configure Analysis} dialog, switch to the \textbf{DC op pnt} tab, and click \textbf{OK} so the directive updates to \texttt{.op}.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3in]{source/picture/bai_2/diode_3.PNG}
+    \caption{\textit{Adding the \texttt{.op} SPICE directive for DC operating point analysis}}
+    \label{bai2_pic19}
+\end{figure}
+
+\newpage
+Click \textbf{Run} to execute the \texttt{.op} analysis and view the operating point summary: 
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=3in]{source/picture/bai_2/diode_4.PNG}
+    \caption{\textit{DC operating point calculation output in LTspice}}
+    \label{bai2_pic20}
+\end{figure}
+
+Close the text window, left-click on the wire at node \texttt{A} to display the diode forward voltage ($\approx 0.7\,\text{V}$) directly on the schematic. Place a second \texttt{.op Data Label}, right-click it, and change \texttt{\$} to \texttt{I(D1)} to display the diode current:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=2.7in]{source/picture/bai_2/21_EnableBiasCurrentDisplay.png}
+    \caption{\textit{Displaying node voltage and diode current directly on the schematic using \texttt{.op Data Label}}}
+    \label{bai2_pic21}
+\end{figure}
+
+\newpage
+\section{Exercise and Report}
+% Exercise 1: try above simulation circuit with other value of resistor to check voltage and current on circuit.
+\subsection{Complete diode model}
+According to the above simulation circuit Figure~\ref{bai2_pic01}, determine the voltage across the resistor and the diode ($V_{R}$, $V_{D}$), and also the current $I$ in the circuit with \textbf{two different values of R1}, including \textbf{220 Ohm} and \textbf{1.5K Ohm}. It is assumed that the complete diode model is used to analyse, having the forward voltage at \textbf{0.7V} and the internal resistor equal to \textbf{50 Ohm}.
+
+Finally, the simulation on LTspice is run to double check with theory calculation. Brief explanations concerning the difference between theory and simulations can be provided in the report.
+
+\subsubsection{Theory calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\answerlines[9]
+
+\subsubsection{LTspice Simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) and attach \texttt{.op Data Labels} on the schematic to display both the node voltage $V_D$ and the branch current $I(D1)$.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{8cm}
+
+\subsubsection{Comparison}
+In this section, the theory calculations and LTspice simulations are summarized in the table below to compare the difference. Students are supposed to fill all information in the table and give explanation of differences. 
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+    \cline{2-7}
+    \multicolumn{1}{c|}{} & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{LTspice}} \\ \cline{2-7}
+    \multicolumn{1}{c|}{} & \makebox[1.8cm]{$V_R$} & \makebox[1.8cm]{$V_D$} & \makebox[1.8cm]{$I$} & \makebox[1.8cm]{$V_R$} & \makebox[1.8cm]{$V_D$} & \makebox[1.8cm]{$I$} \\ \hline
+    $R_1 = 220\,\Omega$ & & & & & & \\ \hline
+    $R_1 = 1.5\,\text{k}\Omega$ & & & & & & \\ \hline
+    \end{tabular}%
+    }
+\end{center}
+
+\vspace{0.3cm}
+\textit{\textbf{Explanation of differences:}}
+\answerlines[6]
+
+\newpage
+% Exercise 2: Diode Series
+\subsection{Diode in a series}
+Similar to the previous exercise, determine the value of the voltage $V_{D1}$, $V_{D2}$, $V_{D3}$ and the current $I$ for the given circuit (Figure~\ref{lab02_ex02}). Then, simulate again the circuit using LTspice. However, in this case, the practical diode model is used with the forward voltage equal to $0.7223\,\text{V}$.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4.5in]{source/picture/bai_2/Lab02_Ex_02.png}
+    \caption{Find the voltage and the current in the given circuit}
+    \label{lab02_ex02}
+\end{figure}
+
+\subsubsection{Theory Calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\answerlines[9]
+
+\subsubsection{LTspice Simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) and attach \texttt{.op Data Labels} on the schematic to display all node voltages and the branch current $I$.
+
+\newpage
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\textit{\textbf{Calculation of simulation:}}
+\answerlines[6]
+
+\subsubsection{Comparison}
+In this section, the theory calculations and LTspice simulations are summarized in the table below to compare the difference. Students are supposed to fill all information in the table.
+\vspace{0.3cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{|l|c|c|c|c|c|}
+    \cline{2-6}
+    \multicolumn{1}{c|}{} & \makebox[1.8cm]{$V_{D1}$} & \makebox[1.8cm]{$V_{D2}$} & \makebox[1.8cm]{$V_{D3}$} & \makebox[1.8cm]{$V_{R1}$} & \makebox[1.8cm]{$I$} \\ \hline
+    Calculation & & & & & \\ \hline
+    LTspice     & & & & & \\ \hline
+    \end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\textit{\textbf{Comments / explanation:}}
+\answerlines[4]
+
+\newpage
+\subsection{Circuit Analysis with Diode}
+In LTspice, circuit analysis problems from the lecture can be simulated to verify theoretical solutions. Although the simulated values are not strictly identical to hand calculations due to different diode models, simulation provides an effective tool to validate your results. An example circuit containing a diode and four resistors is shown in Figure~\ref{lab02_ex088}.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 5in]{source/picture/bai_2/diode_10.PNG}  
+    \caption{Circuit analysis with diode}
+    \label{lab02_ex088}
+\end{figure}
+
+Students are required to analyze this circuit using the practical diode model with a forward voltage drop of $0.7\,\text{V}$, and then run DC Operating Point (\texttt{.op}) simulations in LTspice for $V = 8\,\text{V}$, $10\,\text{V}$, and $12\,\text{V}$ to verify the theoretical results.
+
+\subsubsection{Theory calculation}
+Assume the node voltages at the anode and cathode of the diode are $V_1$ and $V_2$, respectively, and assume the diode is forward-biased.
+
+According to the practical diode model: $V_1 - V_2 = 0.7\,\text{V}$.
+
+Construct the equations to determine the currents through all resistors and solve for $V = 8\,\text{V}$, $10\,\text{V}$, and $12\,\text{V}$.
+
+\answerlines[14]
+
+\newpage
+\subsubsection{LTspice simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) and attach \texttt{.op Data Labels} on the schematic to display all node voltages and branch currents for each supply voltage.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{8cm}
+
+\subsubsection{Comparison}
+Students are supposed to summarize the results from both theory calculations and LTspice simulations and fill in the table below.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.9}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \cline{2-13}
+    \multicolumn{1}{c|}{} & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}} \\ \cline{2-13}
+    \multicolumn{1}{c|}{} & \makebox[1.1cm]{$I_{R1}$} & \makebox[1.1cm]{$I_{R2}$} & \makebox[1.1cm]{$I_{R3}$} & \makebox[1.1cm]{$I_{R4}$} & \makebox[1.1cm]{$V_1$} & \makebox[1.1cm]{$V_2$} & \makebox[1.1cm]{$I_{R1}$} & \makebox[1.1cm]{$I_{R2}$} & \makebox[1.1cm]{$I_{R3}$} & \makebox[1.1cm]{$I_{R4}$} & \makebox[1.1cm]{$V_1$} & \makebox[1.1cm]{$V_2$} \\ \hline
+    $V = 8\,\text{V}$  & & & & & & & & & & & & \\ \hline
+    $V = 10\,\text{V}$ & & & & & & & & & & & & \\ \hline
+    $V = 12\,\text{V}$ & & & & & & & & & & & & \\ \hline
+    \end{tabular}%
+    }
+\end{center}
+
+\textit{Note: All currents are in $\text{mA}$, and voltages are in $\text{V}$.}
+\newpage
+
+\subsection{Clamper Diode Circuit}
+The circuits in Figure~\ref{lab02_ex031} are known as clampers or DC restorers. These circuits clamp a peak of a waveform to a specific DC level (e.g., $0.7\,\text{V}$). Assume the practical diode model is used with a forward voltage drop $V_F = 0.7\,\text{V}$. Students are supposed to calculate the three currents $I_{R1}$, $I_{R2}$, $I_{D2}$ and the voltage $V_{R2}$ for $V = 12\,\text{V}$ and $V = 20\,\text{V}$ and implement the circuit in LTspice to verify their results from theory calculation.
+\\
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4in]{source/picture/bai_2/diode_11.PNG}
+    \caption{Clamper circuit using diode}
+    \label{lab02_ex031}
+\end{figure}
+
+\subsubsection{Theory calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\answerlines[12]
+
+\subsubsection{LTspice simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) and attach \texttt{.op Data Labels} on the schematic to display the node voltages and branch currents for each supply voltage.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsubsection{Comparison}
+Students are supposed to summarize the results from both theory calculations and LTspice simulations and fill in the table below.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.9}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+    \cline{2-9}
+    \multicolumn{1}{c|}{} & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}} \\ \cline{2-9}
+    \multicolumn{1}{c|}{} & \makebox[1.4cm]{$I_{R1}$} & \makebox[1.4cm]{$I_{R2}$} & \makebox[1.4cm]{$I_{D2}$} & \makebox[1.4cm]{$V_{R2}$} & \makebox[1.4cm]{$I_{R1}$} & \makebox[1.4cm]{$I_{R2}$} & \makebox[1.4cm]{$I_{D2}$} & \makebox[1.4cm]{$V_{R2}$} \\ \hline
+    $V = 12\,\text{V}$ & & & & & & & & \\ \hline
+    $V = 20\,\text{V}$ & & & & & & & & \\ \hline
+    \end{tabular}%
+    }
+\end{center}
+
+\textit{Note: All currents are in $\text{mA}$, and voltages are in $\text{V}$.}
+
+\vspace{0.3cm}
+What can be concluded from this table?
+\answerlines[5]
+
+\newpage
+\subsection{Power switching circuit}
+
+The corruption of main power can be crucial in many different situations. For instance, when power is abruptly lost, you might want to save some backup data on a micro-controller. Such use cases need some form of automatic switching circuit to a secondary power source, such as a battery.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 3.5in]{source/picture/bai_2/diode_12.PNG}
+    \caption{Power switching circuit}
+    \label{lab02_ex05_power}
+\end{figure}
+
+The simplest solution to this problem is simply to add a diode on each voltage source, as shown in Figure~\ref{lab02_ex05_power}. In this circuit, a $5\,\text{V}$ power supply can be used as a backup battery. Meanwhile, $9\,\text{V}$ is the main power supply for the system, which is demonstrated by a load resistor.
+
+However, the main issue with this naive approach is that the voltage drop (forward voltage) across the diode might be too high for the system. Thanks to Schottky diode, this can be mitigated by using extremely low forward voltage one, which can be found on the market (e.g. Schottky diode having drop-down voltage around $250\,\text{mV}$ at $1\,\text{A}$).
+
+\subsubsection{Theory calculation}
+In this part, it is assumed that the practical diode model is used with a forward voltage drop $V_F = 0.7\,\text{V}$. Present your equations to calculate the current $I_{D1}$, $I_{D2}$, $I_{RL}$ and the voltage $V_{RL}$ in three different cases: only $5\,\text{V}$, only $9\,\text{V}$ and both $5\,\text{V}$ and $9\,\text{V}$ for the power supply.
+
+\answerlines[12]
+
+\subsubsection{LTspice simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) and attach \texttt{.op Data Labels} on the schematic to display node voltages and branch currents for each supply configuration.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{8cm}
+
+\subsubsection{Comparison}
+Students are supposed to summarize the results from both theory calculations and LTspice simulations and fill in the table below. Students are also required to provide an additional benefit of the diodes in this circuit (both power sources are connected to the circuit).
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.9}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+    \cline{2-9}
+    \multicolumn{1}{c|}{} & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}} \\ \cline{2-9}
+    \multicolumn{1}{c|}{} & \makebox[1.4cm]{$I_{D1}$} & \makebox[1.4cm]{$I_{D2}$} & \makebox[1.4cm]{$I_{RL}$} & \makebox[1.4cm]{$V_{RL}$} & \makebox[1.4cm]{$I_{D1}$} & \makebox[1.4cm]{$I_{D2}$} & \makebox[1.4cm]{$I_{RL}$} & \makebox[1.4cm]{$V_{RL}$} \\ \hline
+    Only $5\,\text{V}$                  & & & & & & & & \\ \hline
+    Only $9\,\text{V}$                  & & & & & & & & \\ \hline
+    Both $5\,\text{V}$ and $9\,\text{V}$ & & & & & & & & \\ \hline
+    \end{tabular}%
+    }
+\end{center}
+
+\textit{Note: All currents are in $\text{mA}$, and voltages are in $\text{V}$.}
+
+\textit{\textbf{Additional benefit of the diodes:}}
+\answerlines[4]
+
+\newpage
+
+\subsection{Half-wave Rectifier}\label{halfwaveRectifier}
+In this exercise, an alternating sinusoidal source is used to build a half-wave rectifier circuit with a diode. The schematic of the circuit is shown in Figure~\ref{lab02_ex06}.
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 3.5in]{source/picture/bai_2/diode_6.PNG}
+    \caption{Half-wave Rectifier with Sine Voltage Source}
+    \label{lab02_ex06}
+\end{figure}
+
+\textbf{Step 1: Create the Schematic and Configure the Sine Voltage Source.}\\
+Place a \textbf{Voltage Source} (\texttt{V1}) by clicking the \textbf{Voltage Source} icon on the toolbar (or pressing \textbf{V}). Right-click on \texttt{V1}, and select \textbf{SINE} under the \textit{Functions} panel. Configure the required sinusoidal parameters to match the values shown in Figure~\ref{lab02_ex06_step0}:
+\begin{itemize}
+    \item \textbf{DC offset[V]:} DC offset voltage of the source in volts (set to \texttt{0}).
+    \item \textbf{Amplitude[V]:} Peak amplitude voltage of the sinusoidal signal in volts (set to \texttt{22}).
+    \item \textbf{Freq[Hz]:} Frequency of the AC source in hertz (set to \texttt{50}).
+    \item \textbf{Tdelay[s]:} Time delay in seconds before the sine wave begins (leave blank for \texttt{0}).
+    \item \textbf{Theta[1/s]:} Exponential damping factor in $1/\text{s}$ (leave blank for \texttt{0} to generate an undamped sine wave).
+    \item \textbf{Phi[deg]:} Initial phase shift in degrees (leave blank for \texttt{0}).
+    \item \textbf{Ncycles:} Number of cycles to generate before stopping (leave blank for continuous oscillation).
+\end{itemize}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 3.5in]{source/picture/bai_2/SINE.PNG}
+    \caption{SINE function of Independent Voltage Source - V1}
+    \label{lab02_ex06_step0}
+\end{figure}
+
+\newpage
+Next, place diode \texttt{D1} (press \textbf{D} or click the \textbf{Diode} icon), resistor \texttt{R1} (press \textbf{R} or click the \textbf{Resistor} icon), and a \textbf{Ground} reference (press \textbf{G} or click the \textbf{Ground} icon), then wire all components together. To identify the input and output nodes easily when probing, select \textbf{Edit $\rightarrow$ Label Net} (or press \textbf{N}) to attach net labels such as \texttt{VIN} and \texttt{VOUT} onto the corresponding wires:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4in]{source/picture/bai_2/diode_7.PNG}
+    \caption{Labeling input and output nets on the LTspice schematic}
+    \label{lab02_ex06_step1}
+\end{figure}
+
+\newpage
+\textbf{Step 2: Configure the Transient Simulation Command (\texttt{.tran}).}\\
+To observe the rectified output waveform in the time domain, click the icon (\textbf{.t}) on the toolbar. Because the input frequency is $50\,\text{Hz}$ (period $T = 20\,\text{ms}$), set the \textbf{Stop time} to \texttt{100m} ($100\,\text{ms}$) to display 5 complete cycles of the signal, and set the \textbf{Maximum Timestep} to \texttt{0.1m} ($0.1\,\text{ms}$) to ensure high waveform resolution (resulting in the directive \texttt{.tran 0 100m 0 0.1m}):
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 3.2in]{source/picture/bai_2/diode_8.PNG}
+    \caption{Configuring the Transient simulation command in LTspice}
+    \label{lab02_ex06_step2}
+\end{figure}
+
+\textbf{Step 3: Run the Simulation and Observe the Waveforms.}\\
+Click the \textbf{Run} button on the toolbar to execute the transient simulation. In the schematic window, move the cursor over the output wire (\texttt{VOUT}) until the red voltage probe icon appears and left-click to plot the half-wave rectified output voltage (left-click \texttt{VIN} as well if you wish to compare the input and output waveforms simultaneously):
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 3.2in]{source/picture/bai_2/diode.PNG}    
+    \caption{Voltage probe for simulation tracing}
+    \label{lab02_ex06_step31}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 5in]{source/picture/bai_2/diode_9.PNG}    
+    \caption{Simulated waveform for the half-wave rectifier circuit}
+    \label{lab02_ex06_step32}
+\end{figure}
+
+\subsubsection{Theory calculation}
+Assume the practical diode model is used with a forward threshold voltage $V_F = 0.7\,\text{V}$:
+\begin{itemize}
+    \item Derive the expression for the instantaneous output voltage $v_{\text{out}}(t)$ across $R_1$ during both the positive and negative half-cycles.
+    \item Determine the maximum output voltage ($V_{\text{out,max}}$), the minimum output voltage ($V_{\text{out,min}}$), and the peak load current ($I_{\text{max}}$).
+\end{itemize}
+
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\answerlines[10]
+
+\subsubsection{LTspice simulation}
+Run a Transient (\texttt{.tran}) simulation in LTspice over 5 complete cycles ($100\,\text{ms}$) to verify the theoretical output waveform and peak values across $R_1$.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{6cm}
+
+Export your simulation results to Notepad (with the waveform window active, select \textbf{File $\rightarrow$ Export data as text}, choose \texttt{V(vout)}, and open the generated \texttt{.txt} file) to find the minimum and maximum values of the output voltage, then compare with theoretical calculation.
+
+\answerlines[6]
+
+The tracking point can also be inspected directly on the LTspice waveform window by \textbf{left-clicking on the trace label \texttt{V(vout)}} at the top of the plot. A crosshair cursor and a floating readout window appear, allowing you to drag the cursor along the curve and read the exact time and voltage coordinates at any point (Figure~\ref{lab02_ex06_cursor}).
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4.5in]{source/picture/bai_2/2_ex_6-cursor.png}
+    \caption{Using the waveform cursor in LTspice to inspect the peak value of \texttt{V(vout)}}
+    \label{lab02_ex06_cursor}
+\end{figure}
+
+\newpage
+\subsection{Full-wave Rectifier}
+The following circuit is known as a full-wave bridge diode rectifier. Given that the transformer has the ratio $N_1/N_2 = 10$. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5in]{source/picture/bai_2/LAB2_EX7_de.png}
+    \caption{Full-wave bridge rectifier}
+    \label{lab2_ex7_de}
+\end{figure}
+
+\textbf{\textit{Tips:}}
+To place the component \textbf{transformer}:
+
+\textbf{Step 1: Place Two Inductors for the Primary and Secondary Windings.}\\
+Click the \textbf{Inductor} icon on the toolbar (or press \textbf{L}) to place two inductors \texttt{L1} (primary) and \texttt{L2} (secondary) side by side. Right-click on each inductor and set their inductance values according to the squared turns ratio $\dfrac{L_1}{L_2} = \left(\dfrac{N_1}{N_2}\right)^2$ (for example, for a $10:1$ step-down transformer, set \texttt{L1} to \texttt{100m} and \texttt{L2} to \texttt{1m}).
+
+\textbf{Step 2: Couple the Inductors Using a SPICE Directive.}\\
+Click the icon (\textbf{.t}) on the toolbar, type \texttt{K1 L1 L2 1}, and place it onto the schematic. This defines ideal magnetic coupling ($k = 1$) between \texttt{L1} and \texttt{L2}; LTspice automatically displays polarity dots on both inductors to indicate winding phase.
+
+\subsubsection{Theory calculation}
+Assume the practical diode model is used with a forward threshold voltage $V_f = 0.7\,\text{V}$ and load resistance $R_1 = 1\,\text{k}\Omega$:
+\begin{itemize}
+    \item Determine the peak secondary voltage $V_{AB,\text{max}}$ across the transformer secondary winding.
+    \item Determine the peak rectified output voltage $V_{\text{out,max}}$ ($V_{CD,\text{max}}$), the minimum output voltage $V_{\text{out,min}}$ ($V_{CD,\text{min}}$), and the peak load current $I_{\text{out,max}}$ ($I_{CD,\text{max}}$) across $R_1$.
+\end{itemize}
+
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\answerlines[10]
+
+\subsubsection{LTspice simulation}
+Before running the transient simulation, answer the following questions based on the $50\,\text{Hz}$ sinusoidal input signal:
+\begin{enumerate}
+    \item What is the period $T$ of the sinusoidal voltage difference $V_{AB}$?
+    \item What total simulation duration (\textbf{Stop time}) is required to perform the transient analysis over 10 periods of the waveform $V_{AB}$?
+    \item If the sampling rate is chosen to be ten times higher than the frequency of $V_{AB}$, what should be the time interval (\textbf{Maximum Timestep}) between two consecutive sampling points?
+\end{enumerate}
+
+\textit{\textbf{Answer:}}
+\answerlines[8]
+
+Enter these parameters into the LTspice Transient directive (\texttt{.tran 0 200m 0 2m}) and click \textbf{Run}. To plot differential voltages in LTspice, \textbf{left-click and hold} the red probe on node \texttt{A}, drag it to node \texttt{B}, and release to display \texttt{V(a)}; repeat the same drag-and-release action from node \texttt{C} to node \texttt{D} to overlay \texttt{V(c,d)} on the same plot.
+
+\textit{\textbf{Simulation result:}} Show both $V_{AB}$ and $V_{CD}$ in a single plot window to illustrate the relationship between them. Don't forget to use the cursors to prove that the equation you've written is correct.
+
+\vspace{8cm}
+
+\newpage
+\subsection{Zener Diode as a Regulator}
+The Zener diode has a well-defined reverse-breakdown voltage, at which it starts conducting current, and continues operating continuously in the reverse-bias mode without getting damaged. Additionally, the voltage drop across the diode remains constant over a wide range of voltages, a feature that makes Zener diodes suitable for use in voltage regulation (Figure~\ref{lab02_zener_char}).
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4in]{source/picture/bai_2/zener_3.PNG}
+    \caption{Electrical characteristic of Zener diode}
+    \label{lab02_zener_char}
+\end{figure}
+
+In this exercise, a Zener diode is used to design a voltage regulator circuit. The schematic in this exercise is given in Figure~\ref{lab02_zener_circuit}:
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width = 4in]{source/picture/bai_2/zener_1.PNG}
+    \caption{Voltage regulator using Zener diode}
+    \label{lab02_zener_circuit}
+\end{figure}
+
+The Zener component in the circuit can be found in the \textbf{Component} library (click the \textbf{Component} icon on the toolbar or press \textbf{P}) by searching the keyword \textbf{zener}. The name of the component used in LTspice is \textbf{zener}. To set the Zener breakdown voltage to $V_Z = 5\,\text{V}$, right-click on the component, change its \textbf{Value} to \texttt{DZ5V}, and add the SPICE directive \texttt{.model DZ5V D(BV=5 IBV=20m NBV=0.5)} (click the \textbf{.t} icon). You can adjust the \texttt{BV} parameter for other breakdown voltages, or click \textbf{Pick New Diode} to select a built-in Zener model.
+
+\subsubsection{Theory calculation}
+Consider the Zener diode voltage regulator circuit above with a Zener breakdown voltage $V_Z = 5\,\text{V}$. Derive the equations and calculate the values of the following quantities for two input supply voltages, $V_{CC} = 8\,\text{V}$ and $V_{CC} = 12\,\text{V}$:
+\begin{itemize}
+    \item Load current ($I_L$) and load voltage ($V_L$)
+    \item Series source current ($I_S$)
+    \item Zener diode current ($I_Z$)
+    \item Power dissipated across the series resistor ($P_{RS}$) and the Zener diode ($P_Z$)
+\end{itemize}
+
+\textit{\textbf{Answer:}}
+\answerlines[12]
+
+\subsubsection{LTspice simulation}
+Configure the simulation directive to DC Operating Point (\texttt{.op}) by clicking the \textbf{SPICE Directive} icon (\textbf{.t}) and typing \texttt{.op}. Run the simulation for both input supply voltages ($V_{CC} = 8\,\text{V}$ and $V_{CC} = 12\,\text{V}$), attach \texttt{.op Data Labels} on the schematic (or hover over wires and components) to read node voltages and branch currents, and compute the power dissipations $P_{RS} = I_S \cdot V_{RS}$ and $P_Z = I_Z \cdot V_Z$ to verify your theoretical calculations.
+\\
+\textit{\textbf{Simulation results (images):}}
+\vspace{8cm}
+
+\subsubsection{Comparison}
+The results from both theoretical calculations and LTspice simulations are summarized in the table below:
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.9}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \cline{2-13}
+    \multicolumn{1}{c|}{} & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}} \\ \cline{2-13}
+    \multicolumn{1}{c|}{} & \makebox[1.1cm]{$I_S$} & \makebox[1.1cm]{$I_L$} & \makebox[1.1cm]{$I_Z$} & \makebox[1.1cm]{$V_L$} & \makebox[1.1cm]{$P_{RS}$} & \makebox[1.1cm]{$P_Z$} & \makebox[1.1cm]{$I_S$} & \makebox[1.1cm]{$I_L$} & \makebox[1.1cm]{$I_Z$} & \makebox[1.1cm]{$V_L$} & \makebox[1.1cm]{$P_{RS}$} & \makebox[1.1cm]{$P_Z$} \\ \hline
+    $V_{CC} = 8\,\text{V}$  & & & & & & & & & & & & \\ \hline
+    $V_{CC} = 12\,\text{V}$ & & & & & & & & & & & & \\ \hline
+    \end{tabular}%
+    }
+\end{center}
+
+\textit{Note: All currents are in $\text{mA}$, voltages are in $\text{V}$, and powers are in $\text{mW}$.}
+
+\newpage
+% Exercise 9: AC/DC Power Circuit Application.
+\subsection{AC/DC Power Circuit Application}  
+In this exercise, we are building step by step an AC to DC voltage source transformation circuit. Students perform a time-domain simulation (\texttt{.tran 0 60m 0 10u}) in LTspice and write out comments and explanations for each step.
+
+\textbf{\textit{Tips:}} To place a capacitor, click the \textbf{Capacitor} icon on the toolbar (or press \textbf{C}). To use the \texttt{1N4007} rectifier diode, right-click on each diode, click \textbf{Pick New Diode}, and select \texttt{1N4007}---unlike the ideal default \texttt{D} model, this practical model includes realistic series resistance and junction capacitance that prevent numerical oscillations when charging the filter capacitor.
+
+\begin{itemize}
+    \item \textbf{Step 1:} The rectified voltage without any filtering or being regulated (Figure~\ref{lab2_ex9_step1}).
+        \begin{figure}[H]  
+            \centering
+            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step1.png}
+            \caption{The rectified voltage without any filtering or being regulated}
+            \label{lab2_ex9_step1}
+        \end{figure}
+
+        \textit{\textbf{Simulation result(s):}}
+        \vspace{5cm}
+
+        \textbf{\textit{Any comments or explanations:}}
+        \answerlines[6]
+
+    \item \textbf{Step 2:} Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor (Figure~\ref{lab2_ex9_step2}).
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step2.png}
+            \caption{Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}
+            \label{lab2_ex9_step2}
+        \end{figure}
+
+        \newpage
+        \textit{\textbf{Simulation result(s):}}
+        \vspace{5cm}
+
+        \textbf{\textit{Any comments or explanations:}}
+        \answerlines[6]
+
+    \newpage
+    \item \textbf{Step 3:} Replace the $10\,\mu\text{F}$ capacitor with a $680\,\mu\text{F}$ one (Figure~\ref{lab2_ex9_step3}) and re-run the simulation, recognize the change in the result and explain.
+    
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step3.png}
+            \caption{Rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}
+            \label{lab2_ex9_step3}
+        \end{figure}
+
+        \textit{\textbf{Simulation result(s):}}
+        \vspace{5cm}
+
+        \textbf{\textit{Any comments or explanations:}}
+        \answerlines[6]
+
+    \item \textbf{Step 4:} Add a Zener diode as in Figure~\ref{lab2_ex9_step4} with the Zener voltage property set to $22\,\text{V}$, then simulate the circuit and comment or explain the result.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step4.png}
+            \caption{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}
+            \label{lab2_ex9_step4}
+        \end{figure}
+
+        \newpage
+        \textit{\textbf{Simulation result(s):}}
+        \vspace{5cm}
+
+        \textbf{\textit{Any comments or explanations:}}
+        \answerlines[6]
+
+    \item \textbf{Step 5:} Change the Zener voltage property of the Zener diode to $20\,\text{V}$ (Figure~\ref{lab2_ex9_step5}) and then re-run the simulation. Comment and explain any changes in the result.
+        
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step5.png}
+            \caption{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}
+            \label{lab2_ex9_step5}
+        \end{figure}
+        
+        \newpage
+        \textit{\textbf{Simulation result(s):}}
+        \vspace{5cm}
+
+        \textbf{\textit{Any comments or explanations:}}
+        \answerlines[6]
+
+    \end{itemize}
+
+\newpage
+
+% AC/DC Power Circuit Application With LT1076-5
+\subsection{AC/DC Power Circuit Application With LT1076-5 IC}
+Figure~\ref{incomplete2596} describes an incomplete Analog Devices \texttt{LT1076-5} Switching Power Supply circuit. Although the Schottky (catch) diode \texttt{D5} is already present, the circuit still lacks an inductor to filter and smooth the switching pulses, as well as a Zener diode to clamp overvoltage at the output. At first, perform a time-domain (transient) simulation with this incomplete circuit and figure out the problem with the output voltage (the voltage probe \texttt{V(out)} at \texttt{R1}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step1.png}
+    \caption{Incomplete switching power supply circuit}
+    \label{incomplete2596}
+\end{figure}
+
+\textbf{\textit{Tips:}}
+\begin{itemize}
+    \item \textbf{Placing the LT1076-5 IC:} Press \textbf{P} (or click the \textit{Place Component} icon on the toolbar), search for \texttt{LT1076-5}, and place it on the schematic.
+    \item \textbf{Adding the Schottky diode MBRS340:} Press \textbf{D} to place a diode, then right-click the diode $\rightarrow$ \textbf{Pick New Diode} and select \textbf{MBRS340} ($40\,\text{V}$, $3\,\text{A}$ built-in equivalent to \texttt{MBR340}).
+    \item \textbf{Simulation settings:} Press \textbf{A} (or \textbf{Simulate} $\rightarrow$ \textbf{Configure Analysis}), open the \textbf{Transient} tab, and set \textit{Stop time} to \texttt{60m}, \textit{Time to start saving data} to \texttt{0}, and leave \textit{Maximum Timestep} blank (producing \texttt{.tran 0 60m}). Keep the accuracy tolerances in \textbf{Tools} $\rightarrow$ \textbf{Settings} $\rightarrow$ \textbf{SPICE} at their defaults. 
+\end{itemize}
+
+\newpage
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]
+
+\newpage
+Next, add a $33\,\mu\text{H}$ inductor to the circuit as shown in Figure~\ref{lab2_ex10_step2}, then re-run the simulation and explain any improvements.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step2.png}
+    \caption{A $33\,\mu\text{H}$ inductor added to the circuit}
+    \label{lab2_ex10_step2}
+\end{figure}
+
+\vspace{1cm} 
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]
+
+Continue, add a $5\,\text{V}$ Zener diode to the circuit as shown in Figure~\ref{lab2_ex10_step3}, change the capacitor to $220\,\mu\text{F}$, add a current marker to the Zener diode, re-run the simulation and explain the role of the Zener diode in the circuit.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step3.png}
+    \caption{A $5\,\text{V}$ Zener diode added to the circuit}
+    \label{lab2_ex10_step3}
+\end{figure}
+\vspace{1cm}
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]
+
+\newpage
+\section{Advanced Exercises}
+% Exercise 11: Temperature Effect on Diode Forward Voltage
+\subsection{Temperature Effect on Diode Forward Voltage}
+In practical electronic circuits, the forward voltage drop $V_D$ of a silicon diode decreases nearly linearly as operating temperature rises. Around a reference temperature $T_0$, this behavior is approximated by:
+\begin{equation}
+    V_D(T) = V_{D0} + k_T (T - T_0) \tag{$*$}
+\end{equation}
+where $V_{D0}$ is the nominal forward voltage at $T_0$, $T$ is the operating temperature (in $^\circ\text{C}$), and $k_T \approx -2.0\,\text{mV}/^\circ\text{C}$ is the temperature coefficient.
+
+In this exercise, students reuse the series circuit from Figure~\ref{bai2_pic01} using a commercial \texttt{1N4148} silicon diode (Figure~\ref{lab2_ex11_de}) to verify how temperature affects both the DC operating point and the $V\text{--}I$ characteristic curve via the \texttt{.temp} and \texttt{.step temp} directives in LTspice.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.5in]{source/picture/bai_2/lab2_ex11_de.png}
+    \caption{Series diode--resistor circuit with a \texttt{1N4148} diode for temperature analysis}
+    \label{lab2_ex11_de}
+\end{figure}
+
+\textbf{\textit{Tips:}}
+\begin{itemize}
+    \item Right-click diode \texttt{D1} $\rightarrow$ \textbf{Pick New Diode} $\rightarrow$ select \textbf{1N4148}, and label its anode as \texttt{A} (press \textbf{N}).
+    \item \textbf{Using \texttt{.temp} and \texttt{.step temp} directives:} Click the \textbf{SPICE Directive} icon (\textbf{.t}) on the toolbar to place either:
+    \begin{itemize}
+        \item \texttt{.temp <T>} (e.g., \texttt{.temp 100}) to evaluate the circuit at a single fixed ambient temperature in $^\circ\text{C}$, or
+        \item \texttt{.step temp <Tstart> <Tstop> <Tstep>} (e.g., \texttt{.step temp 0 100 25}) to sweep the global circuit temperature linearly from \texttt{Tstart} to \texttt{Tstop} with step size \texttt{Tstep}.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Theory calculation}
+Assume $V_{D0} = 0.700\,\text{V}$ at $T_0 = 25^\circ\text{C}$ and $k_T = -2.0\,\text{mV}/^\circ\text{C}$. Using equation~($*$) with $V_1 = 5\,\text{V}$ and $R_1 = 1\,\text{k}\Omega$, determine $V_D$ and $I_D$ at two operating temperatures: $T = 25^\circ\text{C}$ and $T = 75^\circ\text{C}$.
+
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+
+\answerlines[9]
+
+\subsubsection{LTspice simulation}
+\begin{itemize}
+    \item \textbf{Part 1 (DC Operating Point):} Run \texttt{.op} together with \texttt{.temp 25}, then change to \texttt{.temp 75}. Attach \texttt{.op Data Labels} to read $V_D = V(A)$ and $I_D = I(D1)$ directly on the schematic.
+    \item \textbf{Part 2 (V-I Curve Shift):} Comment out \texttt{.op} and \texttt{.temp}, then run \texttt{.dc V1 0 5 0.01} together with \texttt{.step temp 25 75 50}. Plot \texttt{I(D1)} and change the horizontal axis quantity from \texttt{V1} to \texttt{V(A)} (range \texttt{0V} to \texttt{1V}) to observe how the $V\text{--}I$ curve shifts between $25^\circ\text{C}$ and $75^\circ\text{C}$.
+\end{itemize}
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{8cm}
+
+\subsubsection{Comparison}
+Students are supposed to summarize the results from both theory calculations and LTspice simulations in the table below, then answer the following questions:
+\begin{enumerate}
+    \item Based on the LTspice simulation results, calculate the average temperature coefficient $k_{T,\text{sim}}$ of the \texttt{1N4148} diode between $25^\circ\text{C}$ and $75^\circ\text{C}$.
+    \item Describe how $V_D$ and $I_D$ change when temperature increases from $25^\circ\text{C}$ to $75^\circ\text{C}$, and briefly explain the physical reason behind this behavior (connecting it to your simulated $V\text{--}I$ curves).
+    \item Explain the discrepancy between the theoretical calculation (linearized model) and the LTspice simulation.
+\end{enumerate}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \small
+    \begin{tabular}{|c|c|c|c|c|}
+    \cline{2-5}
+    \multicolumn{1}{c|}{} & \multicolumn{2}{c|}{\textbf{Theory}} & \multicolumn{2}{c|}{\textbf{LTspice}} \\ \cline{2-5}
+    \multicolumn{1}{c|}{} & \makebox[2cm]{$V_D$} & \makebox[2cm]{$I_D$} & \makebox[2cm]{$V_D$} & \makebox[2cm]{$I_D$} \\ \hline
+    $T = 25^\circ\text{C}$ & & & & \\ \hline
+    $T = 75^\circ\text{C}$ & & & & \\ \hline
+    \end{tabular}\\[4pt]
+    \textit{Note: All currents are in $\text{mA}$, and voltages are in $\text{V}$.}
+\end{center}
+
+\vspace{0.3cm}
+\textit{\textbf{Answer:}}
+\answerlines[8]
+
+\newpage
+% Exercise 12: Rectifier Ripple Voltage
+\subsection{Rectifier Ripple Voltage}
+In this exercise, students examine the ripple behavior of a filtered full-wave bridge rectifier step by step. By performing time-domain simulations (\texttt{.tran 0 60m 20m 10u}) in LTspice and observing both the output voltage \texttt{V(out)} and the diode current \texttt{I(D3)}, students will explore how load resistance and filter capacitance shape the ripple waveform and affect diode current stress.
+
+\textbf{Step 1:} Baseline full-wave bridge rectifier with a light load ($C_1 = 47\,\mu\text{F}$, $R_1 = 1\,\text{k}\Omega$), as shown in Figure~\ref{lab2_ex12_step1}. Plot \texttt{V(out)} and \texttt{I(D3)} and observe how the capacitor charges and discharges.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step1.png}
+    \caption{Filtered full-wave bridge rectifier with $C_1 = 47\,\mu\text{F}$ and $R_1 = 1\,\text{k}\Omega$}
+    \label{lab2_ex12_step1}
+\end{figure}
+
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]
+
+\textbf{Step 2:} Keep $C_1 = 47\,\mu\text{F}$ and reduce the load resistor $R_1$ from $1\,\text{k}\Omega$ to $220\,\Omega$ to simulate a heavier load (Figure~\ref{lab2_ex12_step2}). Re-run the simulation and explain the changes in both \texttt{V(out)} and \texttt{I(D3)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step2.png}
+    \caption{Bridge rectifier under a heavier load ($C_1 = 47\,\mu\text{F}$, $R_1 = 220\,\Omega$)}
+    \label{lab2_ex12_step2}
+\end{figure}
+
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]
+
+\textbf{Step 3:} Keep the heavy load $R_1 = 220\,\Omega$ and increase $C_1$ from $47\,\mu\text{F}$ to $470\,\mu\text{F}$ (Figure~\ref{lab2_ex12_step3}). Re-run the simulation, compare \texttt{V(out)} and \texttt{I(D3)} against Step~2, and state the practical trade-off of using a larger filter capacitor.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step3.png}
+    \caption{Bridge rectifier with increased filter capacitance ($C_1 = 470\,\mu\text{F}$, $R_1 = 220\,\Omega$)}
+    \label{lab2_ex12_step3}
+\end{figure}
+
+\newpage
+\textit{\textbf{Simulation result(s):}}
+\vspace{5cm}
+
+\textbf{\textit{Any comments or explanations:}}
+\answerlines[6]

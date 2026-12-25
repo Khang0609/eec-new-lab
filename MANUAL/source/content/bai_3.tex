@@ -1,0 +1,558 @@
+\chap{Bipolar Junction Transistor}
+\section{Introduction}
+In the diode tutorials we saw that simple diodes are made up from two pieces of semiconductor material to form a simple pn-junction and we also learnt about their properties and characteristics.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9.5cm]{source/picture/bai_3/BJT_1.jpg}
+    \caption{\textit{Bipolar transistor construction}}
+    \label{bai3_pic1}
+\end{figure}
+
+If two individual signal diodes are joined together back-to-back, this will form a two PN-junctions connected together in series which would share a common Positive, (P) or Negative, (N) terminal. The fusion of these two diodes produces a three layer, two junction, three terminal device forming the basis of a Bipolar Junction Transistor (BJT), which is shown in the figure above.
+
+Considering the symbol of the transistor in the schematic, the direction of the arrow always points from the positive P-type region to the negative N-type region for both transistor types, exactly the same as for the standard diode symbol.
+
+The transistor is ability to change between these two states enables it to have two basic functions: “switching” (digital electronics) or “amplification” (analogue electronics). Then bipolar transistors have the ability to operate within three different regions:
+\begin{itemize}
+    \item Active region: The transistor operates as an amplifier and $I_C = \beta I_B$
+    \item Saturation: The transistor is “Fully-ON” operating as a switch and $I_C = I_{Sat}$
+    \item Cut-off: The transistor is “Fully-OFF” operating as a switch and $I_C = 0$
+\end{itemize}
+
+\section{BJT simulation circuit}
+Implement the following circuit in LTspice. The new component used is \textbf{QbreakN NPN} (available in the standard device library). The default transistor gain is $\beta = 100$, and the saturated voltage $V_{CE(Sat)} = 0.65\,\text{V}$.
+
+\medskip\noindent\textbf{\textit{LTspice Baseline Guide (Schematic Entry, Component Editing, and DC Simulation):}}\par\smallskip
+\begin{enumerate}
+    \item \textbf{Create a new schematic:} Launch LTspice and press \texttt{Ctrl+N} (or click \textit{File $\to$ New Schematic}).
+    \item \textbf{Place components:}
+    \begin{itemize}
+        \item Press \texttt{R} to place resistors and \texttt{G} to place the Ground reference (\texttt{GND}).
+        \item Press \texttt{F2} (Component library) to search for and place \texttt{voltage} (independent DC voltage source) and \texttt{npn} (NPN BJT transistor).
+        \item While holding a component, press \texttt{Ctrl+R} to rotate $90^\circ$ or \texttt{Ctrl+E} to mirror horizontally; press \texttt{Esc} when done placing.
+    \end{itemize}
+    \item \textbf{Wire and label nodes:} Press \texttt{F3} to draw wires connecting component pins (click each pin/corner to connect). Press \texttt{F4} to assign a net label (e.g., \texttt{C}, \texttt{E}, \texttt{V\_OUT}) to any wire when needed for probing or \texttt{.meas} expressions.
+    \item \textbf{Edit component values and names:}
+    \begin{itemize}
+        \item Right-click a component symbol (e.g., resistor or voltage source) to enter its numerical value (\texttt{10k}, \texttt{100}, \texttt{5}, \texttt{10}; suffixes: \texttt{u} = $\mu$, \texttt{m} = milli, \texttt{k} = kilo, \texttt{Meg} = mega).
+        \item Right-click the reference designator text (e.g., \texttt{R1}, \texttt{V1}, \texttt{Q1}) to rename a component, or right-click the model text (\texttt{NPN}) next to the transistor and change it to \texttt{QbreakN}.
+    \end{itemize}
+    \item \textbf{Add a SPICE directive for custom models:} Press \texttt{S} (SPICE Directive), enter \texttt{.model QbreakN NPN(Bf=100)}, click \textit{OK}, and place the text on the schematic.
+    \item \textbf{Run DC Operating Point (\texttt{.op}) simulation:} Click \textit{Simulate $\to$ Configure Analysis $\to$ DC op pnt} (or add directive \texttt{.op} via \texttt{S}) and click the \textbf{Run} icon. To display node voltages and branch currents directly on the schematic, right-click any wire and choose \textit{Place \texttt{.op} Data Label} (right-click the label to switch between voltage and current, e.g., \texttt{Ic(Q1)}).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_manual_circuit.png}
+        \caption{\textit{Simple connection with transistor in LTspice}}
+        \label{bai3_manual_1}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{source/picture/bai_3/lab3_manual_sim.png}
+        \caption{\textit{LTspice operating point (\texttt{.op}) simulation results}}
+        \label{bai3_manual_2}
+    \end{minipage}
+\end{figure}
+
+It is assumed that $V_{BE} = 0.7\,\text{V}$; the simulation results are explained as follows:
+\begin{itemize}
+    \item According to Ohm's Law, $I_B = (V_1 - V_{BE})/R_1 = (5\,\text{V} - 0.7\,\text{V})/10\,\text{k}\Omega = 0.43\,\text{mA}$
+    \item It is assumed that the transistor is in linear (or active) mode, $I_C = \beta \cdot I_B = 43\,\text{mA}$
+    \item Finally, in order to confirm the assumption above, $V_{CE} = V_2 - I_C \cdot R_2 = 10\,\text{V} - 43\,\text{mA} \cdot 100\,\Omega = 5.7\,\text{V}$
+\end{itemize}
+
+Since $V_{CE} > V_{CE(Sat)}$, the transistor operates in the linear active mode, confirming our assumption. Moreover, the LTspice simulation ($I_B \approx 413.0\,\mu\text{A}$, $I_C \approx 41.30\,\text{mA}$, $V_{CE} \approx 5.87\,\text{V}$) closely matches the theoretical calculation.
+
+\section{Exercise and Report}
+\subsection{BJT in Saturation Mode and DC Sweep Simulation}
+Change the value of \textbf{R1 to 1k} (as shown in Figure \ref{lab3_ex1_saturation}) and run the simulation again. The default transistor gain is $\beta = 100$, the saturated voltage is $V_{CE(Sat)} = 0.65V$, and $V_{BE} = 0.7V$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_3/lab3_ex1_saturation.png}
+    \caption{\textit{BJT circuit schematic with R1 = 1k in LTspice}}
+    \label{lab3_ex1_saturation}
+\end{figure}
+
+\subsubsection{Bias Point Simulation}
+Run the bias point simulation. Capture the simulation results and explain the values of $I_B, I_C, V_{CE}$.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\textit{\textbf{Explanation of $I_B$, $I_C$, and $V_{CE}$:}}
+\answerlines[8]
+
+\subsubsection{DC Sweep Simulation}
+The same schematic in the first exercise (Figure \ref{lab3_ex1_saturation}) with \textbf{R1 = 1k} is re-used in this part. However, a DC-Sweep simulation mode is performed with V1 varied from 0V to 5V (0.1V for the step), as follows:
+
+\textbf{\textit{LTspice Guide (New Simulation Type -- DC Sweep):}} Go to \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep} (replacing \texttt{.op}), set \textit{1st Source} to \texttt{V1}, \textit{Type of sweep} to \texttt{Linear}, \textit{Start} = \texttt{0}, \textit{Stop} = \texttt{5}, \textit{Increment} = \texttt{0.1} (generating \texttt{.dc V1 0 5 0.1}), then click \textbf{Run} and click the collector pin of \texttt{Q3} to plot $I_C$. To thicken curves for reports, open \textit{Settings $\to$ Waveforms} and enable \textit{Plot data with thick lines}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{source/picture/bai_3/lab3_ex1_dc_sweep_config.png}
+    \caption{\textit{DC-Sweep simulation configuration in LTspice (\texttt{.dc V1 0 5 0.1})}}
+    \label{bai3_dc_sweep}
+\end{figure}
+
+Run the simulation and trace for the current $I_C$ according to the value of V1. Capture your screen and plot it in the report. Please increase the width of the curve.
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\textit{\textbf{Theory calculation and saturation values:}}
+\answerlines[9]
+
+\subsection{BJT used as a Switch}
+For a given BJT circuit, determine R1 and R2 to have IC saturated at 50mA. In this saturation mode, $V_{CE(Sat)}$ is 30mV. Assume that $V_{BE}$ = 0.7V and the current gain $\beta$ = 100.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.8in]{source/picture/bai_3/lab3_ex2_circuit.png}
+    \caption{\textit{BJT used as switch in saturation mode (LTspice schematic)}}
+    \label{lab3_ex2_circuit}
+\end{figure}
+
+
+Present your solution to determine $R_1$ and $R_2$.
+Perform the simulation in LTspice to confirm the results and present it in the report.
+
+\answerlines[9]
+
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsection{Drive a device with an NPN BJT}
+This exercise has a $5V$ logic output (the $V_{ter}$ in Figure \ref{lab3_ex2_de}) that can source up to $10mA$ of current without a severe voltage drop and stand a maximum current of $20mA$. If the logic terminal sources a current larger than $20mA$, it would be damaged. Or, if it sources a current larger than $10mA$, the $V_{ter}$ voltage will drop to less than $4V$. We should avoid this drop in many cases.  However, this logic terminal has to be used to drive an electrical component with an equivalent internal resistance of 5 ohms (the LOAD in Figure \ref{lab3_ex2_de}) and requires a current of at least $300mA$ and not exceeding $500mA$ to function normally.
+Given that we have an NPN transistor with the current gain $\beta$ equals $100$, the maximum $I_C$ current is $400mA$, and the barrier potential at the BE junction is $V_{BE} = 0.7V$, select a resistor available in the market to replace the resistor $R_B$ revealed in Figure \ref{lab3_ex2_de}. to make the circuit function well. After that, perform a simulation to double-check your selection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_ex4_circuit.png}
+    \caption{Select a resistor available in the market for $R_B$}
+    \label{lab3_ex2_de}
+\end{figure}
+
+\subsubsection{Theory calculations}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}\\
+\\
+\answerlines[12]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsubsection{Compare}
+\begin{center}
+    {\small
+    \renewcommand{\arraystretch}{1.8}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|}
+    \cline{2-8}
+    \multicolumn{1}{l|}{} & & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{LTspice}} \\ \cline{2-8}
+    \multicolumn{1}{l|}{} & \makebox[1.4cm]{$R_B$} & \makebox[1.3cm]{$V_{BE}$} & \makebox[1.3cm]{$I_B$} & \makebox[1.3cm]{$I_C$} & \makebox[1.3cm]{$V_{BE}$} & \makebox[1.3cm]{$I_B$} & \makebox[1.3cm]{$I_C$} \\ \hline
+    $R_B(\min)$ & & & & & & & \\ \hline
+    $R_B(\max)$ & & & & & & & \\ \hline
+    $R_B(\text{selected})$ & & & & & & & \\ \hline
+    \end{tabular}
+    }
+\end{center}
+
+\subsection{Simple bias configuration}
+The circuit given in Figure \ref{lab3_ex5_de} is known as a simple kind of NPN bias configuration. First, students simulate the circuit with two values of RC, respectively 10 Ohms and 1k Ohms. Then, give your statement on the change of the current $I_E$ and explain the phenomena.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex5_circuit.png}
+    \caption{Simple bias configuration}
+    \label{lab3_ex5_de}
+\end{figure}
+
+\subsubsection{Simulation}
+\textbf{\textit{Step 1}}: Simulate the circuit with $R_C$ = 10 Ohms.\\
+\textbf{\textit{Step 2}}: Simulate the circuit with $R_C$ = 1k Ohms.
+
+\vspace{5cm}
+
+\subsubsection{Circuit analysis}
+Conduct some theoretical calculation to explain for the phenomena you have observed from the simulation. \bigskip
+
+\answerlines[10]
+
+\subsection{PNP Circuit and Circuit with NPN--PNP Bipolar Junction Transistors}
+This exercise examines the DC operating principles of a standalone PNP transistor and then extends the analysis to a complementary NPN--PNP transistor configuration.
+
+\subsubsection{Part 1: PNP Circuit}
+Figure \ref{lab3_ex6_de} shows a very typical PNP transistor circuit.
+Calculate $I_B$, $I_E$, and $I_C$ then simulate the circuit to double-check your calculation. Assume the current gain $\beta$ = 100.
+
+\textbf{\textit{LTspice Guide (New Component -- PNP BJT):}} Press \texttt{F2}, select \texttt{pnp} (use \texttt{Ctrl+R}/\allowbreak\texttt{Ctrl+E} to orient the emitter arrow toward the $+12\,\text{V}$ supply), rename its model to \texttt{QbreakP}, and add the SPICE directive (\texttt{S}): \texttt{.model QbreakP PNP(Bf=100)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_ex6_circuit.png}
+    \caption{A PNP Circuit}
+    \label{lab3_ex6_de}
+\end{figure}
+
+\medskip\noindent\textbf{Theoretical calculation}\par\smallskip
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+
+\answerlines[10]
+
+\medskip\noindent\textbf{Simulation}\par\smallskip
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\medskip\noindent\textbf{Comparison}\par\smallskip
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{Theoretical Calculation} & \textbf{LTspice Simulation} \\ \hline
+        \makebox[2.2cm]{$I_B$} & \makebox[4cm]{} & \makebox[4cm]{} \\ \hline
+        \makebox[2.2cm]{$I_C$} & & \\ \hline
+        \makebox[2.2cm]{$I_E$} & & \\ \hline
+    \end{tabular}
+\end{center}
+
+\subsubsection{Part 2: Circuit with NPN and PNP bipolar junction transistors}
+Give the circuit in Figure \ref{lab3_ex7_de}. Calculate the Voltage at all nodes and the current in all branches.
+Assume the current gain of both transistors is the same at $\beta$ = 100. Then perform a simulation and compare the result with the theoretical calculation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9.5cm]{source/picture/bai_3/lab3_ex7_circuit.png}
+    \caption{Circuit with NPN and PNP bipolar junction transistors}
+    \label{lab3_ex7_de}
+\end{figure}
+
+\medskip\noindent\textbf{Theoretical calculation}\par\smallskip
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+\answerlines[11]
+
+\medskip\noindent\textbf{Simulation}\par\smallskip
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\medskip\noindent\textbf{Comparison}\par\smallskip
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Parameter} & \textbf{Theoretical Calculation} & \textbf{LTspice Simulation} \\ \hline
+        \makebox[2.2cm]{$I_B$} & \makebox[4cm]{} & \makebox[4cm]{} \\ \hline
+        \makebox[2.2cm]{$I_C$} & & \\ \hline
+        \makebox[2.2cm]{$I_{EG}$} & & \\ \hline
+        \makebox[2.2cm]{$V_E$} & & \\ \hline
+        \makebox[2.2cm]{$V_B$} & & \\ \hline
+    \end{tabular}
+\end{center}
+
+\subsection{NPN Circuit with E resistance}
+In Figure \ref{lab3_ex9_de}, calculate all the values of $I_B$, $I_C$, $I_E$, $V_E$, and $V_C$. Assume the voltage drop $V_{BE}$ = 0.7V and the current gain coefficient of the transistor is $\beta$ = 100. Then, perform a simulation to double-check your theoretical calculations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8cm]{source/picture/bai_3/lab3_ex9_circuit.png}
+    \caption{NPN Circuit with E resistance}
+    \label{lab3_ex9_de}
+\end{figure}
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+
+\answerlines[11]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsection{Darlington circuit}
+The circuit given in Figure \ref{lab3_ex8_de} is known as a darlington circuit.
+Calculate $I_{BE}$, $I_{AC}$, $I_{AL}$, and the overall current gain $\frac{I_{AL}}{I_{BE}}$. After that, simulate the circuit to double-check your theoretical calculations. Assume both transistors have the same current gain coefficient $\beta$ = 100.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_ex8_circuit.png}
+    \caption{Darlington circuit}
+    \label{lab3_ex8_de}
+\end{figure}
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+
+\answerlines[12]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsection{Common base}
+
+Figure \ref{lab3_commonB_de} shows a bias techniques named common base bias.
+Calculate the values of $I_E$, $I_B$, $I_C$, and $V_{CE}$. Then simulate the circuit to double-check your theoretical calculations. Assume the current gain coefficient $\beta$ = 100.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8.5cm]{source/picture/bai_3/lab3_commonBase_circuit.png}
+    \caption{Common base}
+    \label{lab3_commonB_de}
+\end{figure}
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+\answerlines[10]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\subsection{Current mirror}
+The circuit shown in Figure \ref{lab3_currentMirror_de} is known as a current mirror circuit. First, students do some theoretical calculations to get an understanding of it. After that, perform a simulation to double-check its principles and your analysis. Assume that the two transistors Q1 and Q2, are the same type and the current gain $\beta$ = 100.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{source/picture/bai_3/lab3_currentMirror_circuit.png}
+    \caption{Current mirror circuit example}
+    \label{lab3_currentMirror_de}
+\end{figure}
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+\answerlines[12]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+Why is the circuit in Figure \ref{lab3_currentMirror_de} called circuit mirror?
+
+\answerlines[4]
+
+Now, replace the resistor $R_1$ with a 100-Ohms one. Next, calculate all the values again. Then, finally, simulate the new circuit and explain the phenomena you've observed.
+
+\answerlines[10]
+
+\textbf{\textit{The 2nd simulation result}}:
+\vspace{4.5cm}
+
+\textbf{What is the phenomena?}\par\smallskip
+\answerlines[3]
+
+\textbf{Explain:}\par\smallskip
+\answerlines[4]
+
+\subsection{BJT's logic gate application}
+Figure \ref{lab3_notGate_de} describes a straightforward NOT gate theoretical implementation using an NPN bipolar junction transistor. In the circuit, the NPN junction transistor operates in the saturation mode.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{source/picture/bai_3/lab3_notGate_circuit.png}
+    \caption{NPN theoretical NOT gate}
+    \label{lab3_notGate_de}
+\end{figure}
+
+V1 = 0  When the source is off, the voltage would be 0V.\\
+V2 = 5  When the source is on, the voltage would be 5V.\\
+TD = 0  Delay time. This exercise assumes that there is no delay.\\
+TR = 5ns  The rise time of the pulse (from off to on stage).\\
+TF = 3ns  The fall time of the pulse (from on to off stage).\\
+PW = 50ms  Pulse width: The time in which the source keeps on.\\
+PER = 100ms  The period of the signal.
+
+\textbf{\textit{LTspice Guide (New Source \& Simulation -- \texttt{PULSE} and Transient \texttt{.tran}):}}\\
+Right-click the input voltage source \texttt{V1} $\to$ \textit{Advanced} $\to$ select \textbf{\texttt{PULSE}} and enter \texttt{Vinitial=0}, \texttt{Von=5}, \texttt{Tdelay=0}, \texttt{Trise=5n}, \texttt{Tfall=3n}, \texttt{Ton=50m}, \texttt{Tperiod=100m}. Next, configure \textit{Simulate $\to$ Configure Analysis $\to$ Transient} with \textit{Stop time} = \texttt{200m} (\texttt{.tran 200m}). After running, right-click the waveform window $\to$ \textit{Add Plot Pane} to display $V_{IN}$ and $V_{OUT}$ in separate stacked panes.
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+\answerlines[10]
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Input $V_{IN}$} & \textbf{BJT State} & \textbf{Theoretical $V_{OUT}$} & \textbf{LTspice $V_{\text{out}}$} \\ \hline
+        $0\,\text{V}$ (Logic 0) & \makebox[2.8cm]{} & \makebox[3cm]{} & \makebox[2.8cm]{} \\ \hline
+        $5\,\text{V}$ (Logic 1) & & & \\ \hline
+    \end{tabular}
+\end{center}
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (images):}}
+\vspace{4.5cm}
+
+\textit{\textbf{Observation / comparison with theory:}}
+\answerlines[4]
+
+\section{Advanced Exercises}
+
+\subsection{Q-Point Stability Analysis Against \texorpdfstring{$\beta$}{beta} Variation using \texttt{.step} and \texttt{.meas}}
+
+\textbf{\textit{Objectives:}}
+\begin{itemize}
+    \item Investigate the stability of the quiescent operating point $Q(I_{CQ}, V_{CEQ})$ in a Voltage-Divider Bias circuit when the forward current gain $\beta$ (\texttt{Bf}) varies across manufacturing tolerances ($\beta \in \{50, 100, 200, 300\}$).
+    \item Master LTspice parametric sweeping (\texttt{.step param}) and automated measurements (\texttt{.meas OP}).
+    \item Analyze the discrepancy between idealized hand calculations ($V_{BE} = 0.70\,\text{V}$) and SPICE semiconductor device models.
+\end{itemize}
+
+\textbf{\textit{Schematic and Component Values:}}\\
+Construct the NPN Common-Emitter Voltage-Divider Bias circuit with Emitter Degeneration Resistor ($R_E$) shown in Figure \ref{lab3_adv1_de} using the following parameters:
+\begin{itemize}
+    \item DC Supply: $V_1 = 12\,\text{V}$
+    \item Base Voltage Divider: $R_1 = 33\,\text{k}\Omega$, $R_2 = 10\,\text{k}\Omega$
+    \item Collector Load Resistor: $R_C = 2.2\,\text{k}\Omega$
+    \item Emitter Stabilization Resistor: $R_E = 1.0\,\text{k}\Omega$
+    \item Transistor: \texttt{Q1} using model \texttt{QbreakN} with parametric gain \texttt{Bf=\{BETA\}}
+    \item Net Labels: Label the Collector node as \textbf{\texttt{C}} and the Emitter node as \textbf{\texttt{E}} (required for measuring \texttt{V(C,E)}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=7.5cm]{source/picture/bai_3/lab3_adv1_circuit.png}
+    \caption{Voltage-Divider Bias BJT circuit for $\beta$-variation stability analysis in LTspice}
+    \label{lab3_adv1_de}
+\end{figure}
+
+\textbf{\textit{LTspice Directives:}}
+\begin{quote}
+\begin{verbatim}
+.model QbreakN NPN(Bf={BETA})
+.step param BETA list 50 100 200 300
+.op
+.meas OP IC_meas PARAM Ic(Q1)
+.meas OP VCE_meas PARAM V(C,E)
+.meas OP IB_meas PARAM Ib(Q1)
+\end{verbatim}
+\end{quote}
+
+\textbf{\textit{LTspice Guide (New Directives -- \texttt{.step} and \texttt{.meas OP}):}} Place all directives above via \texttt{S} (curly braces \texttt{\{BETA\}} link \texttt{Bf} to the \texttt{.step} variable). After clicking \textbf{Run}, click the collector pin of \texttt{Q1} to plot $I_C$ versus \texttt{BETA}, and press \texttt{Ctrl+L} (\textit{View $\to$ SPICE Output Log}) to read the automated \texttt{.meas OP} values.
+
+Perform theoretical calculations for all four $\beta$ values assuming $V_{BE} = 0.70\,\text{V}$, execute the stepped operating point simulation in LTspice, and compare the simulated results against theory.
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+
+\answerlines[14]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (output log and plot):}}
+\vspace{6cm}
+
+\subsubsection{Comparison}
+\begin{table}[H]
+    \centering
+    \caption{Theory vs. LTspice Simulation comparison across $\beta \in \{50, 100, 200, 300\}$}
+    \label{lab3_adv1_compare}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $\boldsymbol{\beta}$ & \textbf{$I_B$ Theory} & \textbf{$I_B$ Sim} & \textbf{$I_C$ Theory} & \textbf{$I_C$ Sim} & \textbf{$I_C$ Error} & \textbf{$V_{CE}$ Theory} & \textbf{$V_{CE}$ Sim} & \textbf{$V_{CE}$ Error} \\
+        (\texttt{BETA}) & ($\mu\text{A}$) & ($\mu\text{A}$) & ($\text{mA}$) & ($\text{mA}$) & ($\%$) & ($\text{V}$) & ($\text{V}$) & ($\%$) \\ \hline
+        $50$  & & & & & & & & \\ \hline
+        $100$ & & & & & & & & \\ \hline
+        $200$ & & & & & & & & \\ \hline
+        $300$ & & & & & & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Key Analytical Insights and Discrepancy Notes:}\par\smallskip
+\answerlines[6]
+
+\subsection{Frequency Response and Bandwidth of a Common-Emitter Amplifier using \texttt{.ac} and \texttt{.meas}}
+
+\textbf{\textit{Objectives:}}
+\begin{itemize}
+    \item Extend the voltage-divider biased Common-Emitter (CE) circuit from Section 4.1 into an AC-coupled small-signal amplifier and examine its Bode magnitude and phase response.
+    \item Determine the mid-band voltage gain ($|A_{v(\text{mid})}|$), lower cutoff frequency ($f_L$), upper cutoff frequency ($f_H$), and bandwidth ($BW = f_H - f_L$) using AC frequency sweep (\texttt{.ac}) and automated measurements (\texttt{.meas AC}).
+    \item Analyze physical discrepancies between simplified hand calculations and SPICE device simulations, highlighting the \textbf{Miller Effect} and internal BJT junction capacitances.
+\end{itemize}
+
+\textbf{\textit{Schematic and Component Values:}}\\
+Construct the AC-Coupled Common-Emitter (CE) Amplifier with Emitter Bypass Capacitor shown in Figure \ref{lab3_adv2_de} using the following parameters:
+\begin{itemize}
+    \item DC Biasing Network (identical to Section 4.1): $V_1 = 12\,\text{V}$, $R_1 = 33\,\text{k}\Omega$, $R_2 = 10\,\text{k}\Omega$, $R_C = 2.2\,\text{k}\Omega$, $R_E = 1.0\,\text{k}\Omega$.
+    \item Coupling \& Bypass Capacitors: Input coupling $C_{IN} = 10\,\mu\text{F}$, output coupling $C_{OUT} = 10\,\mu\text{F}$, and emitter bypass $C_E = 100\,\mu\text{F}$ (connected in parallel with $R_E$).
+    \item External Load Resistor: $R_L = 10\,\text{k}\Omega$ connected between $C_{OUT}$ and \texttt{GND}.
+    \item AC Signal Source: \texttt{V\_IN} configured as a small-signal AC source \texttt{AC 1 0} ($1\,\text{V}$ AC amplitude, $0^\circ$ phase) connected in series with $C_{IN}$.
+    \item Transistor: \texttt{Q1} using model \texttt{QbreakN} with high-frequency parasitic parameters (\texttt{Bf=100}, \texttt{Tf=0.3n}, \texttt{Cje=5p}, \texttt{Cjc=2p}).
+    \item Net Label: Label the output node between \texttt{C\_OUT} and \texttt{R\_L} as \textbf{\texttt{V\_OUT}}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{source/picture/bai_3/lab3_adv2_circuit.png}
+    \caption{AC-Coupled Common-Emitter Amplifier schematic (\texttt{Adv02}) in LTspice}
+    \label{lab3_adv2_de}
+\end{figure}
+
+\textbf{\textit{LTspice Directives:}}
+\begin{quote}
+\begin{verbatim}
+.model QbreakN NPN(Bf=100 Tf=0.3n Cje=5p Cjc=2p)
+.ac dec 20 1 100Meg
+.meas AC Av_max MAX mag(V(V_OUT))
+.meas AC f_Low WHEN mag(V(V_OUT))=Av_max/sqrt(2) RISE=1
+.meas AC f_High WHEN mag(V(V_OUT))=Av_max/sqrt(2) FALL=1
+\end{verbatim}
+\end{quote}
+
+\textbf{\textit{LTspice Guide (New Components \& Simulation -- Capacitors, AC Source, and \texttt{.ac} Sweep):}} Press \texttt{C} to place capacitors (\texttt{10u}, \texttt{100u}). Right-click \texttt{V\_IN} $\to$ \textit{Advanced} $\to$ under \textit{Small signal AC analysis (.AC)}, set \texttt{AC Amplitude = 1} and \texttt{AC Phase = 0}. Run the \texttt{.ac} directive, click node \texttt{V\_OUT} to plot Bode magnitude (solid) and phase (dotted), and press \texttt{Ctrl+L} to read \texttt{av\_max}, \texttt{f\_low}, and \texttt{f\_high}.
+
+Perform theoretical calculations for $r_e$, $|A_{v(\text{mid})}|$, $f_L$, $f_H$, and $BW$, execute the AC sweep simulation in LTspice, and compare theory against simulation.
+
+\subsubsection{Theoretical calculation}
+\textit{\textbf{Notes:}}\\
+\textit{Explanations, formulas, and equations are expected rather than only results.}
+\medskip
+
+\answerlines[14]
+
+\subsubsection{Simulation}
+\textit{\textbf{Simulation results (Bode plot and output log):}}
+\vspace{6cm}
+
+\subsubsection{Comparison}
+\begin{table}[H]
+    \centering
+    \caption{Theory vs. LTspice Simulation comparison for the AC-Coupled CE Amplifier}
+    \label{lab3_adv2_compare}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+        \hline
+        \textbf{Frequency Parameter} & \textbf{Theoretical Expression} & \textbf{Theory Value} & \textbf{LTspice Sim Value} & \textbf{Discrepancy / Physical Cause} \\ \hline
+        Mid-Band Gain $A_{v(\text{mid})}$ & & & & \\ \hline
+        Lower Cutoff $f_L$ & & & & \\ \hline
+        Upper Cutoff $f_H$ & & & & \\ \hline
+        Bandwidth ($BW$) & & & & \\ \hline
+        Mid-Band Phase $\angle A_v$ & & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Key Analytical Insights and Discrepancy Notes:}\par\smallskip
+\answerlines[6]
