@@ -24,7 +24,7 @@ The IGFET or MOSFET is a voltage controlled field effect transistor that differs
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/jfet1_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/jfet1_circuit.png}
     \caption{JFET circuit in LTspice}
     \label{jfet_1}
 \end{figure}
@@ -33,7 +33,7 @@ In the first simulation, a DC sweep for input source $V_1$ is performed, varying
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/jfet1_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/jfet1_dcsweep_profile.png}
     \caption{DC Sweep simulation profile}
     \label{jfet_2}
 \end{figure}
@@ -41,7 +41,7 @@ In the first simulation, a DC sweep for input source $V_1$ is performed, varying
 The simulation results are presented in the following figure:
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/jfet1_dcsweep_sim.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/jfet1_dcsweep_sim.png}
     \caption{Simulation results for sweeping $V_1$ from $-3\,\text{V}$ to $0\,\text{V}$}
     \label{jfet_3}
 \end{figure}
@@ -57,13 +57,13 @@ In this simulation, more details for the I-V characteristics are obtained. Inste
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_6/jfet2_sweep_v2.png}
+        \includegraphics[width=\textwidth]{source/picture/lab_5/jfet2_sweep_v2.png}
         \caption{Primary DC sweep source $V_2$}
         \label{jfet_4}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_6/jfet2_sweep_v1.png}
+        \includegraphics[width=\textwidth]{source/picture/lab_5/jfet2_sweep_v1.png}
         \caption{Secondary DC sweep source $V_1$}
         \label{jfet_5}
     \end{minipage}
@@ -73,7 +73,7 @@ The simulation results are shown in the figure below:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/jfet2_drain_curves.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/jfet2_drain_curves.png}
     \caption{Simulated drain output curves for the \texttt{JbreakN} JFET}
     \label{jfet_6}
 \end{figure}
@@ -87,13 +87,13 @@ This is the first biasing configuration for a JFET, where the Gate terminal is r
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/jfet3_selfbias_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/jfet3_selfbias_circuit.png}
         \caption{Self-bias configuration schematic}
         \label{jfet_7}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/jfet3_selfbias_sim.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/jfet3_selfbias_sim.png}
         \caption{LTspice \texttt{.op} results ($I_D \approx 291.80\,\mu\text{A}$, $V_{GS} \approx -291.80\,\text{mV}$)}
         \label{jfet_selfbias_sim}
     \end{minipage}
@@ -144,13 +144,13 @@ Students implement this voltage-divider configuration in LTspice using \texttt{J
     \centering
     \begin{minipage}[t]{0.42\textwidth}
         \centering
-        \includegraphics[height = 6.8cm]{source/picture/bai_6/jfet4_vdivider_circuit.png}
+        \includegraphics[height = 6.8cm]{source/picture/lab_5/jfet4_vdivider_circuit.png}
         \caption{Voltage-divider configuration}
         \label{jfet_8}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.45\textwidth}
         \centering
-        \includegraphics[height = 6.8cm]{source/picture/bai_6/jfet4_vdivider_sim.png}
+        \includegraphics[height = 6.8cm]{source/picture/lab_5/jfet4_vdivider_sim.png}
         \caption{LTspice \texttt{.op} results ($I_D \approx 620.17\,\mu\text{A}$, $V_{GS} \approx 0.49\,\text{V}$)}
         \label{jfet_vdivider_sim}
     \end{minipage}
@@ -210,7 +210,7 @@ The Depletion-mode MOSFET, which is less common than the enhancement mode types.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/dfet1_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/dfet1_circuit.png}
     \caption{DFET verification in LTspice}
     \label{dfet_1}
 \end{figure}
@@ -219,14 +219,14 @@ The device for a common DFET is \texttt{MbreakND}. After a DC sweep simulation w
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/dfet1_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/dfet1_dcsweep_profile.png}
     \caption{DC Sweep simulation profile in LTspice (sweeping gate voltage $V_1$ linearly from $-5\,\text{V}$ to $0\,\text{V}$ with a step of $0.1\,\text{V}$)}
     \label{dfet_profile}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/dfet1_dcsweep_sim.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/dfet1_dcsweep_sim.png}
     \caption{Simulation results with DFET ($V_P = -4\text{ V}$, $I_{DSS} = 160\ \mu\text{A}$)}
     \label{dfet_2}
 \end{figure}
@@ -242,13 +242,13 @@ Students implement this self-bias DFET circuit in LTspice, capture the operating
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/dfet2_selfbias_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/dfet2_selfbias_circuit.png}
         \caption{Self-bias configuration for DFET}
         \label{dfet_3}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/dfet2_selfbias_sim.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/dfet2_selfbias_sim.png}
         \caption{LTspice \texttt{.op} results ($I_D \approx 148.35\,\mu\text{A}$, $V_{GS} \approx -148.35\,\text{mV}$)}
         \label{dfet_selfbias_sim}
     \end{minipage}
@@ -311,7 +311,7 @@ The validation of an EFET in LTspice is presented below. The typical EFET in LTs
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/efet_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/efet_circuit.png}
     \caption{EFET validation}
     \label{efet_1}
 \end{figure}
@@ -319,14 +319,14 @@ The validation of an EFET in LTspice is presented below. The typical EFET in LTs
 A DC sweep simulation with $V_1$ varying from $-1\,\text{V}$ to $5\,\text{V}$ is performed, with the profile and results shown below:
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/efet_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/efet_dcsweep_profile.png}
     \caption{DC Sweep simulation profile in LTspice (sweeping gate voltage $V_1$ linearly from $-1\,\text{V}$ to $5\,\text{V}$ with a step of $0.1\,\text{V}$)}
     \label{efet_profile}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/efet_dcsweep_sim.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/efet_dcsweep_sim.png}
     \caption{Simulation results with EFET}
     \label{efet_2}
 \end{figure}
@@ -341,13 +341,13 @@ In this configuration, the gate terminal is connected to the drain through a lar
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/efet2_drainfeedback_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/efet2_drainfeedback_circuit.png}
         \caption{Drain-feedback schematic ($R_G = 10\,\text{M}\Omega$, $R_D = 2\,\text{k}\Omega$)}
         \label{efet_drainfeedback_circuit}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/efet2_drainfeedback_sim.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/efet2_drainfeedback_sim.png}
         \caption{LTspice \texttt{.op} results ($I_D = 1\,\text{mA}$, $V_D = V_G = 10\,\text{V}$)}
         \label{efet_drainfeedback_sim}
     \end{minipage}
@@ -376,13 +376,13 @@ In this configuration, the gate terminal is biased by a resistive voltage divide
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/efet2_vdivider_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/efet2_vdivider_circuit.png}
         \caption{Voltage-divider schematic ($R_1 = 3.3\,\text{M}\Omega$, $R_2 = 2.2\,\text{M}\Omega$)}
         \label{efet_vdivider_circuit}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/efet2_vdivider_sim.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/efet2_vdivider_sim.png}
         \caption{LTspice \texttt{.op} results ($I_D \approx 230.40\,\mu\text{A}$, $V_D \approx 11.54\,\text{V}$)}
         \label{efet_vdivider_sim}
     \end{minipage}
@@ -409,7 +409,7 @@ In this circuit arrangement an Enhancement-mode N-channel MOSFET is used to swit
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_switch_circuit.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_switch_circuit.png}
     \caption{E-MOSFET used as a switch schematic in LTspice ($R_{IN} = 4.7\,\text{k}\Omega$, $R_{GS} = 47\,\text{k}\Omega$, $R_{LOAD} = 100\,\Omega$, $V_{DD} = 12\,\text{V}$)}
     \label{fet_app_1}
 \end{figure}
@@ -427,7 +427,7 @@ If the resistive load of the lamp was to be replaced by an inductive load such a
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_switch_sim_0v.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_switch_sim_0v.png}
     \caption{LTspice operating point (\texttt{.op}) simulation for Case 1 ($V_{IN} = 0\,\text{V}$): MOSFET is OFF, $V_G = 0\,\text{V}$, $|I_{LOAD}| \approx 24.01\,\text{pA} \approx 0$, and $V_{OUT} = 12\,\text{V}$}
     \label{efet_switch_sim_0v}
 \end{figure}
@@ -461,7 +461,7 @@ If the resistive load of the lamp was to be replaced by an inductive load such a
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_switch_sim_5v.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_switch_sim_5v.png}
     \caption{LTspice operating point (\texttt{.op}) simulation for Case 2 ($V_{IN} = 5\,\text{V}$): MOSFET is ON, $V_G \approx 4.55\,\text{V}$, $|I_{LOAD}| \approx 206.61\,\mu\text{A}$, and $V_{OUT} \approx 11.98\,\text{V}$}
     \label{efet_switch_sim_5v}
 \end{figure}
@@ -473,7 +473,7 @@ As the motor load is inductive, a simple flywheel diode is connected across the 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_motor_circuit.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_motor_circuit.png}
     \caption{Simple motor controller schematic in LTspice using an E-MOSFET ($M_1$), flywheel diode ($D_1$), and Zener protection diode ($D_2$)}
     \label{fet_app_2}
 \end{figure}
@@ -485,7 +485,7 @@ A transient simulation is performed using a $0\,\text{V}$ to $5\,\text{V}$ TTL s
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_6/efet_motor_tran_profile.png}
+    \includegraphics[width = 4in]{source/picture/lab_5/efet_motor_tran_profile.png}
     \caption{Transient simulation profile in LTspice (\texttt{.tran 0 40m 0 10u}): stop time $40\,\text{ms}$ and maximum timestep $10\,\mu\text{s}$ to capture fast switching spikes}
     \label{efet_motor_tran_profile}
 \end{figure}
@@ -497,21 +497,21 @@ A transient simulation is performed using a $0\,\text{V}$ to $5\,\text{V}$ TTL s
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/efet_motor_vin.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/efet_motor_vin.png}
     \caption{Input drive voltage $V(V_{IN})$ ($V(\text{n005})$): $0\,\text{V}$ to $5\,\text{V}$ TTL square-wave gate command switching the MOSFET ON and OFF}
     \label{efet_motor_vin}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/efet_motor_vdrain.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/efet_motor_vdrain.png}
     \caption{Drain voltage $V(\text{Drain})$ ($V(\text{n004})$): clamped at $\approx 12.63\,\text{V}$ ($V_{DD} + V_F$) at turn-off ($t = 11\,\text{ms}$) by flywheel diode $D_1$ to prevent over-voltage breakdown}
     \label{efet_motor_vdrain}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/efet_motor_id1.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/efet_motor_id1.png}
     \caption{Flywheel diode current $I(D_1)$: zero during steady states with a $\approx 150\,\mu\text{A}$ surge at turn-off ($t = 11\,\text{ms}$) dissipating the inductor's stored magnetic energy}
     \label{efet_motor_id1}
 \end{figure}
@@ -540,7 +540,7 @@ Construct the Common-Source N-Channel E-MOSFET Switching / Transfer Stage shown 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 6.5cm]{source/picture/bai_6/lab6_adv1_circuit.png}
+    \includegraphics[width = 6.5cm]{source/picture/lab_5/lab6_adv1_circuit.png}
     \caption{Common-Source E-MOSFET circuit schematic for transfer and $R_{DS(\text{on})}$ extraction in LTspice}
     \label{lab6_adv1_de}
 \end{figure}
@@ -629,21 +629,21 @@ rds_10v: V(D)/Id(M1)=0.62746714498 at 10
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/lab6_adv1_id.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/lab6_adv1_id.png}
     \caption{Simulated drain current $I_D(M_1)$ vs. gate voltage $V_{GS}$ ($0\,\text{V}$ to $10\,\text{V}$) showing turn-on at $V_{to} = 2\,\text{V}$ and transition into the current-limited triode region above $3.05\,\text{V}$}
     \label{lab6_adv1_id}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/lab6_adv1_vd.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/lab6_adv1_vd.png}
     \caption{Simulated drain voltage $V(D)$ vs. $V_{GS}$ transitioning from $12\,\text{V}$ (Cut-off) through Saturation down toward $0\,\text{V}$ (Deep Triode)}
     \label{lab6_adv1_vd}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/lab6_adv1_rds.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/lab6_adv1_rds.png}
     \caption{Channel resistance $R_{DS(\text{on})} = V(D)/I_D(M_1)$ (Y-axis rescaled to $0\text{--}25\,\Omega$) showing $R_{DS(\text{on})}$ dropping below $1\,\Omega$ for $V_{GS} \ge 8\,\text{V}$}
     \label{lab6_adv1_rds}
 \end{figure}
@@ -700,13 +700,13 @@ Construct the Low-Side E-MOSFET Inductive Load Switch with Anti-Parallel Flywhee
     \centering
     \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/lab6_adv2_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/lab6_adv2_circuit.png}
         \caption{Low-side E-MOSFET inductive load switching schematic (\texttt{Adv02})}
         \label{lab6_adv2_de}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.50\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/lab6_adv2_pulse.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/lab6_adv2_pulse.png}
         \caption{Pulse gate-drive source configuration (\texttt{V\_PULSE})}
         \label{lab6_adv2_pulse}
     \end{minipage}
@@ -782,14 +782,14 @@ From Section 3.1, at gate drive $V_{GS} \approx 10\,\text{V}$ ($R_{GS} \gg R_G$)
 \subsubsection{Simulation}
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/lab6_adv2_vdrain.png}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/lab6_adv2_vdrain.png}
     \caption{Transient drain voltage $V(D)$ waveform over $0\text{--}12\,\text{ms}$ showing ON-state drop ($0.731\,\text{V}$), flywheel diode clamping ($13.54\,\text{V}$ at $t = 5.5\,\text{ms}$), and freewheeling decay back to $12\,\text{V}$}
     \label{lab6_adv2_vdrain}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 12.5cm]{source/picture/bai_6/lab6_adv2_log.jpg}
+    \includegraphics[width = 12.5cm]{source/picture/lab_5/lab6_adv2_log.jpg}
     \caption{LTspice 26.1.1 SPICE Output Log displaying \texttt{.meas TRAN} results for \texttt{id\_peak}, \texttt{vds\_on}, \texttt{vds\_peak}, \texttt{p\_cond}, and \texttt{e\_total}}
     \label{lab6_adv2_log}
 \end{figure}
@@ -831,7 +831,7 @@ The theoretical calculations and verified LTspice 26.1.1 simulation measurements
 %
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 3.5in]{source/picture/bai_6/fet_app_3.PNG}
+%     \includegraphics[width = 3.5in]{source/picture/lab_5/fet_app_3.PNG}
 %     \caption{Full Motor controller with N and P channel EFET}
 %     \label{fet_app_3}
 % \end{figure}
@@ -846,7 +846,7 @@ The theoretical calculations and verified LTspice 26.1.1 simulation measurements
 % Pushbuttons or switches connect two points in a circuit when you press them. In a system, button is a traditional input method. The figure bellow is an example of a simple button, which is the target of this exercise:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 2in]{source/picture/bai_6/ChipI_Button.jpg}
+%     \includegraphics[width = 2in]{source/picture/lab_5/ChipI_Button.jpg}
 %     \caption{An example of a button}
 %     \label{altium_1a}
 % \end{figure}
@@ -854,7 +854,7 @@ The theoretical calculations and verified LTspice 26.1.1 simulation measurements
 % The schematic of this circuit is proposed as follows:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 4in]{source/picture/bai_6/altium_1.PNG}
+%     \includegraphics[width = 4in]{source/picture/lab_5/altium_1.PNG}
 %     \caption{Button schematic in Altium}
 %     \label{altium_1b}
 % \end{figure}
@@ -866,7 +866,7 @@ The theoretical calculations and verified LTspice 26.1.1 simulation measurements
 %
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 2in]{source/picture/bai_6/light_sensor.PNG}
+%     \includegraphics[width = 2in]{source/picture/lab_5/light_sensor.PNG}
 %     \caption{An example of a light sensor}
 %     \label{altium_2a}
 % \end{figure}
@@ -874,7 +874,7 @@ The theoretical calculations and verified LTspice 26.1.1 simulation measurements
 % The schematic of this circuit is proposed as follows, which is based on a voltage follower circuit:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 4in]{source/picture/bai_6/altium_2.PNG}
+%     \includegraphics[width = 4in]{source/picture/lab_5/altium_2.PNG}
 %     \caption{Light sensor schematic in Altium}
 %     \label{altium_2b}
 % \end{figure}

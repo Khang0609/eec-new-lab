@@ -24,7 +24,7 @@ The IGFET or MOSFET is a voltage controlled field effect transistor that differs
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/jfet1_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/jfet1_circuit.png}
     \caption{JFET circuit in LTspice}
     \label{jfet_1}
 \end{figure}
@@ -33,7 +33,7 @@ In the first simulation, a DC sweep for input source $V_1$ is performed, varying
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/jfet1_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/jfet1_dcsweep_profile.png}
     \caption{DC Sweep simulation profile}
     \label{jfet_2}
 \end{figure}
@@ -53,13 +53,13 @@ In this simulation, more details for the I-V characteristics are obtained. Inste
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_6/jfet2_sweep_v2.png}
+        \includegraphics[width=\textwidth]{source/picture/lab_5/jfet2_sweep_v2.png}
         \caption{Primary DC sweep source $V_2$}
         \label{jfet_4}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{source/picture/bai_6/jfet2_sweep_v1.png}
+        \includegraphics[width=\textwidth]{source/picture/lab_5/jfet2_sweep_v1.png}
         \caption{Secondary DC sweep source $V_1$}
         \label{jfet_5}
     \end{minipage}
@@ -76,7 +76,7 @@ This is the first biasing configuration for a JFET, where the Gate terminal is r
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 0.55\textwidth]{source/picture/bai_6/jfet3_selfbias_circuit.png}
+    \includegraphics[width = 0.55\textwidth]{source/picture/lab_5/jfet3_selfbias_circuit.png}
     \caption{Self-bias configuration schematic}
     \label{jfet_7}
 \end{figure}
@@ -92,7 +92,7 @@ Students implement this voltage-divider configuration in LTspice using \texttt{J
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 0.55\textwidth]{source/picture/bai_6/jfet4_vdivider_circuit.png}
+    \includegraphics[width = 0.55\textwidth]{source/picture/lab_5/jfet4_vdivider_circuit.png}
     \caption{Voltage-divider configuration}
     \label{jfet_8}
 \end{figure}
@@ -110,7 +110,7 @@ The Depletion-mode MOSFET, which is less common than the enhancement mode types.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/dfet1_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/dfet1_circuit.png}
     \caption{DFET verification in LTspice}
     \label{dfet_1}
 \end{figure}
@@ -119,7 +119,7 @@ The device for a common DFET is \texttt{MbreakND}. After a DC sweep simulation w
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/dfet1_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/dfet1_dcsweep_profile.png}
     \caption{DC Sweep simulation profile in LTspice (sweeping gate voltage $V_1$ linearly from $-5\,\text{V}$ to $0\,\text{V}$ with a step of $0.1\,\text{V}$)}
     \label{dfet_profile}
 \end{figure}
@@ -135,7 +135,7 @@ Students implement this self-bias DFET circuit in LTspice, capture the operating
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 0.55\textwidth]{source/picture/bai_6/dfet2_selfbias_circuit.png}
+    \includegraphics[width = 0.55\textwidth]{source/picture/lab_5/dfet2_selfbias_circuit.png}
     \caption{Self-bias configuration for DFET}
     \label{dfet_3}
 \end{figure}
@@ -157,7 +157,7 @@ The validation of an EFET in LTspice is presented below. The typical EFET in LTs
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_6/efet_circuit.png}
+    \includegraphics[width = 3.2in]{source/picture/lab_5/efet_circuit.png}
     \caption{EFET validation}
     \label{efet_1}
 \end{figure}
@@ -165,7 +165,7 @@ The validation of an EFET in LTspice is presented below. The typical EFET in LTs
 A DC sweep simulation with $V_1$ varying from $-1\,\text{V}$ to $5\,\text{V}$ is performed, with the profile and results shown below:
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.8in]{source/picture/bai_6/efet_dcsweep_profile.png}
+    \includegraphics[width = 3.8in]{source/picture/lab_5/efet_dcsweep_profile.png}
     \caption{DC Sweep simulation profile in LTspice (sweeping gate voltage $V_1$ linearly from $-1\,\text{V}$ to $5\,\text{V}$ with a step of $0.1\,\text{V}$)}
     \label{efet_profile}
 \end{figure}
@@ -184,7 +184,7 @@ In this configuration, the gate terminal is connected to the drain through a lar
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 0.55\textwidth]{source/picture/bai_6/efet2_drainfeedback_circuit.png}
+    \includegraphics[width = 0.55\textwidth]{source/picture/lab_5/efet2_drainfeedback_circuit.png}
     \caption{Drain-feedback schematic ($R_G = 10\,\text{M}\Omega$, $R_D = 2\,\text{k}\Omega$)}
     \label{efet_drainfeedback_circuit}
 \end{figure}
@@ -200,7 +200,7 @@ In this configuration, the gate terminal is biased by a resistive voltage divide
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 0.55\textwidth]{source/picture/bai_6/efet2_vdivider_circuit.png}
+    \includegraphics[width = 0.55\textwidth]{source/picture/lab_5/efet2_vdivider_circuit.png}
     \caption{Voltage-divider schematic ($R_1 = 3.3\,\text{M}\Omega$, $R_2 = 2.2\,\text{M}\Omega$)}
     \label{efet_vdivider_circuit}
 \end{figure}
@@ -216,7 +216,7 @@ In this circuit arrangement an Enhancement-mode N-channel MOSFET is used to swit
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_switch_circuit.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_switch_circuit.png}
     \caption{E-MOSFET used as a switch schematic in LTspice ($R_{IN} = 4.7\,\text{k}\Omega$, $R_{GS} = 47\,\text{k}\Omega$, $R_{LOAD} = 100\,\Omega$, $V_{DD} = 12\,\text{V}$)}
     \label{fet_app_1}
 \end{figure}
@@ -246,7 +246,7 @@ As the motor load is inductive, a simple flywheel diode is connected across the 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_6/efet_motor_circuit.png}
+    \includegraphics[width = 3.5in]{source/picture/lab_5/efet_motor_circuit.png}
     \caption{Simple motor controller schematic in LTspice using an E-MOSFET ($M_1$), flywheel diode ($D_1$), and Zener protection diode ($D_2$)}
     \label{fet_app_2}
 \end{figure}
@@ -258,7 +258,7 @@ A transient simulation is performed using a $0\,\text{V}$ to $5\,\text{V}$ TTL s
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_6/efet_motor_tran_profile.png}
+    \includegraphics[width = 4in]{source/picture/lab_5/efet_motor_tran_profile.png}
     \caption{Transient simulation profile in LTspice (\texttt{.tran 0 40m 0 10u}): stop time $40\,\text{ms}$ and maximum timestep $10\,\mu\text{s}$ to capture fast switching spikes}
     \label{efet_motor_tran_profile}
 \end{figure}
@@ -292,7 +292,7 @@ Construct the Common-Source N-Channel E-MOSFET Switching / Transfer Stage shown 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width = 6.5cm]{source/picture/bai_6/lab6_adv1_circuit.png}
+    \includegraphics[width = 6.5cm]{source/picture/lab_5/lab6_adv1_circuit.png}
     \caption{Common-Source E-MOSFET circuit schematic for transfer and $R_{DS(\text{on})}$ extraction in LTspice}
     \label{lab6_adv1_de}
 \end{figure}
@@ -373,13 +373,13 @@ Construct the Low-Side E-MOSFET Inductive Load Switch with Anti-Parallel Flywhee
     \centering
     \begin{minipage}[t]{0.47\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/lab6_adv2_circuit.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/lab6_adv2_circuit.png}
         \caption{Low-side E-MOSFET inductive load switching schematic (\texttt{Adv02})}
         \label{lab6_adv2_de}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.50\textwidth}
         \centering
-        \includegraphics[width = \textwidth]{source/picture/bai_6/lab6_adv2_pulse.png}
+        \includegraphics[width = \textwidth]{source/picture/lab_5/lab6_adv2_pulse.png}
         \caption{Pulse gate-drive source configuration (\texttt{V\_PULSE})}
         \label{lab6_adv2_pulse}
     \end{minipage}
@@ -444,7 +444,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 %
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 3.5in]{source/picture/bai_6/fet_app_3.PNG}
+%     \includegraphics[width = 3.5in]{source/picture/lab_5/fet_app_3.PNG}
 %     \caption{Full Motor controller with N and P channel EFET}
 %     \label{fet_app_3}
 % \end{figure}
@@ -459,7 +459,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 % Pushbuttons or switches connect two points in a circuit when you press them. In a system, button is a traditional input method. The figure bellow is an example of a simple button, which is the target of this exercise:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 2in]{source/picture/bai_6/ChipI_Button.jpg}
+%     \includegraphics[width = 2in]{source/picture/lab_5/ChipI_Button.jpg}
 %     \caption{An example of a button}
 %     \label{altium_1a}
 % \end{figure}
@@ -467,7 +467,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 % The schematic of this circuit is proposed as follows:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 4in]{source/picture/bai_6/altium_1.PNG}
+%     \includegraphics[width = 4in]{source/picture/lab_5/altium_1.PNG}
 %     \caption{Button schematic in Altium}
 %     \label{altium_1b}
 % \end{figure}
@@ -479,7 +479,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 %
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 2in]{source/picture/bai_6/light_sensor.PNG}
+%     \includegraphics[width = 2in]{source/picture/lab_5/light_sensor.PNG}
 %     \caption{An example of a light sensor}
 %     \label{altium_2a}
 % \end{figure}
@@ -487,7 +487,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 % The schematic of this circuit is proposed as follows, which is based on a voltage follower circuit:
 % \begin{figure}[!htp]
 %     \centering
-%     \includegraphics[width = 4in]{source/picture/bai_6/altium_2.PNG}
+%     \includegraphics[width = 4in]{source/picture/lab_5/altium_2.PNG}
 %     \caption{Light sensor schematic in Altium}
 %     \label{altium_2b}
 % \end{figure}

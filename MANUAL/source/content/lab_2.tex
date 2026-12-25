@@ -20,7 +20,7 @@ In this tutorial, the simple series diode--resistor circuit shown below is used 
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_2/diode_1.PNG}
+    \includegraphics[width=3in]{source/picture/lab_2/diode_1.PNG}
     \caption{\textit{A simple series diode simulation circuit in LTspice}}
     \label{bai2_pic01}
 \end{figure}
@@ -43,7 +43,7 @@ In this tutorial, the simple series diode--resistor circuit shown below is used 
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=6in]{source/picture/bai_2/12_RunSimulationNotConfigAxis.png}
+    \includegraphics[width=6in]{source/picture/lab_2/12_RunSimulationNotConfigAxis.png}
     \caption{\textit{Waveform viewer window launched after running the DC Sweep simulation}}
     \label{bai2_pic12}
 \end{figure}
@@ -52,7 +52,7 @@ To plot the current flowing through the diode, right-click inside the black wave
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_2/14_ChooseID1ToYAxis.png}
+    \includegraphics[width=4in]{source/picture/lab_2/14_ChooseID1ToYAxis.png}
     \caption{\textit{Selecting \texttt{I(D1)} in the Add Traces dialog}}
     \label{bai2_pic14}
 \end{figure}
@@ -62,7 +62,7 @@ Select \textbf{I(D1)} and click \textbf{OK}. The resulting diode current curve v
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=6in]{source/picture/bai_2/15_ResultAfterAddYAxis.png}
+    \includegraphics[width=6in]{source/picture/lab_2/15_ResultAfterAddYAxis.png}
     \caption{\textit{Simulated diode current \texttt{I(D1)} versus input voltage sweep \texttt{V1}}}
     \label{bai2_pic15}
 \end{figure}
@@ -70,14 +70,14 @@ Select \textbf{I(D1)} and click \textbf{OK}. The resulting diode current curve v
 \textbf{Step 5: Adjust Trace Appearance and Export Simulation Data.} To make the plotted curve thicker and clearer, open \textbf{Tools $\rightarrow$ Settings $\rightarrow$ Waveforms} (or click the \textbf{Settings} gear icon) and increase \textbf{Data trace width} (e.g., to \texttt{4}). You can also right-click the \texttt{I(D1)} label at the top of the plot window to change its trace color.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_2/16_ChangeWidthTrace.png}
+    \includegraphics[width=4in]{source/picture/lab_2/16_ChangeWidthTrace.png}
     \caption{\textit{Increasing Data trace width for better readability}}
     \label{bai2_pic16}
 \end{figure}
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_2/17_ChangeColorTrace.png} 
+    \includegraphics[width=4in]{source/picture/lab_2/17_ChangeColorTrace.png} 
     \caption{\textit{Changing the colour of data trace width}}
     \label{bai2_pic17}
 \end{figure}
@@ -87,7 +87,7 @@ After updating the trace width, the waveform plot appears as follows:
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=6in]{source/picture/bai_2/18_ResultAfterConfigTrace.png}
+    \includegraphics[width=6in]{source/picture/lab_2/18_ResultAfterConfigTrace.png}
     \caption{\textit{Simulation plot after increasing the trace width}}
     \label{bai2_pic18}
 \end{figure}
@@ -96,7 +96,7 @@ To export the numerical data of every sweep point to a text file, click the wave
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_2/data.PNG}
+    \includegraphics[width=3in]{source/picture/lab_2/data.PNG}
     \caption{\textit{Exported DC Sweep data viewed in Notepad}}  
     \label{bai2_pic18a}
 \end{figure}
@@ -107,7 +107,7 @@ From the exported data, when $V_1 < 0.7\,\text{V}$, the diode current is negligi
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=4in]{source/picture/bai_2/horizontalAxis.png}
+    \includegraphics[width=4in]{source/picture/lab_2/horizontalAxis.png}
     \caption{\textit{Configuring the Horizontal Axis quantity to diode voltage in LTspice}}
     \label{bai2_pic18b}
 \end{figure}
@@ -116,7 +116,7 @@ In the \textbf{Quantity Plotted} box, replace \texttt{V1} with the diode anode v
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=6.0in]{source/picture/bai_2/diode_2.PNG}
+    \includegraphics[width=6.0in]{source/picture/lab_2/diode_2.PNG}
     \caption{\textit{Simulated $V\text{--}I$ characteristic curve of the diode}}
     \label{bai2_pic18c}
 \end{figure}
@@ -126,7 +126,7 @@ This characteristic confirms that in forward bias, the diode conducts sharply on
 \textbf{Step 7: Run DC Operating Point (\texttt{.op}) Analysis.} To inspect the steady-state bias voltages and currents at the fixed $5\,\text{V}$ supply without sweeping, right-click the \texttt{.dc V1 0 5 0.1} directive on the schematic to open the \textbf{Configure Analysis} dialog, switch to the \textbf{DC op pnt} tab, and click \textbf{OK} so the directive updates to \texttt{.op}.
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_2/diode_3.PNG}
+    \includegraphics[width=3in]{source/picture/lab_2/diode_3.PNG}
     \caption{\textit{Adding the \texttt{.op} SPICE directive for DC operating point analysis}}
     \label{bai2_pic19}
 \end{figure}
@@ -136,7 +136,7 @@ Click \textbf{Run} to execute the \texttt{.op} analysis and view the operating p
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=3in]{source/picture/bai_2/diode_4.PNG}
+    \includegraphics[width=3in]{source/picture/lab_2/diode_4.PNG}
     \caption{\textit{DC operating point calculation output in LTspice}}
     \label{bai2_pic20}
 \end{figure}
@@ -145,7 +145,7 @@ Close the text window, left-click on the wire at node \texttt{A} to display the 
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width=2.7in]{source/picture/bai_2/21_EnableBiasCurrentDisplay.png}
+    \includegraphics[width=2.7in]{source/picture/lab_2/21_EnableBiasCurrentDisplay.png}
     \caption{\textit{Displaying node voltage and diode current directly on the schematic using \texttt{.op Data Label}}}
     \label{bai2_pic21}
 \end{figure}
@@ -197,7 +197,7 @@ Similar to the previous exercise, determine the value of the voltage $V_{D1}$, $
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_2/Lab02_Ex_02.png}
+    \includegraphics[width = 4.5in]{source/picture/lab_2/Lab02_Ex_02.png}
     \caption{Find the voltage and the current in the given circuit}
     \label{lab02_ex02}
 \end{figure}
@@ -242,7 +242,7 @@ In LTspice, circuit analysis problems from the lecture can be simulated to verif
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 5in]{source/picture/bai_2/diode_10.PNG}  
+    \includegraphics[width = 5in]{source/picture/lab_2/diode_10.PNG}  
     \caption{Circuit analysis with diode}
     \label{lab02_ex088}
 \end{figure}
@@ -290,7 +290,7 @@ The circuits in Figure~\ref{lab02_ex031} are known as clampers or DC restorers. 
 \\
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_2/diode_11.PNG}
+    \includegraphics[width = 4in]{source/picture/lab_2/diode_11.PNG}
     \caption{Clamper circuit using diode}
     \label{lab02_ex031}
 \end{figure}
@@ -335,7 +335,7 @@ The corruption of main power can be crucial in many different situations. For in
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_2/diode_12.PNG}
+    \includegraphics[width = 3.5in]{source/picture/lab_2/diode_12.PNG}
     \caption{Power switching circuit}
     \label{lab02_ex05_power}
 \end{figure}
@@ -384,7 +384,7 @@ In this exercise, an alternating sinusoidal source is used to build a half-wave 
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_2/diode_6.PNG}
+    \includegraphics[width = 3.5in]{source/picture/lab_2/diode_6.PNG}
     \caption{Half-wave Rectifier with Sine Voltage Source}
     \label{lab02_ex06}
 \end{figure}
@@ -403,7 +403,7 @@ Place a \textbf{Voltage Source} (\texttt{V1}) by clicking the \textbf{Voltage So
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 3.5in]{source/picture/bai_2/SINE.PNG}
+    \includegraphics[width = 3.5in]{source/picture/lab_2/SINE.PNG}
     \caption{SINE function of Independent Voltage Source - V1}
     \label{lab02_ex06_step0}
 \end{figure}
@@ -413,7 +413,7 @@ Next, place diode \texttt{D1} (press \textbf{D} or click the \textbf{Diode} icon
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_2/diode_7.PNG}
+    \includegraphics[width = 4in]{source/picture/lab_2/diode_7.PNG}
     \caption{Labeling input and output nets on the LTspice schematic}
     \label{lab02_ex06_step1}
 \end{figure}
@@ -424,7 +424,7 @@ To observe the rectified output waveform in the time domain, click the icon (\te
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_2/diode_8.PNG}
+    \includegraphics[width = 3.2in]{source/picture/lab_2/diode_8.PNG}
     \caption{Configuring the Transient simulation command in LTspice}
     \label{lab02_ex06_step2}
 \end{figure}
@@ -434,14 +434,14 @@ Click the \textbf{Run} button on the toolbar to execute the transient simulation
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 3.2in]{source/picture/bai_2/diode.PNG}    
+    \includegraphics[width = 3.2in]{source/picture/lab_2/diode.PNG}    
     \caption{Voltage probe for simulation tracing}
     \label{lab02_ex06_step31}
 \end{figure}
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 5in]{source/picture/bai_2/diode_9.PNG}    
+    \includegraphics[width = 5in]{source/picture/lab_2/diode_9.PNG}    
     \caption{Simulated waveform for the half-wave rectifier circuit}
     \label{lab02_ex06_step32}
 \end{figure}
@@ -472,7 +472,7 @@ The tracking point can also be inspected directly on the LTspice waveform window
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4.5in]{source/picture/bai_2/2_ex_6-cursor.png}
+    \includegraphics[width = 4.5in]{source/picture/lab_2/2_ex_6-cursor.png}
     \caption{Using the waveform cursor in LTspice to inspect the peak value of \texttt{V(vout)}}
     \label{lab02_ex06_cursor}
 \end{figure}
@@ -483,7 +483,7 @@ The following circuit is known as a full-wave bridge diode rectifier. Given that
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=5in]{source/picture/bai_2/LAB2_EX7_de.png}
+    \includegraphics[width=5in]{source/picture/lab_2/LAB2_EX7_de.png}
     \caption{Full-wave bridge rectifier}
     \label{lab2_ex7_de}
 \end{figure}
@@ -532,7 +532,7 @@ The Zener diode has a well-defined reverse-breakdown voltage, at which it starts
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_2/zener_3.PNG}
+    \includegraphics[width = 4in]{source/picture/lab_2/zener_3.PNG}
     \caption{Electrical characteristic of Zener diode}
     \label{lab02_zener_char}
 \end{figure}
@@ -541,7 +541,7 @@ In this exercise, a Zener diode is used to design a voltage regulator circuit. T
 
 \begin{figure}[!htp]
     \centering
-    \includegraphics[width = 4in]{source/picture/bai_2/zener_1.PNG}
+    \includegraphics[width = 4in]{source/picture/lab_2/zener_1.PNG}
     \caption{Voltage regulator using Zener diode}
     \label{lab02_zener_circuit}
 \end{figure}
@@ -595,7 +595,7 @@ In this exercise, we are building step by step an AC to DC voltage source transf
     \item \textbf{Step 1:} The rectified voltage without any filtering or being regulated (Figure~\ref{lab2_ex9_step1}).
         \begin{figure}[H]  
             \centering
-            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step1.png}
+            \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex9_step1.png}
             \caption{The rectified voltage without any filtering or being regulated}
             \label{lab2_ex9_step1}
         \end{figure}
@@ -609,7 +609,7 @@ In this exercise, we are building step by step an AC to DC voltage source transf
     \item \textbf{Step 2:} Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor (Figure~\ref{lab2_ex9_step2}).
         \begin{figure}[H]
             \centering
-            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step2.png}
+            \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex9_step2.png}
             \caption{Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}
             \label{lab2_ex9_step2}
         \end{figure}
@@ -626,7 +626,7 @@ In this exercise, we are building step by step an AC to DC voltage source transf
     
         \begin{figure}[H]
             \centering
-            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step3.png}
+            \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex9_step3.png}
             \caption{Rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}
             \label{lab2_ex9_step3}
         \end{figure}
@@ -640,7 +640,7 @@ In this exercise, we are building step by step an AC to DC voltage source transf
     \item \textbf{Step 4:} Add a Zener diode as in Figure~\ref{lab2_ex9_step4} with the Zener voltage property set to $22\,\text{V}$, then simulate the circuit and comment or explain the result.
         \begin{figure}[H]
             \centering
-            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step4.png}
+            \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex9_step4.png}
             \caption{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}
             \label{lab2_ex9_step4}
         \end{figure}
@@ -656,7 +656,7 @@ In this exercise, we are building step by step an AC to DC voltage source transf
         
         \begin{figure}[H]
             \centering
-            \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex9_step5.png}
+            \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex9_step5.png}
             \caption{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}
             \label{lab2_ex9_step5}
         \end{figure}
@@ -678,7 +678,7 @@ Figure~\ref{incomplete2596} describes an incomplete Analog Devices \texttt{LT107
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step1.png}
+    \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex10_step1.png}
     \caption{Incomplete switching power supply circuit}
     \label{incomplete2596}
 \end{figure}
@@ -701,7 +701,7 @@ Figure~\ref{incomplete2596} describes an incomplete Analog Devices \texttt{LT107
 Next, add a $33\,\mu\text{H}$ inductor to the circuit as shown in Figure~\ref{lab2_ex10_step2}, then re-run the simulation and explain any improvements.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step2.png}
+    \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex10_step2.png}
     \caption{A $33\,\mu\text{H}$ inductor added to the circuit}
     \label{lab2_ex10_step2}
 \end{figure}
@@ -716,7 +716,7 @@ Next, add a $33\,\mu\text{H}$ inductor to the circuit as shown in Figure~\ref{la
 Continue, add a $5\,\text{V}$ Zener diode to the circuit as shown in Figure~\ref{lab2_ex10_step3}, change the capacitor to $220\,\mu\text{F}$, add a current marker to the Zener diode, re-run the simulation and explain the role of the Zener diode in the circuit.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{source/picture/bai_2/lab2_ex10_step3.png}
+    \includegraphics[width=\linewidth]{source/picture/lab_2/lab2_ex10_step3.png}
     \caption{A $5\,\text{V}$ Zener diode added to the circuit}
     \label{lab2_ex10_step3}
 \end{figure}
@@ -741,7 +741,7 @@ In this exercise, students reuse the series circuit from Figure~\ref{bai2_pic01}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.5in]{source/picture/bai_2/lab2_ex11_de.png}
+    \includegraphics[width=3.5in]{source/picture/lab_2/lab2_ex11_de.png}
     \caption{Series diode--resistor circuit with a \texttt{1N4148} diode for temperature analysis}
     \label{lab2_ex11_de}
 \end{figure}
@@ -806,7 +806,7 @@ In this exercise, students examine the ripple behavior of a filtered full-wave b
 \textbf{Step 1:} Baseline full-wave bridge rectifier with a light load ($C_1 = 47\,\mu\text{F}$, $R_1 = 1\,\text{k}\Omega$), as shown in Figure~\ref{lab2_ex12_step1}. Plot \texttt{V(out)} and \texttt{I(D3)} and observe how the capacitor charges and discharges.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step1.png}
+    \includegraphics[width=0.5\linewidth]{source/picture/lab_2/lab2_ex12_step1.png}
     \caption{Filtered full-wave bridge rectifier with $C_1 = 47\,\mu\text{F}$ and $R_1 = 1\,\text{k}\Omega$}
     \label{lab2_ex12_step1}
 \end{figure}
@@ -821,7 +821,7 @@ In this exercise, students examine the ripple behavior of a filtered full-wave b
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step2.png}
+    \includegraphics[width=0.5\linewidth]{source/picture/lab_2/lab2_ex12_step2.png}
     \caption{Bridge rectifier under a heavier load ($C_1 = 47\,\mu\text{F}$, $R_1 = 220\,\Omega$)}
     \label{lab2_ex12_step2}
 \end{figure}
@@ -836,7 +836,7 @@ In this exercise, students examine the ripple behavior of a filtered full-wave b
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{source/picture/bai_2/lab2_ex12_step3.png}
+    \includegraphics[width=0.5\linewidth]{source/picture/lab_2/lab2_ex12_step3.png}
     \caption{Bridge rectifier with increased filter capacitance ($C_1 = 470\,\mu\text{F}$, $R_1 = 220\,\Omega$)}
     \label{lab2_ex12_step3}
 \end{figure}
