@@ -269,7 +269,7 @@
     11 & Precision Rectifier & \texttt{ex11.asc} & Advanced & \texttt{.tran 10ms} & $<1\%$ \\ \hline
     12 & Diff. Amp + LPF & \texttt{ex12.asc} & Advanced & \texttt{.tran 5ms}, \texttt{.ac dec 100 10 100k} & $<1\%$ \\ \hline
 }
-\instr{Advanced exercises: (1) Precision Half-Wave Rectifier (\texttt{ex11.asc}), (2) Differential Amplifier with Cascaded LPF (\texttt{ex12.asc}).}
+\noindent{\small\textbf{Advanced exercises:} (1) \textbf{Precision Half-Wave Rectifier (\texttt{Sec. 4.1}):} places diode \texttt{D3} inside the op-amp feedback loop to compensate the $0.7\,\text{V}$ drop and rectify a $0.5\,\text{V}$, $1\,\text{kHz}$ sine wave without threshold loss (\texttt{.tran 10ms}); (2) \textbf{Differential Amplifier with Cascaded LPF (\texttt{Sec. 4.2}):} cascades two parallel-$RC$ op-amp stages to amplify a differential input and verify DC gain, phase, and $-40\,\text{dB/decade}$ roll-off (\texttt{.tran 5ms}, \texttt{.ac dec 100 10 100k}).}\par\vspace{4pt}
 \begin{figure}[!htp]
     \centering
     \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab4_sample-10.png}}
@@ -314,7 +314,7 @@
     11 & Bridge Rectifier & \texttt{ex11.asc} & Advanced & \texttt{.tran 0.1} & $<2\%$ \\ \hline
     12 & BJT + Zener Regulator & \texttt{ex12.asc} & Advanced & \texttt{.op}, \texttt{.dc Vi 5 25 0.5} & $<1\%$ \\ \hline
 }
-\instr{Advanced exercises: (1) Full-Wave Bridge Rectifier (\texttt{ex11.asc}), (2) BJT + Zener Series Voltage Regulator (\texttt{ex12.asc}).}
+\noindent{\small\textbf{Advanced exercises:} (1) \textbf{Full-Wave Bridge Rectifier (\texttt{Sec. 11.1}):} rectifies a $24\,\text{V}_{\text{RMS}}$, $60\,\text{Hz}$ source with $C = 2200\,\mu\text{F}$ and $R_L = 100\,\Omega$ to compare peak output ($32.6\,\text{V}$) and ripple ($\approx 1.235\,\text{V}$) against theory (\texttt{.tran 0.1}); (2) \textbf{BJT and Zener Series Voltage Regulator (\texttt{Sec. 11.2}):} pairs a $12\,\text{V}$ custom Zener diode with an NPN pass transistor ($\beta = 50$) to verify $V_o \approx 11.3\,\text{V}$, branch currents, and minimum regulation input $V_{i,\min} \approx 12.05\,\text{V}$ (\texttt{.op}, \texttt{.dc}).}\par\vspace{4pt}
 \begin{figure}[!htp]
     \centering
     \fbox{\includegraphics[width=0.78\linewidth]{source/picture/lab6_sample-40.png}}

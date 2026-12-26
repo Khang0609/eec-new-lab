@@ -444,17 +444,19 @@ Based on the labeled circuit ($V_1 = +6\text{ V}$, $V_2 = -9\text{ V}$, $R_1 = 4
           Since $V_{D2} < 0.7\text{ V}$, $D_2$ is reverse-biased, confirming that $D_2$ is \textbf{OFF} ($I_{D2} = 0\text{ A}$).
 \end{itemize}
 
-\section{Full-Wave Bridge Rectifier (Advanced)}
+\section{Advanced Exercises}
+
+\subsection{Full-Wave Bridge Rectifier}
 Implement the full-wave bridge rectifier with a smoothing capacitor in LTspice. The AC sine source has an RMS voltage of $24\text{ V}$ ($V_p = 24\sqrt{2} \approx 34\text{ V}$) and frequency $f = 60\text{ Hz}$, with smoothing capacitor $C = 2200\text{ }\mu\text{F}$ and load resistor $R_L = 100\text{ }\Omega$.
 
 \labfig[0.28\textheight]{source/picture/lab_6/Midterm11.png}{\textit{Full-Wave Bridge Rectifier with Smoothing Capacitor}}{bridge_rectifier_template}
 
-\subsection{LTspice Simulation}
+\subsubsection{LTspice Simulation}
 Run the Transient (\texttt{.tran 0.1}) simulation in LTspice to plot both the input AC voltage $V_{in}(t)$ and the rectified output voltage $V_{out}(t)$. Measure the peak output voltage $V_{out,\text{peak}}$ and the peak-to-peak ripple voltage $\Delta V_{\text{ripple}}$.
 
 \labfig[0.28\textheight]{source/picture/lab_6/Midterm11_sim.png}{\textit{LTspice Transient Simulation for Full-Wave Bridge Rectifier}}{midterm11_sim}
 
-\subsection{Theory calculation}
+\subsubsection{Theory calculation}
 In order to confirm with the simulation results above, calculate the theoretical peak output voltage and peak-to-peak ripple voltage assuming $V_F = 0.7\text{ V}$ per diode.
 \labfig[0.28\textheight]{source/picture/lab_6/Midterm11_circuit.png}{\textit{LTspice Full-Wave Bridge Rectifier circuit}}{midterm11_circuit}
 \begin{itemize}
@@ -479,18 +481,18 @@ In order to confirm with the simulation results above, calculate the theoretical
           \]
 \end{itemize}
 
-\section{BJT and Zener Series Voltage Regulator (Advanced)}
+\subsection{BJT and Zener Series Voltage Regulator}
 Implement the series voltage regulator circuit below in LTspice with load resistor $R_L = 1\text{ k}\Omega$. Use \texttt{.model QBreakN NPN(Bf=50)} for $Q_1$ ($\beta = 50$, $V_{BE} = 0.7\text{ V}$) and a custom Zener model \texttt{.model DZ\_12V D(Is=1e-12 Rs=0.5 BV=12 IBV=1m)} for $V_Z = 12\text{ V}$.
 
 \labfig[0.28\textheight]{source/picture/lab_6/Midterm12.png}{\textit{BJT and Zener Series Voltage Regulator}}{bjt_zener_regulator_template}
 
-\subsection{LTspice Simulation}
+\subsubsection{LTspice Simulation}
 Run the DC Operating Point (\texttt{.op}) simulation in LTspice and capture the screen showing all components along with the node voltages and branch currents. Optionally, run a DC Sweep (\texttt{.dc Vi 5 25 0.5}) to observe the input voltage threshold where $V_o$ becomes regulated.
 
 \labfigop[0.38\textheight]{source/picture/lab_6/Midterm12_sim.png}{\textit{LTspice DC Operating Point Simulation for Series Voltage Regulator}}{midterm12_sim}
 
 \labfig[0.25\textheight]{source/picture/lab_6/Midterm12_sweep.png}{\textit{LTspice DC Sweep Simulation of $V_o$ vs. $V_i$}}{midterm12_sweep}
-\subsection{Theory calculation}
+\subsubsection{Theory calculation}
 Your calculations are required here to confirm the regulated output voltage $V_o$, load current $I_L$, base current $I_B$, Zener current $I_Z$, and the minimum input voltage $V_{i,\min}$ required to maintain regulation.
 
 \begin{itemize}

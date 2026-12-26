@@ -13,15 +13,16 @@ Operational amplifiers are used with degenerative (or negative) feedback which r
 
 Closed-loop circuits can be of the inverting configuration or non-inverting configuration.
 
-\subsection{Non inverting configuration}
+\begingroup\renewcommand{\subsectionbreak}{}\subsection{Non inverting configuration}\endgroup
 
 The typical circuit for this configuration is shown in the figure bellow:
-\labfigop[0.40\textheight]{source/picture/lab_4/assignment/template/intro1_sim.png}{Non inverting configuration}{lab05_manual1}
+\labfigop[0.34\textheight]{source/picture/lab_4/assignment/template/intro1_sim.png}{Non inverting configuration}{lab05_manual1}
 
 The new component, named also OPAMP (Operational Amplifier) is easily found in the favorite list of the PSPICE.
 
 In order to explain the 4V at the ouput, it is obviously that $V(+) = V(-) = 2V$ in a closed loop configuration. Therefore, from a resistor bridge at the output, $V_{OUT} = 4V$.
 
+\clearpage
 \subsection{Inverting configuration} In this configuration, the output is connected directly to a pin of the opamp as follow:
 \labfigop[0.36\textheight]{source/picture/lab_4/assignment/template/intro2_sim.png}{Inverting configuration}{lab05_manual2}
 As the output voltage is negative, which is inverted to the input, the name of this circuit is the invert connection. Students are proposed to perform calculations to confirm the output, which is $-2V$.
@@ -407,7 +408,9 @@ Students are proposed to implement this Op-amp astable multivibrator in LTspice 
 \labfig[0.28\textheight]{source/picture/lab_4/assignment/astable_multivibrator_transient.png}{Time Domain simulation results of the astable multivibrator}{lab05_astable_transient}
 
 The Time Domain simulation (\texttt{.tran 10m startup}) confirms self-sustained oscillation with a period of approximately $T \approx 2.2\text{ ms}$ ($f \approx 455\text{ Hz}$), matching the theoretical calculation.
-\subsection{Precision Half-Wave Rectifier (Advanced)}
+\section{Advanced Exercises}
+
+\subsection{Precision Half-Wave Rectifier}
 Standard diode rectifiers suffer from a forward voltage drop of approximately $0.7\text{ V}$, which causes significant distortion for small-amplitude signals. By placing a diode ($D_3$) inside the negative feedback loop of an Op-amp (a ``super diode''), the Op-amp automatically compensates for the $0.7\text{ V}$ drop, allowing accurate rectification of millivolt-level signals, as shown in Figure~\ref{lab05_precision_rectifier_template}.
 
 \labfig[0.28\textheight]{source/picture/lab_4/assignment/template/ex11.png}{Precision half-wave rectifier template in LTspice}{lab05_precision_rectifier_template}
@@ -426,7 +429,7 @@ Students are proposed to implement this precision half-wave rectifier in LTspice
 \labfig[0.28\textheight]{source/picture/lab_4/assignment/precision_rectifier_transient.png}{Time Domain simulation results of the precision half-wave rectifier}{lab05_precision_rectifier_transient}
 
 The Time Domain simulation (\texttt{.tran 10ms}) confirms that $V_{OUT}$ accurately tracks the positive half-cycles up to $500\text{ mV}$ ($0.5\text{ V}$) with zero threshold loss, while cleanly clipping the negative half-cycles at $0\text{ V}$.
-\subsection{Differential Amplifier with Cascaded Low-Pass Filter (Advanced)}
+\subsection{Differential Amplifier with Cascaded Low-Pass Filter}
 In analog signal conditioning, a differential input signal often requires both amplification and high-frequency noise rejection. By cascading a differential amplifier with an active low-pass filter stage (using parallel $RC$ feedback networks in both stages), the circuit achieves a second-order low-pass frequency response while preserving the differential signal.
 
 \labfig[0.28\textheight]{source/picture/lab_4/assignment/template/ex12.png}{Differential amplifier with cascaded low-pass filter template in LTspice}{lab05_diff_amp_lpf_template}
