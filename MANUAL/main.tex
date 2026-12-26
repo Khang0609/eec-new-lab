@@ -31,20 +31,37 @@
   \begingroup
   \count255=0
   \loop\ifnum\count255<#1
-  \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
-  \advance\count255 by 1
+    \ifnum\count255>2
+      \ifdim\pagegoal<\maxdimen
+        \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\baselineskip+0.45cm\relax
+          \count255=#1
+        \else
+          \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
+          \advance\count255 by 1
+        \fi
+      \else
+        \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
+        \advance\count255 by 1
+      \fi
+    \else
+      \noindent\makebox[\linewidth]{\dotfill}\par\vspace{0.28cm}%
+      \advance\count255 by 1
+    \fi
   \repeat
   \endgroup
   \par\vspace{0.15cm}%
 }
 \newcommand{\labfig}[4][0.30\textheight]{%
-  \begin{figure}[htbp]
+  \begin{figure}[H]
     \centering
     \includegraphics[max width=\linewidth, max height=#1, keepaspectratio]{#2}
     \caption{#3}
     \label{#4}
   \end{figure}
 }
+
+\newcommand{\sectionbreak}{\ifnum\value{section}>0\clearpage\fi}
+\newcommand{\subsectionbreak}{\ifnum\value{subsection}>0\clearpage\fi}
 
 \input{preamble}
 \pagestyle{fancy}

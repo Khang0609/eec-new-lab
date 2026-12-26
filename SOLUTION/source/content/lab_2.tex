@@ -3,9 +3,9 @@
 \section{Introduction}
 This laboratory exercise demonstrates fundamental diode circuits and wave-shaping applications. Through theoretical calculations and LTspice simulations, students will analyze how diodes operate under DC and time-varying conditions. In addition to DC Operating Point (\texttt{.op}) analysis introduced in Lab 1, this lab introduces two essential simulation modes in LTspice:
 \begin{itemize}
-	\item \textbf{DC Sweep analysis (\texttt{.dc}):} Calculates steady-state node voltages and branch currents while sweeping an independent source, model parameter, or temperature across a specified range. Results can be plotted directly in the LTspice waveform viewer or exported as a text table.
-	\item \textbf{Transient analysis (\texttt{.tran}):} Computes circuit voltages and currents as functions of time, allowing observation of dynamic switching, rectification, clipping, and clamping behaviors.
-\end{itemize}  
+    \item \textbf{DC Sweep analysis (\texttt{.dc}):} Calculates steady-state node voltages and branch currents while sweeping an independent source, model parameter, or temperature across a specified range. Results can be plotted directly in the LTspice waveform viewer or exported as a text table.
+    \item \textbf{Transient analysis (\texttt{.tran}):} Computes circuit voltages and currents as functions of time, allowing observation of dynamic switching, rectification, clipping, and clamping behaviors.
+\end{itemize}
 
 The main objectives of Lab 2 are summarized as follows:
 \begin{itemize}
@@ -17,7 +17,7 @@ The main objectives of Lab 2 are summarized as follows:
 \section{Diode simulation circuit}
 In this tutorial, the simple series diode--resistor circuit shown below is used to demonstrate how to configure and run a DC Sweep simulation in LTspice.
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_1.PNG}{\textit{A simple series diode simulation circuit in LTspice}}{bai2_pic01}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_1.png}{\textit{A simple series diode simulation circuit in LTspice}}{bai2_pic01}
 
 \textbf{Step 1: Create a New Schematic.} Open LTspice, click \textbf{File $\rightarrow$ New Schematic} (or press \textbf{Ctrl + N}), and save the file into a dedicated \texttt{Lab2} folder (e.g., \texttt{Ex01.asc}).
 
@@ -56,7 +56,7 @@ After updating the trace width, the waveform plot appears as follows:
 
 To export the numerical data of every sweep point to a text file, click the waveform window to make it active, select \textbf{File $\rightarrow$ Export data as text}, choose \texttt{I(D1)}, click \textbf{OK}, and open the generated \texttt{.txt} file in Notepad.
 
-\labfig[0.25\textheight]{source/picture/lab_2/data.PNG}{\textit{Exported DC Sweep data viewed in Notepad}}{bai2_pic18a}
+\labfig[0.25\textheight]{source/picture/lab_2/data.png}{\textit{Exported DC Sweep data viewed in Notepad}}{bai2_pic18a}
 
 From the exported data, when $V_1 < 0.7\,\text{V}$, the diode current is negligible (on the order of $10^{-9}\,\text{A}$ at $0.3\,\text{V}$). When $V_1 = 1\,\text{V}$, the current rises to approximately $0.37\,\text{mA}$, which closely matches the practical diode model estimate $I \approx \frac{1\,\text{V} - 0.7\,\text{V}}{1\,\text{k}\Omega} = 0.30\,\text{mA}$. Students should also verify the simulated current at $V_1 = 2\,\text{V}$ and $V_1 = 4\,\text{V}$.
 
@@ -66,16 +66,16 @@ From the exported data, when $V_1 < 0.7\,\text{V}$, the diode current is negligi
 
 In the \textbf{Quantity Plotted} box, replace \texttt{V1} with the diode anode voltage \texttt{V(A)} (assuming the cathode is connected to ground), set the axis range from \textbf{Left:} \texttt{0V} to \textbf{Right:} \texttt{1V}, and click \textbf{OK}. The resulting diode $V\text{--}I$ characteristic curve is displayed below:
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_2.PNG}{\textit{Simulated $V\text{--}I$ characteristic curve of the diode}}{bai2_pic18c}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_2.png}{\textit{Simulated $V\text{--}I$ characteristic curve of the diode}}{bai2_pic18c}
 
 This characteristic confirms that in forward bias, the diode conducts sharply once the forward voltage reaches approximately $0.7\,\text{V}$.
 
 \textbf{Step 7: Run DC Operating Point (\texttt{.op}) Analysis.} To inspect the steady-state bias voltages and currents at the fixed $5\,\text{V}$ supply without sweeping, right-click the \texttt{.dc V1 0 5 0.1} directive on the schematic to open the \textbf{Configure Analysis} dialog, switch to the \textbf{DC op pnt} tab, and click \textbf{OK} so the directive updates to \texttt{.op}.
-\labfig[0.25\textheight]{source/picture/lab_2/diode_3.PNG}{\textit{Adding the \texttt{.op} SPICE directive for DC operating point analysis}}{bai2_pic19}
+\labfig[0.25\textheight]{source/picture/lab_2/diode_3.png}{\textit{Adding the \texttt{.op} SPICE directive for DC operating point analysis}}{bai2_pic19}
 
-Click \textbf{Run} to execute the \texttt{.op} analysis and view the operating point summary: 
+Click \textbf{Run} to execute the \texttt{.op} analysis and view the operating point summary:
 
-\labfigop[0.22\textheight]{source/picture/lab_2/diode_4.PNG}{\textit{DC operating point calculation output in LTspice}}{bai2_pic20}
+\labfigop[0.22\textheight]{source/picture/lab_2/diode_4.png}{\textit{DC operating point calculation output in LTspice}}{bai2_pic20}
 
 Close the text window, left-click on the wire at node \texttt{A} to display the diode forward voltage ($\approx 0.7\,\text{V}$) directly on the schematic. Place a second \texttt{.op Data Label}, right-click it, and change \texttt{\$} to \texttt{I(D1)} to display the diode current:
 
@@ -102,17 +102,17 @@ The voltages across the resistor $R_1$ and the diode $D_1$ are:
 \]
 \begin{itemize}
     \item \textbf{Case 1} ($R_1 = 220\,\Omega$): From ($*$), we have:
-    \begin{align*}
-        I &= \frac{5 - 0.7}{220 + 50} = \frac{4.3}{270} = \frac{43}{2700}\,\text{A} \approx 15.93\,\text{mA} \\
-        V_R &= \frac{43}{2700} \times 220 = \frac{473}{135}\,\text{V} \approx 3.504\,\text{V} \\
-        V_D &= 5 - 3.504 = 1.496\,\text{V} 
-    \end{align*}
+          \begin{align*}
+              I   & = \frac{5 - 0.7}{220 + 50} = \frac{4.3}{270} = \frac{43}{2700}\,\text{A} \approx 15.93\,\text{mA} \\
+              V_R & = \frac{43}{2700} \times 220 = \frac{473}{135}\,\text{V} \approx 3.504\,\text{V}                  \\
+              V_D & = 5 - 3.504 = 1.496\,\text{V}
+          \end{align*}
     \item \textbf{Case 2} ($R_1 = 1.5\,\text{k}\Omega = 1500\,\Omega$): From ($*$), we have:
-    \begin{align*}
-        I &= \frac{5 - 0.7}{1500 + 50} = \frac{4.3}{1550} = \frac{43}{15500}\,\text{A} \approx 2.774\,\text{mA} \\
-        V_R &= \frac{43}{15500} \times 1500 = \frac{129}{31}\,\text{V} \approx 4.161\,\text{V} \\
-        V_D &= 5 - 4.161 = 0.839\,\text{V} 
-    \end{align*}
+          \begin{align*}
+              I   & = \frac{5 - 0.7}{1500 + 50} = \frac{4.3}{1550} = \frac{43}{15500}\,\text{A} \approx 2.774\,\text{mA} \\
+              V_R & = \frac{43}{15500} \times 1500 = \frac{129}{31}\,\text{V} \approx 4.161\,\text{V}                    \\
+              V_D & = 5 - 4.161 = 0.839\,\text{V}
+          \end{align*}
 \end{itemize}
 
 \subsubsection{LTspice Simulation}
@@ -123,27 +123,27 @@ Configure the simulation directive to DC Operating Point (\texttt{.op}) and atta
 \labfig[0.28\textheight]{source/picture/lab_2/2_ex_1-2.png}{LTspice DC operating point simulation result with $R_1 = 1.5\,\text{k}\Omega$}{lab2_ex_1-2}
 
 \subsubsection{Comparison}
-In this section, the theory calculations and LTspice simulations are summarized in the table below to compare the difference. Students are supposed to fill all information in the table and give explanation of differences. 
+In this section, the theory calculations and LTspice simulations are summarized in the table below to compare the difference. Students are supposed to fill all information in the table and give explanation of differences.
 
 The theoretical calculations and LTspice simulation results are summarized in the table below for comparison:
 
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \resizebox{0.95\textwidth}{!}{%
-    \begin{tabular}{|c|c|c|c|c|c|c|}
-    \cline{2-7}
-    \multicolumn{1}{c|}{} & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{LTspice}} \\ \cline{2-7}
-    \multicolumn{1}{c|}{} & $V_R$ & $V_D$ & $I$ & $V_R$ & $V_D$ & $I$ \\ \hline
-    $R_1 = 220\,\Omega$ & $3.504\,\text{V}$ & $1.496\,\text{V}$ & $15.93\,\text{mA}$ & $4.268\,\text{V}$ & $0.732\,\text{V}$ & $19.401\,\text{mA}$ \\ \hline
-    $R_1 = 1.5\,\text{k}\Omega$ & $4.161\,\text{V}$ & $0.839\,\text{V}$ & $2.774\,\text{mA}$ & $4.318\,\text{V}$ & $0.682\,\text{V}$ & $2.878\,\text{mA}$ \\ \hline
-    \end{tabular}%
+        \begin{tabular}{|c|c|c|c|c|c|c|}
+            \cline{2-7}
+            \multicolumn{1}{c|}{}       & \multicolumn{3}{c|}{\textbf{Theory}} & \multicolumn{3}{c|}{\textbf{LTspice}}                                                                                    \\ \cline{2-7}
+            \multicolumn{1}{c|}{}       & $V_R$                                & $V_D$                                 & $I$                & $V_R$             & $V_D$             & $I$                 \\ \hline
+            $R_1 = 220\,\Omega$         & $3.504\,\text{V}$                    & $1.496\,\text{V}$                     & $15.93\,\text{mA}$ & $4.268\,\text{V}$ & $0.732\,\text{V}$ & $19.401\,\text{mA}$ \\ \hline
+            $R_1 = 1.5\,\text{k}\Omega$ & $4.161\,\text{V}$                    & $0.839\,\text{V}$                     & $2.774\,\text{mA}$ & $4.318\,\text{V}$ & $0.682\,\text{V}$ & $2.878\,\text{mA}$  \\ \hline
+        \end{tabular}%
     }
 \end{center}
 
 \vspace{0.3cm}
-In the above exercise results, the theoretical values differ from the LTspice simulation because theoretical calculations rely on the piecewise-linear complete diode model ($V_F = 0.7\,\text{V}$ in series with a fixed internal resistance $r = 50\,\Omega$), whereas LTspice simulates the default diode \texttt{D} using the nonlinear Shockley exponential equation with zero series resistance. 
+In the above exercise results, the theoretical values differ from the LTspice simulation because theoretical calculations rely on the piecewise-linear complete diode model ($V_F = 0.7\,\text{V}$ in series with a fixed internal resistance $r = 50\,\Omega$), whereas LTspice simulates the default diode \texttt{D} using the nonlinear Shockley exponential equation with zero series resistance.
 
-When $R_1 = 220\,\Omega$, the relatively large circuit current causes a significant linear voltage drop across $r$, pushing the theoretical diode voltage up to $1.496\,\text{V}$ and reducing $V_R$; in contrast, the exponential characteristic in LTspice keeps $V_D$ clamped near $0.732\,\text{V}$, yielding a higher load voltage ($4.268\,\text{V}$) and current ($19.40\,\text{mA}$). 
+When $R_1 = 220\,\Omega$, the relatively large circuit current causes a significant linear voltage drop across $r$, pushing the theoretical diode voltage up to $1.496\,\text{V}$ and reducing $V_R$; in contrast, the exponential characteristic in LTspice keeps $V_D$ clamped near $0.732\,\text{V}$, yielding a higher load voltage ($4.268\,\text{V}$) and current ($19.40\,\text{mA}$).
 
 When $R_1$ increases to $1.5\,\text{k}\Omega$, $R_1$ dominates the loop resistance and limits the current, making the drop across $r$ much smaller ($V_D = 0.839\,\text{V}$) so that theory ($V_R = 4.161\,\text{V}$, $I = 2.774\,\text{mA}$) and LTspice ($V_R = 4.318\,\text{V}$, $I = 2.878\,\text{mA}$) agree much more closely, while the simulated $V_D = 0.682\,\text{V}$ falls slightly below $0.7\,\text{V}$ because $0.7\,\text{V}$ is only a piecewise-linear threshold approximation rather than a hard cutoff on an exponential curve.
 
@@ -179,11 +179,11 @@ Configure the simulation directive to DC Operating Point (\texttt{.op}) and atta
 \textit{\textbf{Calculation of simulation:}}\\
 From the node voltages and branch current displayed on the LTspice schematic (Figure~\ref{lab2_ex_2}):
 \begin{align*}
-    V_{D1} &= 10 - 9.2915058 \approx 0.7085\,\text{V} \\
-    V_{D2} &= 9.2915058 - 8.5830107 \approx 0.7085\,\text{V} \\
-    V_{D3} &= 8.5830107 - 7.8745165 \approx 0.7085\,\text{V} \\
-    V_{R1} &= 7.8745165 - 0 \approx 7.8745\,\text{V} \\
-    I &= 7.8745168\,\text{mA} \approx 7.8745\,\text{mA}
+    V_{D1} & = 10 - 9.2915058 \approx 0.7085\,\text{V}        \\
+    V_{D2} & = 9.2915058 - 8.5830107 \approx 0.7085\,\text{V} \\
+    V_{D3} & = 8.5830107 - 7.8745165 \approx 0.7085\,\text{V} \\
+    V_{R1} & = 7.8745165 - 0 \approx 7.8745\,\text{V}         \\
+    I      & = 7.8745168\,\text{mA} \approx 7.8745\,\text{mA}
 \end{align*}
 
 \subsubsection{Comparison}
@@ -193,10 +193,10 @@ In this section, the theory calculations and LTspice simulations are summarized 
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \begin{tabular}{|l|c|c|c|c|c|}
-    \cline{2-6}
-    \multicolumn{1}{c|}{} & $V_{D1}$ & $V_{D2}$ & $V_{D3}$ & $V_{R1}$ & $I$ \\ \hline
-    Calculation & $0.7223\,\text{V}$ & $0.7223\,\text{V}$ & $0.7223\,\text{V}$ & $7.8331\,\text{V}$ & $7.8331\,\text{mA}$ \\ \hline
-    LTspice     & $0.7085\,\text{V}$ & $0.7085\,\text{V}$ & $0.7085\,\text{V}$ & $7.8745\,\text{V}$ & $7.8745\,\text{mA}$ \\ \hline
+        \cline{2-6}
+        \multicolumn{1}{c|}{} & $V_{D1}$           & $V_{D2}$           & $V_{D3}$           & $V_{R1}$           & $I$                 \\ \hline
+        Calculation           & $0.7223\,\text{V}$ & $0.7223\,\text{V}$ & $0.7223\,\text{V}$ & $7.8331\,\text{V}$ & $7.8331\,\text{mA}$ \\ \hline
+        LTspice               & $0.7085\,\text{V}$ & $0.7085\,\text{V}$ & $0.7085\,\text{V}$ & $7.8745\,\text{V}$ & $7.8745\,\text{mA}$ \\ \hline
     \end{tabular}
 \end{center}
 
@@ -206,7 +206,7 @@ The theoretical calculation assumes that each diode maintains a fixed forward vo
 \subsection{Circuit Analysis with Diode}
 In LTspice, circuit analysis problems from the lecture can be simulated to verify theoretical solutions. Although the simulated values are not strictly identical to hand calculations due to different diode models, simulation provides an effective tool to validate your results. An example circuit containing a diode and four resistors is shown in Figure~\ref{lab02_ex088}.
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_10.PNG}{Circuit analysis with diode}{lab02_ex088}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_10.png}{Circuit analysis with diode}{lab02_ex088}
 
 Students are required to analyze this circuit using the practical diode model with a forward voltage drop of $0.7\,\text{V}$, and then run DC Operating Point (\texttt{.op}) simulations in LTspice for $V = 8\,\text{V}$, $10\,\text{V}$, and $12\,\text{V}$ to verify the theoretical results.
 
@@ -219,10 +219,10 @@ Construct the equations to determine the currents through all resistors and solv
 
 Using Ohm's Law, the current through each resistor is expressed as:
 \begin{align*}
-    I_{R1} &= \frac{V - V_1}{R_1} \tag{1} \\
-    I_{R2} &= \frac{V_1}{R_2} \tag{2} \\
-    I_{R3} &= \frac{V - V_2}{R_3} \tag{3} \\
-    I_{R4} &= \frac{V_2}{R_4} \tag{4}
+    I_{R1} & = \frac{V - V_1}{R_1} \tag{1} \\
+    I_{R2} & = \frac{V_1}{R_2} \tag{2}     \\
+    I_{R3} & = \frac{V - V_2}{R_3} \tag{3} \\
+    I_{R4} & = \frac{V_2}{R_4} \tag{4}
 \end{align*}
 Applying Kirchhoff's Current Law (KCL) to the supernode enclosing the forward-biased diode ($I_{R1} + I_{R3} = I_{R2} + I_{R4}$) along with the practical diode model ($V_1 - V_2 = 0.7\,\text{V}$), we obtain the system of equations $(*)$:
 \[
@@ -238,43 +238,43 @@ Applying Kirchhoff's Current Law (KCL) to the supernode enclosing the forward-bi
 \]
 \begin{itemize}
     \item \textbf{Case 1} ($V = 8\,\text{V}$): Solving the system of equations $(*)$ gives:
-    \[
-        \begin{cases}
-            V_1 = 6.04\,\text{V} \\
-            V_2 = 5.34\,\text{V}
-        \end{cases}
-    \]
-    Substituting $V_1$ and $V_2$ into (1)--(4) yields:
-    \begin{align*}
-        I_{R1} &= \frac{8 - 6.04}{2} = 0.980\,\text{mA}, & I_{R2} &= \frac{6.04}{8} = 0.755\,\text{mA} \\
-        I_{R3} &= \frac{8 - 5.34}{4} = 0.665\,\text{mA}, & I_{R4} &= \frac{5.34}{6} = 0.890\,\text{mA}
-    \end{align*}
+          \[
+              \begin{cases}
+                  V_1 = 6.04\,\text{V} \\
+                  V_2 = 5.34\,\text{V}
+              \end{cases}
+          \]
+          Substituting $V_1$ and $V_2$ into (1)--(4) yields:
+          \begin{align*}
+              I_{R1} & = \frac{8 - 6.04}{2} = 0.980\,\text{mA}, & I_{R2} & = \frac{6.04}{8} = 0.755\,\text{mA} \\
+              I_{R3} & = \frac{8 - 5.34}{4} = 0.665\,\text{mA}, & I_{R4} & = \frac{5.34}{6} = 0.890\,\text{mA}
+          \end{align*}
 
     \item \textbf{Case 2} ($V = 10\,\text{V}$): Solving the system of equations $(*)$ gives:
-    \[
-        \begin{cases}
-            V_1 = 7.48\,\text{V} \\
-            V_2 = 6.78\,\text{V}
-        \end{cases}
-    \]
-    Substituting $V_1$ and $V_2$ into (1)--(4) yields:
-    \begin{align*}
-        I_{R1} &= \frac{10 - 7.48}{2} = 1.260\,\text{mA}, & I_{R2} &= \frac{7.48}{8} = 0.935\,\text{mA} \\
-        I_{R3} &= \frac{10 - 6.78}{4} = 0.805\,\text{mA}, & I_{R4} &= \frac{6.78}{6} = 1.130\,\text{mA}
-    \end{align*}
+          \[
+              \begin{cases}
+                  V_1 = 7.48\,\text{V} \\
+                  V_2 = 6.78\,\text{V}
+              \end{cases}
+          \]
+          Substituting $V_1$ and $V_2$ into (1)--(4) yields:
+          \begin{align*}
+              I_{R1} & = \frac{10 - 7.48}{2} = 1.260\,\text{mA}, & I_{R2} & = \frac{7.48}{8} = 0.935\,\text{mA} \\
+              I_{R3} & = \frac{10 - 6.78}{4} = 0.805\,\text{mA}, & I_{R4} & = \frac{6.78}{6} = 1.130\,\text{mA}
+          \end{align*}
 
     \item \textbf{Case 3} ($V = 12\,\text{V}$): Solving the system of equations $(*)$ gives:
-    \[
-        \begin{cases}
-            V_1 = 8.92\,\text{V} \\
-            V_2 = 8.22\,\text{V}
-        \end{cases}
-    \]
-    Substituting $V_1$ and $V_2$ into (1)--(4) yields:
-    \begin{align*}
-        I_{R1} &= \frac{12 - 8.92}{2} = 1.540\,\text{mA}, & I_{R2} &= \frac{8.92}{8} = 1.115\,\text{mA} \\
-        I_{R3} &= \frac{12 - 8.22}{4} = 0.945\,\text{mA}, & I_{R4} &= \frac{8.22}{6} = 1.370\,\text{mA}
-    \end{align*}
+          \[
+              \begin{cases}
+                  V_1 = 8.92\,\text{V} \\
+                  V_2 = 8.22\,\text{V}
+              \end{cases}
+          \]
+          Substituting $V_1$ and $V_2$ into (1)--(4) yields:
+          \begin{align*}
+              I_{R1} & = \frac{12 - 8.92}{2} = 1.540\,\text{mA}, & I_{R2} & = \frac{8.92}{8} = 1.115\,\text{mA} \\
+              I_{R3} & = \frac{12 - 8.22}{4} = 0.945\,\text{mA}, & I_{R4} & = \frac{8.22}{6} = 1.370\,\text{mA}
+          \end{align*}
 \end{itemize}
 
 \subsubsection{LTspice simulation}
@@ -291,14 +291,14 @@ Students are supposed to summarize the results from both theory calculations and
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
-    \cline{2-13}
-    \multicolumn{1}{c|}{} & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}} \\ \cline{2-13}
-    \multicolumn{1}{c|}{} & $I_{R1}$ & $I_{R2}$ & $I_{R3}$ & $I_{R4}$ & $V_1$ & $V_2$ & $I_{R1}$ & $I_{R2}$ & $I_{R3}$ & $I_{R4}$ & $V_1$ & $V_2$ \\ \hline
-    $V = 8\,\text{V}$  & $0.980$ & $0.755$ & $0.665$ & $0.890$ & $6.040$ & $5.340$ & $0.996$ & $0.751$ & $0.653$ & $0.898$ & $6.008$ & $5.389$ \\ \hline
-    $V = 10\,\text{V}$ & $1.260$ & $0.935$ & $0.805$ & $1.130$ & $7.480$ & $6.780$ & $1.275$ & $0.931$ & $0.794$ & $1.137$ & $7.451$ & $6.824$ \\ \hline
-    $V = 12\,\text{V}$ & $1.540$ & $1.115$ & $0.945$ & $1.370$ & $8.920$ & $8.220$ & $1.553$ & $1.112$ & $0.935$ & $1.377$ & $8.894$ & $8.260$ \\ \hline
-    \end{tabular}%
+        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+            \cline{2-13}
+            \multicolumn{1}{c|}{} & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}}                                                                                                           \\ \cline{2-13}
+            \multicolumn{1}{c|}{} & $I_{R1}$                                         & $I_{R2}$                                         & $I_{R3}$ & $I_{R4}$ & $V_1$   & $V_2$   & $I_{R1}$ & $I_{R2}$ & $I_{R3}$ & $I_{R4}$ & $V_1$   & $V_2$   \\ \hline
+            $V = 8\,\text{V}$     & $0.980$                                          & $0.755$                                          & $0.665$  & $0.890$  & $6.040$ & $5.340$ & $0.996$  & $0.751$  & $0.653$  & $0.898$  & $6.008$ & $5.389$ \\ \hline
+            $V = 10\,\text{V}$    & $1.260$                                          & $0.935$                                          & $0.805$  & $1.130$  & $7.480$ & $6.780$ & $1.275$  & $0.931$  & $0.794$  & $1.137$  & $7.451$ & $6.824$ \\ \hline
+            $V = 12\,\text{V}$    & $1.540$                                          & $1.115$                                          & $0.945$  & $1.370$  & $8.920$ & $8.220$ & $1.553$  & $1.112$  & $0.935$  & $1.377$  & $8.894$ & $8.260$ \\ \hline
+        \end{tabular}%
     }
 \end{center}
 
@@ -307,13 +307,13 @@ Students are supposed to summarize the results from both theory calculations and
 \subsection{Clamper Diode Circuit}
 The circuits in Figure~\ref{lab02_ex031} are known as clampers or DC restorers. These circuits clamp a peak of a waveform to a specific DC level (e.g., $0.7\,\text{V}$). Assume the practical diode model is used with a forward voltage drop $V_F = 0.7\,\text{V}$. Students are supposed to calculate the three currents $I_{R1}$, $I_{R2}$, $I_{D2}$ and the voltage $V_{R2}$ for $V = 12\,\text{V}$ and $V = 20\,\text{V}$ and implement the circuit in LTspice to verify their results from theory calculation.
 \\
-\labfig[0.28\textheight]{source/picture/lab_2/diode_11.PNG}{Clamper circuit using diode}{lab02_ex031}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_11.png}{Clamper circuit using diode}{lab02_ex031}
 
 \subsubsection{Theory calculation}
 First, we verify whether diode $D_2$ is forward-biased (ON). Assuming $D_1$ is ON ($V_{D1} = 0.7\,\text{V}$) and $D_2$ is OFF (open circuit), the open-circuit voltage across $R_2$ is determined by voltage division:
 \begin{align*}
-    \text{For } V = 12\,\text{V}: \quad V'_{R2} &= (12 - 0.7) \cdot \frac{3.3}{5.6 + 3.3} \approx 4.19\,\text{V} > 0.7\,\text{V} \\
-    \text{For } V = 20\,\text{V}: \quad V'_{R2} &= (20 - 0.7) \cdot \frac{3.3}{5.6 + 3.3} \approx 7.16\,\text{V} > 0.7\,\text{V}
+    \text{For } V = 12\,\text{V}: \quad V'_{R2} & = (12 - 0.7) \cdot \frac{3.3}{5.6 + 3.3} \approx 4.19\,\text{V} > 0.7\,\text{V} \\
+    \text{For } V = 20\,\text{V}: \quad V'_{R2} & = (20 - 0.7) \cdot \frac{3.3}{5.6 + 3.3} \approx 7.16\,\text{V} > 0.7\,\text{V}
 \end{align*}
 Since $V'_{R2} > 0.7\,\text{V}$ in both cases, both diodes $D_1$ and $D_2$ are forward-biased ($V_{D1} = V_{D2} = 0.7\,\text{V}$). Because $R_2$ is in parallel with $D_2$, the voltage across $R_2$ is clamped at:
 \[
@@ -326,15 +326,15 @@ According to Ohm's Law, the current through $R_2 = 3.3\,\text{k}\Omega$ is const
 Applying Kirchhoff's Voltage Law (KVL) around the outer loop, the voltage across $R_1 = 5.6\,\text{k}\Omega$ is $V_{R1} = V - V_{D1} - V_{D2} = V - 1.4\,\text{V}$, and applying Kirchhoff's Current Law (KCL) at the node connecting $D_1$, $D_2$, and $R_2$ gives $I_{D1} = I_{D2} + I_{R2} \implies I_{D2} = I_{D1} - I_{R2}$:
 \begin{itemize}
     \item \textbf{Case 1} ($V = 12\,\text{V}$):
-    \begin{align*}
-        I_{D1} &= I_{R1} = \frac{V_{R1}}{R_1} = \frac{12 - 1.4}{5.6} = \frac{10.6}{5.6} \approx 1.8929\,\text{mA} \\
-        I_{D2} &= I_{D1} - I_{R2} = 1.8929 - 0.2121 = 1.6808\,\text{mA}
-    \end{align*}
+          \begin{align*}
+              I_{D1} & = I_{R1} = \frac{V_{R1}}{R_1} = \frac{12 - 1.4}{5.6} = \frac{10.6}{5.6} \approx 1.8929\,\text{mA} \\
+              I_{D2} & = I_{D1} - I_{R2} = 1.8929 - 0.2121 = 1.6808\,\text{mA}
+          \end{align*}
     \item \textbf{Case 2} ($V = 20\,\text{V}$):
-    \begin{align*}
-        I_{D1} &= I_{R1} = \frac{V_{R1}}{R_1} = \frac{20 - 1.4}{5.6} = \frac{18.6}{5.6} \approx 3.3214\,\text{mA} \\
-        I_{D2} &= I_{D1} - I_{R2} = 3.3214 - 0.2121 = 3.1093\,\text{mA}
-    \end{align*}
+          \begin{align*}
+              I_{D1} & = I_{R1} = \frac{V_{R1}}{R_1} = \frac{20 - 1.4}{5.6} = \frac{18.6}{5.6} \approx 3.3214\,\text{mA} \\
+              I_{D2} & = I_{D1} - I_{R2} = 3.3214 - 0.2121 = 3.1093\,\text{mA}
+          \end{align*}
 \end{itemize}
 
 \subsubsection{LTspice simulation}
@@ -350,13 +350,13 @@ Students are supposed to summarize the results from both theory calculations and
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \resizebox{0.95\textwidth}{!}{%
-    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
-    \cline{2-9}
-    \multicolumn{1}{c|}{} & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}} \\ \cline{2-9}
-    \multicolumn{1}{c|}{} & $I_{R1}$ & $I_{R2}$ & $I_{D2}$ & $V_{R2}$ & $I_{R1}$ & $I_{R2}$ & $I_{D2}$ & $V_{R2}$ \\ \hline
-    $V = 12\,\text{V}$ & $1.8929$ & $0.2121$ & $1.6808$ & $0.700$ & $1.903$ & $0.2027$ & $1.701$ & $0.669$ \\ \hline
-    $V = 20\,\text{V}$ & $3.3214$ & $0.2121$ & $3.1093$ & $0.700$ & $3.327$ & $0.2074$ & $3.119$ & $0.685$ \\ \hline
-    \end{tabular}%
+        \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+            \cline{2-9}
+            \multicolumn{1}{c|}{} & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}}                                                                   \\ \cline{2-9}
+            \multicolumn{1}{c|}{} & $I_{R1}$                                         & $I_{R2}$                                         & $I_{D2}$ & $V_{R2}$ & $I_{R1}$ & $I_{R2}$ & $I_{D2}$ & $V_{R2}$ \\ \hline
+            $V = 12\,\text{V}$    & $1.8929$                                         & $0.2121$                                         & $1.6808$ & $0.700$  & $1.903$  & $0.2027$ & $1.701$  & $0.669$  \\ \hline
+            $V = 20\,\text{V}$    & $3.3214$                                         & $0.2121$                                         & $3.1093$ & $0.700$  & $3.327$  & $0.2074$ & $3.119$  & $0.685$  \\ \hline
+        \end{tabular}%
     }
 \end{center}
 
@@ -371,7 +371,7 @@ Both theory and LTspice simulations show that diode $D_2$ clamps the voltage acr
 
 The corruption of main power can be crucial in many different situations. For instance, when power is abruptly lost, you might want to save some backup data on a micro-controller. Such use cases need some form of automatic switching circuit to a secondary power source, such as a battery.
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_12.PNG}{Power switching circuit}{lab02_ex05_power}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_12.png}{Power switching circuit}{lab02_ex05_power}
 
 The simplest solution to this problem is simply to add a diode on each voltage source, as shown in Figure~\ref{lab02_ex05_power}. In this circuit, a $5\,\text{V}$ power supply can be used as a backup battery. Meanwhile, $9\,\text{V}$ is the main power supply for the system, which is demonstrated by a load resistor.
 
@@ -382,31 +382,31 @@ In this part, it is assumed that the practical diode model is used with a forwar
 
 \begin{itemize}
     \item \textbf{Case 1: Only the $5\,\text{V}$ power supply is connected.} Diode $D_1$ is forward-biased (ON) while the $9\,\text{V}$ branch is disconnected ($I_{D2} = 0\,\text{mA}$). Applying Kirchhoff's Voltage Law (KVL):
-    \[
-        V_{RL} = V_1 - V_{D1} = 5 - 0.7 = 4.3\,\text{V}
-    \]
-    According to Ohm's Law with $R_L = 1\,\text{k}\Omega$:
-    \[
-        I_{RL} = I_{D1} = \frac{V_{RL}}{R_L} = \frac{4.3}{1} = 4.3\,\text{mA}
-    \]
+          \[
+              V_{RL} = V_1 - V_{D1} = 5 - 0.7 = 4.3\,\text{V}
+          \]
+          According to Ohm's Law with $R_L = 1\,\text{k}\Omega$:
+          \[
+              I_{RL} = I_{D1} = \frac{V_{RL}}{R_L} = \frac{4.3}{1} = 4.3\,\text{mA}
+          \]
 
     \item \textbf{Case 2: Only the $9\,\text{V}$ power supply is connected.} Diode $D_2$ is forward-biased (ON) while the $5\,\text{V}$ branch is disconnected ($I_{D1} = 0\,\text{mA}$). Applying KVL ($V_2 = V_{D2} + V_{RL}$):
-    \[
-        V_{RL} = V_2 - V_{D2} = 9 - 0.7 = 8.3\,\text{V}
-    \]
-    According to Ohm's Law:
-    \[
-        I_{RL} = I_{D2} = \frac{V_{RL}}{R_L} = \frac{8.3}{1} = 8.3\,\text{mA}
-    \]
+          \[
+              V_{RL} = V_2 - V_{D2} = 9 - 0.7 = 8.3\,\text{V}
+          \]
+          According to Ohm's Law:
+          \[
+              I_{RL} = I_{D2} = \frac{V_{RL}}{R_L} = \frac{8.3}{1} = 8.3\,\text{mA}
+          \]
 
     \item \textbf{Case 3: Both $5\,\text{V}$ and $9\,\text{V}$ power supplies are connected.} Since $V_2 = 9\,\text{V} > V_1 = 5\,\text{V}$, diode $D_2$ turns ON and establishes the load voltage at:
-    \[
-        V_{RL} = V_2 - V_{D2} = 9 - 0.7 = 8.3\,\text{V}
-    \]
-    Because the cathode of $D_1$ is held at $8.3\,\text{V}$ while its anode is at $5\,\text{V}$ ($V_{AK1} = 5 - 8.3 = -3.3\,\text{V} < 0$), diode $D_1$ is reverse-biased (OFF), so $I_{D1} = 0\,\text{mA}$. Therefore, the main $9\,\text{V}$ supply delivers the entire load current:
-    \[
-        I_{RL} = I_{D2} = \frac{V_{RL}}{R_L} = \frac{8.3}{1} = 8.3\,\text{mA}
-    \]
+          \[
+              V_{RL} = V_2 - V_{D2} = 9 - 0.7 = 8.3\,\text{V}
+          \]
+          Because the cathode of $D_1$ is held at $8.3\,\text{V}$ while its anode is at $5\,\text{V}$ ($V_{AK1} = 5 - 8.3 = -3.3\,\text{V} < 0$), diode $D_1$ is reverse-biased (OFF), so $I_{D1} = 0\,\text{mA}$. Therefore, the main $9\,\text{V}$ supply delivers the entire load current:
+          \[
+              I_{RL} = I_{D2} = \frac{V_{RL}}{R_L} = \frac{8.3}{1} = 8.3\,\text{mA}
+          \]
 \end{itemize}
 
 \subsubsection{LTspice simulation}
@@ -423,14 +423,14 @@ Students are supposed to summarize the results from both theory calculations and
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \resizebox{0.95\textwidth}{!}{%
-    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
-    \cline{2-9}
-    \multicolumn{1}{c|}{} & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}} \\ \cline{2-9}
-    \multicolumn{1}{c|}{} & $I_{D1}$ & $I_{D2}$ & $I_{RL}$ & $V_{RL}$ & $I_{D1}$ & $I_{D2}$ & $I_{RL}$ & $V_{RL}$ \\ \hline
-    Only $5\,\text{V}$            & $4.3$ & $0$   & $4.3$ & $4.3$ & $4.307$ & $0$     & $4.307$ & $4.307$ \\ \hline
-    Only $9\,\text{V}$            & $0$   & $8.3$ & $8.3$ & $8.3$ & $0$     & $8.290$ & $8.290$ & $8.290$ \\ \hline
-    Both $5\,\text{V}$ and $9\,\text{V}$ & $0$   & $8.3$ & $8.3$ & $8.3$ & $0$     & $8.290$ & $8.290$ & $8.290$ \\ \hline
-    \end{tabular}%
+        \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+            \cline{2-9}
+            \multicolumn{1}{c|}{}                & \multicolumn{4}{c|}{\textbf{Theory calculation}} & \multicolumn{4}{c|}{\textbf{LTspice simulation}}                                                                   \\ \cline{2-9}
+            \multicolumn{1}{c|}{}                & $I_{D1}$                                         & $I_{D2}$                                         & $I_{RL}$ & $V_{RL}$ & $I_{D1}$ & $I_{D2}$ & $I_{RL}$ & $V_{RL}$ \\ \hline
+            Only $5\,\text{V}$                   & $4.3$                                            & $0$                                              & $4.3$    & $4.3$    & $4.307$  & $0$      & $4.307$  & $4.307$  \\ \hline
+            Only $9\,\text{V}$                   & $0$                                              & $8.3$                                            & $8.3$    & $8.3$    & $0$      & $8.290$  & $8.290$  & $8.290$  \\ \hline
+            Both $5\,\text{V}$ and $9\,\text{V}$ & $0$                                              & $8.3$                                            & $8.3$    & $8.3$    & $0$      & $8.290$  & $8.290$  & $8.290$  \\ \hline
+        \end{tabular}%
     }
 \end{center}
 
@@ -441,7 +441,7 @@ An additional benefit of the diodes in this circuit is reverse-current protectio
 \subsection{Half-wave Rectifier}\label{halfwaveRectifier}
 In this exercise, an alternating sinusoidal source is used to build a half-wave rectifier circuit with a diode. The schematic of the circuit is shown in Figure~\ref{lab02_ex06}.
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_6.PNG}{Half-wave Rectifier with Sine Voltage Source}{lab02_ex06}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_6.png}{Half-wave Rectifier with Sine Voltage Source}{lab02_ex06}
 
 \textbf{Step 1: Create the Schematic and Configure the Sine Voltage Source.}\\
 Place a \textbf{Voltage Source} (\texttt{V1}) by clicking the \textbf{Voltage Source} icon on the toolbar (or pressing \textbf{V}). Right-click on \texttt{V1}, and select \textbf{SINE} under the \textit{Functions} panel. Configure the required sinusoidal parameters to match the values shown in Figure~\ref{lab02_ex06_step0}:
@@ -455,23 +455,23 @@ Place a \textbf{Voltage Source} (\texttt{V1}) by clicking the \textbf{Voltage So
     \item \textbf{Ncycles:} Number of cycles to generate before stopping (leave blank for continuous oscillation).
 \end{itemize}
 
-\labfig[0.28\textheight]{source/picture/lab_2/SINE.PNG}{SINE function of Independent Voltage Source - V1}{lab02_ex06_step0}
+\labfig[0.28\textheight]{source/picture/lab_2/SINE.png}{SINE function of Independent Voltage Source - V1}{lab02_ex06_step0}
 
 Next, place diode \texttt{D1} (press \textbf{D} or click the \textbf{Diode} icon), resistor \texttt{R1} (press \textbf{R} or click the \textbf{Resistor} icon), and a \textbf{Ground} reference (press \textbf{G} or click the \textbf{Ground} icon), then wire all components together. To identify the input and output nodes easily when probing, select \textbf{Edit $\rightarrow$ Label Net} (or press \textbf{N}) to attach net labels such as \texttt{VIN} and \texttt{VOUT} onto the corresponding wires:
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_7.PNG}{Labeling input and output nets on the LTspice schematic}{lab02_ex06_step1}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_7.png}{Labeling input and output nets on the LTspice schematic}{lab02_ex06_step1}
 
 \textbf{Step 2: Configure the Transient Simulation Command (\texttt{.tran}).}\\
 To observe the rectified output waveform in the time domain, click the icon (\textbf{.t}) on the toolbar. Because the input frequency is $50\,\text{Hz}$ (period $T = 20\,\text{ms}$), set the \textbf{Stop time} to \texttt{100m} ($100\,\text{ms}$) to display 5 complete cycles of the signal, and set the \textbf{Maximum Timestep} to \texttt{0.1m} ($0.1\,\text{ms}$) to ensure high waveform resolution (resulting in the directive \texttt{.tran 0 100m 0 0.1m}):
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_8.PNG}{Configuring the Transient simulation command in LTspice}{lab02_ex06_step2}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_8.png}{Configuring the Transient simulation command in LTspice}{lab02_ex06_step2}
 
 \textbf{Step 3: Run the Simulation and Observe the Waveforms.}\\
 Click the \textbf{Run} button on the toolbar to execute the transient simulation. In the schematic window, move the cursor over the output wire (\texttt{VOUT}) until the red voltage probe icon appears and left-click to plot the half-wave rectified output voltage (left-click \texttt{VIN} as well if you wish to compare the input and output waveforms simultaneously):
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode.PNG}{Voltage probe for simulation tracing}{lab02_ex06_step31}
+\labfig[0.28\textheight]{source/picture/lab_2/diode.png}{Voltage probe for simulation tracing}{lab02_ex06_step31}
 
-\labfig[0.28\textheight]{source/picture/lab_2/diode_9.PNG}{Simulated waveform for the half-wave rectifier circuit}{lab02_ex06_step32}
+\labfig[0.28\textheight]{source/picture/lab_2/diode_9.png}{Simulated waveform for the half-wave rectifier circuit}{lab02_ex06_step32}
 
 \subsubsection{Theory calculation}
 Assume the practical diode model is used with a forward threshold voltage $V_F = 0.7\,\text{V}$:
@@ -486,23 +486,23 @@ Assume the practical diode model is used with a forward threshold voltage $V_F =
 The sinusoidal input voltage source is $v_{\text{in}}(t) = V_m \sin(2\pi f t) = 22\sin(100\pi t)\,\text{V}$, with peak amplitude $V_m = 22\,\text{V}$, frequency $f = 50\,\text{Hz}$, and period $T = \frac{1}{f} = 20\,\text{ms}$. Using the practical diode model with forward threshold voltage $V_F = 0.7\,\text{V}$:
 \begin{itemize}
     \item \textbf{Positive half-cycle ($0 < t < T/2$):} During the positive half-cycle of the AC source, the diode $D_1$ is forward-biased (ON) when the source voltage exceeds the threshold voltage $V_F$. According to Kirchhoff's Voltage Law (KVL), the instantaneous output voltage across $R_1$ is:
-    \[
-        v_{\text{out}}(t) = v_{\text{in}}(t) - V_F = 22\sin(100\pi t) - 0.7\,\text{V}
-    \]
-    Therefore, the maximum output voltage occurs at the positive peak ($\sin(100\pi t) = 1$):
-    \[
-        V_{\text{out,max}} = V_m - V_F = 22 - 0.7 = 21.3\,\text{V}
-    \]
-    (corresponding to a peak load current $I_{\text{max}} = \frac{V_{\text{out,max}}}{R_1} = \frac{21.3\,\text{V}}{1\,\text{k}\Omega} = 21.3\,\text{mA}$).
+          \[
+              v_{\text{out}}(t) = v_{\text{in}}(t) - V_F = 22\sin(100\pi t) - 0.7\,\text{V}
+          \]
+          Therefore, the maximum output voltage occurs at the positive peak ($\sin(100\pi t) = 1$):
+          \[
+              V_{\text{out,max}} = V_m - V_F = 22 - 0.7 = 21.3\,\text{V}
+          \]
+          (corresponding to a peak load current $I_{\text{max}} = \frac{V_{\text{out,max}}}{R_1} = \frac{21.3\,\text{V}}{1\,\text{k}\Omega} = 21.3\,\text{mA}$).
 
     \item \textbf{Negative half-cycle} ($T/2 < t < T$) and \textbf{sub-threshold interval} ($0 \le v_{\text{in}}(t) \le 0.7\,\text{V}$): The diode $D_1$ is reverse-biased (OFF) and behaves as an open circuit ($I_D = 0\,\text{A}$):
-    \[
-        v_{\text{out}}(t) = 0\,\text{V}
-    \]
-    
-    \[
-        V_{\text{out,min}} = 0\,\text{V}
-    \] 
+          \[
+              v_{\text{out}}(t) = 0\,\text{V}
+          \]
+
+          \[
+              V_{\text{out,min}} = 0\,\text{V}
+          \]
 \end{itemize}
 
 \subsubsection{LTspice simulation}
@@ -528,7 +528,7 @@ The tracking point can also be inspected directly on the LTspice waveform window
 \labfig[0.28\textheight]{source/picture/lab_2/2_ex_6-cursor.png}{Using the waveform cursor in LTspice to inspect the peak value of \texttt{V(vout)}}{lab02_ex06_cursor}
 
 \subsection{Full-wave Rectifier}
-The following circuit is known as a full-wave bridge diode rectifier. Given that the transformer has the ratio $N_1/N_2 = 10$. 
+The following circuit is known as a full-wave bridge diode rectifier. Given that the transformer has the ratio $N_1/N_2 = 10$.
 
 \labfig[0.28\textheight]{source/picture/lab_2/LAB2_EX7_de.png}{Full-wave bridge rectifier}{lab2_ex7_de}
 
@@ -581,17 +581,17 @@ Before running the transient simulation, answer the following questions based on
 \textit{\textbf{Answer:}}
 \begin{enumerate}
     \item Because the linear transformer preserves the $50\,\text{Hz}$ source frequency, the period of the sinusoidal voltage difference $V_{AB}$ is:
-    \[
-        T = \frac{1}{f} = \frac{1}{50\,\text{Hz}} = 0.02\,\text{s} = 20\,\text{ms}
-    \]
+          \[
+              T = \frac{1}{f} = \frac{1}{50\,\text{Hz}} = 0.02\,\text{s} = 20\,\text{ms}
+          \]
     \item To display 10 complete periods of $V_{AB}$, the required simulation duration (\textbf{Stop time}) is:
-    \[
-        t_{\text{stop}} = 10 \times T = 10 \times 20\,\text{ms} = 200\,\text{ms}
-    \]
+          \[
+              t_{\text{stop}} = 10 \times T = 10 \times 20\,\text{ms} = 200\,\text{ms}
+          \]
     \item A sampling rate ten times higher than the signal frequency is $f_s = 10 \times 50\,\text{Hz} = 500\,\text{Hz}$. Therefore, the time interval between two consecutive sampling points (\textbf{Maximum Timestep}) is:
-    \[
-        \Delta t = \frac{1}{f_s} = \frac{1}{500\,\text{Hz}} = 0.002\,\text{s} = 2\,\text{ms}
-    \]
+          \[
+              \Delta t = \frac{1}{f_s} = \frac{1}{500\,\text{Hz}} = 0.002\,\text{s} = 2\,\text{ms}
+          \]
 \end{enumerate}
 
 Enter these parameters into the LTspice Transient directive (\texttt{.tran 0 200m 0 2m}) and click \textbf{Run}. To plot differential voltages in LTspice, \textbf{left-click and hold} the red probe on node \texttt{A}, drag it to node \texttt{B}, and release to display \texttt{V(a)}; repeat the same drag-and-release action from node \texttt{C} to node \texttt{D} to overlay \texttt{V(c,d)} on the same plot.
@@ -608,7 +608,7 @@ The Zener diode has a well-defined reverse-breakdown voltage, at which it starts
 
 In this exercise, a Zener diode is used to design a voltage regulator circuit. The schematic in this exercise is given in Figure~\ref{lab02_zener_circuit}:
 
-\labfig[0.28\textheight]{source/picture/lab_2/zener_1.PNG}{Voltage regulator using Zener diode}{lab02_zener_circuit}
+\labfig[0.28\textheight]{source/picture/lab_2/zener_1.png}{Voltage regulator using Zener diode}{lab02_zener_circuit}
 
 The Zener component in the circuit can be found in the \textbf{Component} library (click the \textbf{Component} icon on the toolbar or press \textbf{P}) by searching the keyword \textbf{zener}. The name of the component used in LTspice is \textbf{zener}. To set the Zener breakdown voltage to $V_Z = 5\,\text{V}$, right-click on the component, change its \textbf{Value} to \texttt{DZ5V}, and add the SPICE directive \texttt{.model DZ5V D(BV=5 IBV=20m NBV=0.5)} (click the \textbf{.t} icon). You can adjust the \texttt{BV} parameter for other breakdown voltages, or click \textbf{Pick New Diode} to select a built-in Zener model.
 
@@ -625,58 +625,58 @@ Consider the Zener diode voltage regulator circuit above with a Zener breakdown 
 
 \begin{enumerate}
     \item \textbf{Case 1:} $V_{CC} = 8\,\text{V}$
-    
-    Open-circuit the Zener diode:
-    \[
-        V_L = V_{CC} \cdot \frac{R_L}{R_s + R_L} = 8 \cdot \frac{1500}{200 + 1500} \approx 7.06\,\text{V}
-    \]
-    Since $V_L > V_Z$ ($7.06\,\text{V} > 5\,\text{V}$), the Zener diode is in breakdown mode and clamps the load voltage at $V_L = V_Z = 5\,\text{V}$.
-    
-    According to Ohm's Law, we have:
-    \[
-        I_L = \frac{V_L}{R_L} = \frac{5}{1500} = \frac{1}{300}\,\text{A} \approx 3.333\,\text{mA}
-    \]
-    \[
-        I_S = \frac{V_{CC} - V_L}{R_s} = \frac{8 - 5}{200} = 0.015\,\text{A} = 15\,\text{mA}
-    \]
-    Applying KCL at the top node ($I_S = I_Z + I_L$), the Zener current is:
-    \[
-        I_Z = I_S - I_L = 15 - 3.333 = 11.667\,\text{mA}
-    \]
-    The power dissipated across $R_s$ and the Zener diode are:
-    \[
-        P_{RS} = I_S^2 \cdot R_s = (0.015)^2 \times 200 = 0.045\,\text{W} = 45.00\,\text{mW}
-    \]
-    \[
-        P_Z = V_Z \cdot I_Z = 5 \times 11.667\,\text{mA} = 58.335\,\text{mW}
-    \]
+
+          Open-circuit the Zener diode:
+          \[
+              V_L = V_{CC} \cdot \frac{R_L}{R_s + R_L} = 8 \cdot \frac{1500}{200 + 1500} \approx 7.06\,\text{V}
+          \]
+          Since $V_L > V_Z$ ($7.06\,\text{V} > 5\,\text{V}$), the Zener diode is in breakdown mode and clamps the load voltage at $V_L = V_Z = 5\,\text{V}$.
+
+          According to Ohm's Law, we have:
+          \[
+              I_L = \frac{V_L}{R_L} = \frac{5}{1500} = \frac{1}{300}\,\text{A} \approx 3.333\,\text{mA}
+          \]
+          \[
+              I_S = \frac{V_{CC} - V_L}{R_s} = \frac{8 - 5}{200} = 0.015\,\text{A} = 15\,\text{mA}
+          \]
+          Applying KCL at the top node ($I_S = I_Z + I_L$), the Zener current is:
+          \[
+              I_Z = I_S - I_L = 15 - 3.333 = 11.667\,\text{mA}
+          \]
+          The power dissipated across $R_s$ and the Zener diode are:
+          \[
+              P_{RS} = I_S^2 \cdot R_s = (0.015)^2 \times 200 = 0.045\,\text{W} = 45.00\,\text{mW}
+          \]
+          \[
+              P_Z = V_Z \cdot I_Z = 5 \times 11.667\,\text{mA} = 58.335\,\text{mW}
+          \]
 
     \item \textbf{Case 2:} $V_{CC} = 12\,\text{V}$
-    
-    Open-circuit the Zener diode:
-    \[
-        V_L = V_{CC} \cdot \frac{R_L}{R_s + R_L} = 12 \cdot \frac{1500}{200 + 1500} \approx 10.59\,\text{V}
-    \]
-    Since $V_L > V_Z$ ($10.59\,\text{V} > 5\,\text{V}$), the Zener diode is in breakdown mode and clamps the load voltage at $V_L = V_Z = 5\,\text{V}$.
-    
-    According to Ohm's Law, we have:
-    \[
-        I_L = \frac{V_L}{R_L} = \frac{5}{1500} = \frac{1}{300}\,\text{A} \approx 3.333\,\text{mA}
-    \]
-    \[
-        I_S = \frac{V_{CC} - V_L}{R_s} = \frac{12 - 5}{200} = 0.035\,\text{A} = 35\,\text{mA}
-    \]
-    Applying KCL at the top node ($I_S = I_Z + I_L$), the Zener current is:
-    \[
-        I_Z = I_S - I_L = 35 - 3.333 = 31.667\,\text{mA}
-    \]
-    The power dissipated across $R_s$ and the Zener diode are:
-    \[
-        P_{RS} = I_S^2 \cdot R_s = (0.035)^2 \times 200 = 0.245\,\text{W} = 245.00\,\text{mW}
-    \]
-    \[
-        P_Z = V_Z \cdot I_Z = 5 \times 31.667\,\text{mA} = 158.335\,\text{mW}
-    \]
+
+          Open-circuit the Zener diode:
+          \[
+              V_L = V_{CC} \cdot \frac{R_L}{R_s + R_L} = 12 \cdot \frac{1500}{200 + 1500} \approx 10.59\,\text{V}
+          \]
+          Since $V_L > V_Z$ ($10.59\,\text{V} > 5\,\text{V}$), the Zener diode is in breakdown mode and clamps the load voltage at $V_L = V_Z = 5\,\text{V}$.
+
+          According to Ohm's Law, we have:
+          \[
+              I_L = \frac{V_L}{R_L} = \frac{5}{1500} = \frac{1}{300}\,\text{A} \approx 3.333\,\text{mA}
+          \]
+          \[
+              I_S = \frac{V_{CC} - V_L}{R_s} = \frac{12 - 5}{200} = 0.035\,\text{A} = 35\,\text{mA}
+          \]
+          Applying KCL at the top node ($I_S = I_Z + I_L$), the Zener current is:
+          \[
+              I_Z = I_S - I_L = 35 - 3.333 = 31.667\,\text{mA}
+          \]
+          The power dissipated across $R_s$ and the Zener diode are:
+          \[
+              P_{RS} = I_S^2 \cdot R_s = (0.035)^2 \times 200 = 0.245\,\text{W} = 245.00\,\text{mW}
+          \]
+          \[
+              P_Z = V_Z \cdot I_Z = 5 \times 31.667\,\text{mA} = 158.335\,\text{mW}
+          \]
 \end{enumerate}
 
 \subsubsection{LTspice simulation}
@@ -694,115 +694,115 @@ The results from both theoretical calculations and LTspice simulations are summa
 \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \resizebox{0.95\textwidth}{!}{%
-    \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
-    \cline{2-13}
-    \multicolumn{1}{c|}{} & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}} \\ \cline{2-13}
-    \multicolumn{1}{c|}{} & $I_S$ & $I_L$ & $I_Z$ & $V_L$ & $P_{RS}$ & $P_Z$ & $I_S$ & $I_L$ & $I_Z$ & $V_L$ & $P_{RS}$ & $P_Z$ \\ \hline
-    $V_{CC} = 8\,\text{V}$  & $15.00$ & $3.333$ & $11.667$ & $5.000$ & $45.00$ & $58.335$ & $15.035$ & $3.329$ & $11.706$ & $4.993$ & $45.21$ & $58.45$ \\ \hline
-    $V_{CC} = 12\,\text{V}$ & $35.00$ & $3.333$ & $31.667$ & $5.000$ & $245.00$ & $158.335$ & $34.970$ & $3.337$ & $31.633$ & $5.006$ & $244.59$ & $158.35$ \\ \hline
-    \end{tabular}%
+        \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
+            \cline{2-13}
+            \multicolumn{1}{c|}{}   & \multicolumn{6}{c|}{\textbf{Theory Calculation}} & \multicolumn{6}{c|}{\textbf{LTspice Simulation}}                                                                                                             \\ \cline{2-13}
+            \multicolumn{1}{c|}{}   & $I_S$                                            & $I_L$                                            & $I_Z$    & $V_L$   & $P_{RS}$ & $P_Z$     & $I_S$    & $I_L$   & $I_Z$    & $V_L$   & $P_{RS}$ & $P_Z$    \\ \hline
+            $V_{CC} = 8\,\text{V}$  & $15.00$                                          & $3.333$                                          & $11.667$ & $5.000$ & $45.00$  & $58.335$  & $15.035$ & $3.329$ & $11.706$ & $4.993$ & $45.21$  & $58.45$  \\ \hline
+            $V_{CC} = 12\,\text{V}$ & $35.00$                                          & $3.333$                                          & $31.667$ & $5.000$ & $245.00$ & $158.335$ & $34.970$ & $3.337$ & $31.633$ & $5.006$ & $244.59$ & $158.35$ \\ \hline
+        \end{tabular}%
     }
 \end{center}
 
 \textit{Note: All currents are in $\text{mA}$, voltages are in $\text{V}$, and powers are in $\text{mW}$.}
 
 % Exercise 9: AC/DC Power Circuit Application.
-\subsection{AC/DC Power Circuit Application}  
+\subsection{AC/DC Power Circuit Application}
 In this exercise, we are building step by step an AC to DC voltage source transformation circuit. Students perform a time-domain simulation (\texttt{.tran 0 60m 0 10u}) in LTspice and write out comments and explanations for each step.
 
 \textbf{\textit{Tips:}} To place a capacitor, click the \textbf{Capacitor} icon on the toolbar (or press \textbf{C}). To use the \texttt{1N4007} rectifier diode, right-click on each diode, click \textbf{Pick New Diode}, and select \texttt{1N4007}---unlike the ideal default \texttt{D} model, this practical model includes realistic series resistance and junction capacitance that prevent numerical oscillations when charging the filter capacitor.
 
 \begin{itemize}
     \item \textbf{Step 1:} The rectified voltage without any filtering or being regulated (Figure~\ref{lab2_ex9_step1}).
-        
 
-\labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step1.png}{The rectified voltage without any filtering or being regulated}{lab2_ex9_step1}
 
-        \textit{\textbf{Simulation result(s):}}
-        
+          \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step1.png}{The rectified voltage without any filtering or being regulated}{lab2_ex9_step1}
 
-\labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-1.png}{LTspice transient simulation result of the rectified voltage without filtering or regulation}{lab2_ex_9-1}
+          \textit{\textbf{Simulation result(s):}}
 
-        \textbf{\textit{Any comments or explanations:}}
 
-        The green sinusoidal waveform $V(A,B)$ represents the AC voltage across the transformer's secondary winding ($50\,\text{Hz}$, peak amplitude of $22\,\text{V}$). The blue waveform $V(C)$ represents the full-wave rectified DC output across the load resistor $R_1$ ($100\,\text{Hz}$ ripple frequency).
+          \labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-1.png}{LTspice transient simulation result of the rectified voltage without filtering or regulation}{lab2_ex_9-1}
 
-        During both the positive and negative half-cycles of the input, exactly two diodes conduct in series while the other two remain reverse-biased:
-        \begin{itemize}
-            \item \textbf{Positive half-cycle ($V_{AB} > 0$):} Diodes $D_3$ and $D_2$ are forward-biased and conduct current along $A \rightarrow D_3 \rightarrow R_1 \rightarrow \text{GND} \rightarrow D_2 \rightarrow B$, whereas $D_1$ and $D_4$ are reverse-biased.
-            \item \textbf{Negative half-cycle ($V_{AB} < 0$):} Diodes $D_4$ and $D_1$ are forward-biased and conduct current along $B \rightarrow D_4 \rightarrow R_1 \rightarrow \text{GND} \rightarrow D_1 \rightarrow A$, whereas $D_2$ and $D_3$ are reverse-biased.
-        \end{itemize}
+          \textbf{\textit{Any comments or explanations:}}
 
-        Because current flows through $R_1$ in the same direction during both half-cycles, the negative half-cycles are inverted into positive pulses. Due to the forward voltage drop across two series-conducting diodes ($2V_D \approx 1.4\,\text{V}$), the peak rectified output voltage across $R_1$ is:
-        \[
-            V_{C,\text{peak}} = V_{AB,\text{peak}} - 2V_D \approx 22\,\text{V} - 1.4\,\text{V} = 20.6\,\text{V}
-        \]
+          The green sinusoidal waveform $V(A,B)$ represents the AC voltage across the transformer's secondary winding ($50\,\text{Hz}$, peak amplitude of $22\,\text{V}$). The blue waveform $V(C)$ represents the full-wave rectified DC output across the load resistor $R_1$ ($100\,\text{Hz}$ ripple frequency).
+
+          During both the positive and negative half-cycles of the input, exactly two diodes conduct in series while the other two remain reverse-biased:
+          \begin{itemize}
+              \item \textbf{Positive half-cycle ($V_{AB} > 0$):} Diodes $D_3$ and $D_2$ are forward-biased and conduct current along $A \rightarrow D_3 \rightarrow R_1 \rightarrow \text{GND} \rightarrow D_2 \rightarrow B$, whereas $D_1$ and $D_4$ are reverse-biased.
+              \item \textbf{Negative half-cycle ($V_{AB} < 0$):} Diodes $D_4$ and $D_1$ are forward-biased and conduct current along $B \rightarrow D_4 \rightarrow R_1 \rightarrow \text{GND} \rightarrow D_1 \rightarrow A$, whereas $D_2$ and $D_3$ are reverse-biased.
+          \end{itemize}
+
+          Because current flows through $R_1$ in the same direction during both half-cycles, the negative half-cycles are inverted into positive pulses. Due to the forward voltage drop across two series-conducting diodes ($2V_D \approx 1.4\,\text{V}$), the peak rectified output voltage across $R_1$ is:
+          \[
+              V_{C,\text{peak}} = V_{AB,\text{peak}} - 2V_D \approx 22\,\text{V} - 1.4\,\text{V} = 20.6\,\text{V}
+          \]
 
     \item \textbf{Step 2:} Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor (Figure~\ref{lab2_ex9_step2}).
-        
 
-\labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step2.png}{Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}{lab2_ex9_step2}
 
-        \textit{\textbf{Simulation result(s):}}
-        
+          \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step2.png}{Rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}{lab2_ex9_step2}
 
-\labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-2.png}{Simulation result of the rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}{lab2_ex_9-2}
-        \vspace{0.5cm}  
-        
-        \textbf{\textit{Any comments or explanations:}}
-        \begin{itemize}
-            \item \textbf{Charging phase:} For the rectified voltage, when the magnitude of the secondary source voltage $|V_{AB}|$ is higher than the capacitor voltage (specifically, $|V_{AB}| > V_C + 2V_f$), the corresponding pair of diodes conducts (\texttt{D3}--\texttt{D2} during positive half-cycles and \texttt{D4}--\texttt{D1} during negative half-cycles). The source supplies current to both the load $R_1$ and the capacitor $C_1$, charging the capacitor up to the peak voltage $V_{C,\max} = V_{AB,\max} - 2V_f \approx 20.5\,\text{V}$.
-            \item \textbf{Discharging phase and ripple effect:} As the source voltage drops below the capacitor's peak voltage (so that $|V_{AB}| - 2V_f < V_C$), the diodes become reverse-biased and turn off. The capacitor $C_1$ then discharges exponentially through the load resistor $R_1$ with time constant $\tau = R_1 C_1 = 1\,\text{k}\Omega \times 10\,\mu\text{F} = 10\,\text{ms}$, continuing to supply current to the load and preventing the output from dropping to $0\,\text{V}$. On the next half-cycle, once the rectified source voltage rises above the capacitor voltage, the diodes turn on again to recharge $C_1$. This alternating cycle produces a smoothed DC output with a noticeable $100\,\text{Hz}$ ripple, because $\tau = 10\,\text{ms}$ is only equal to the half-period $T/2 = 10\,\text{ms}$ rather than much larger than it.
-        \end{itemize}
-    
+          \textit{\textbf{Simulation result(s):}}
+
+
+          \labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-2.png}{Simulation result of the rectified voltage regulated with a $10\,\mu\text{F}$ capacitor}{lab2_ex_9-2}
+          \vspace{0.5cm}
+
+          \textbf{\textit{Any comments or explanations:}}
+          \begin{itemize}
+              \item \textbf{Charging phase:} For the rectified voltage, when the magnitude of the secondary source voltage $|V_{AB}|$ is higher than the capacitor voltage (specifically, $|V_{AB}| > V_C + 2V_f$), the corresponding pair of diodes conducts (\texttt{D3}--\texttt{D2} during positive half-cycles and \texttt{D4}--\texttt{D1} during negative half-cycles). The source supplies current to both the load $R_1$ and the capacitor $C_1$, charging the capacitor up to the peak voltage $V_{C,\max} = V_{AB,\max} - 2V_f \approx 20.5\,\text{V}$.
+              \item \textbf{Discharging phase and ripple effect:} As the source voltage drops below the capacitor's peak voltage (so that $|V_{AB}| - 2V_f < V_C$), the diodes become reverse-biased and turn off. The capacitor $C_1$ then discharges exponentially through the load resistor $R_1$ with time constant $\tau = R_1 C_1 = 1\,\text{k}\Omega \times 10\,\mu\text{F} = 10\,\text{ms}$, continuing to supply current to the load and preventing the output from dropping to $0\,\text{V}$. On the next half-cycle, once the rectified source voltage rises above the capacitor voltage, the diodes turn on again to recharge $C_1$. This alternating cycle produces a smoothed DC output with a noticeable $100\,\text{Hz}$ ripple, because $\tau = 10\,\text{ms}$ is only equal to the half-period $T/2 = 10\,\text{ms}$ rather than much larger than it.
+          \end{itemize}
+
     \item \textbf{Step 3:} Replace the $10\,\mu\text{F}$ capacitor with a $680\,\mu\text{F}$ one (Figure~\ref{lab2_ex9_step3}) and re-run the simulation, recognize the change in the result and explain.
-    
-        
 
-\labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step3.png}{Rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}{lab2_ex9_step3}
 
-        \textit{\textbf{Simulation result(s):}}
-        
 
-\labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-3.png}{Simulation result of the rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}{lab2_ex_9-3}
+          \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step3.png}{Rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}{lab2_ex9_step3}
 
-        \vspace{0.5cm}
-        \textbf{\textit{Any comments or explanations:}}
-        \begin{itemize}
-            \item \textbf{Flatter output and suppressed ripple:} Compared to the $10\,\mu\text{F}$ case---where \texttt{V(c)} drops noticeably into deep, sawtooth-like valleys between consecutive peaks---the output with the $680\,\mu\text{F}$ capacitor appears nearly flat. After rising rapidly from $0\,\text{V}$ to just above $20\,\text{V}$ within the first $5\,\text{ms}$, the waveform stays almost level across the rest of the simulation window, showing only barely visible bumps near each peak of \texttt{V(A,B)}. As a result, the output closely resembles an ideal DC voltage source (such as a battery).
-            \item \textbf{Slower discharge:} A larger capacitor stores significantly more charge and resists sudden changes in voltage. Once the magnitude of \texttt{V(A,B)} falls below the capacitor voltage, the diodes turn off and $C_1$ alone supplies the load $R_1$. Because the time constant increases to $\tau = R_1 C_1 = 1\,\text{k}\Omega \times 680\,\mu\text{F} = 680\,\text{ms}$ ($\gg 10\,\text{ms}$), the capacitor discharges much more slowly relative to the half-cycle duration, the voltage barely dips before the next peak arrives to replenish the lost charge, keeping the output level pinned near the rectified peak.
-            \item \textbf{Narrow conduction intervals:} Because \texttt{V(c)} remains just below the crests of \texttt{V(A,B)}, the secondary voltage exceeds the capacitor voltage only over very brief slices around each peak. Consequently, the diodes stay reverse-biased for most of the cycle and conduct only in short bursts to top off the charge, creating narrow, high-amplitude recharging current pulses---most prominently during initial startup when the uncharged capacitor climbs from $0\,\text{V}$.
-        \end{itemize}
-        
+          \textit{\textbf{Simulation result(s):}}
+
+
+          \labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-3.png}{Simulation result of the rectified voltage regulated with a $680\,\mu\text{F}$ capacitor}{lab2_ex_9-3}
+
+          \vspace{0.5cm}
+          \textbf{\textit{Any comments or explanations:}}
+          \begin{itemize}
+              \item \textbf{Flatter output and suppressed ripple:} Compared to the $10\,\mu\text{F}$ case---where \texttt{V(c)} drops noticeably into deep, sawtooth-like valleys between consecutive peaks---the output with the $680\,\mu\text{F}$ capacitor appears nearly flat. After rising rapidly from $0\,\text{V}$ to just above $20\,\text{V}$ within the first $5\,\text{ms}$, the waveform stays almost level across the rest of the simulation window, showing only barely visible bumps near each peak of \texttt{V(A,B)}. As a result, the output closely resembles an ideal DC voltage source (such as a battery).
+              \item \textbf{Slower discharge:} A larger capacitor stores significantly more charge and resists sudden changes in voltage. Once the magnitude of \texttt{V(A,B)} falls below the capacitor voltage, the diodes turn off and $C_1$ alone supplies the load $R_1$. Because the time constant increases to $\tau = R_1 C_1 = 1\,\text{k}\Omega \times 680\,\mu\text{F} = 680\,\text{ms}$ ($\gg 10\,\text{ms}$), the capacitor discharges much more slowly relative to the half-cycle duration, the voltage barely dips before the next peak arrives to replenish the lost charge, keeping the output level pinned near the rectified peak.
+              \item \textbf{Narrow conduction intervals:} Because \texttt{V(c)} remains just below the crests of \texttt{V(A,B)}, the secondary voltage exceeds the capacitor voltage only over very brief slices around each peak. Consequently, the diodes stay reverse-biased for most of the cycle and conduct only in short bursts to top off the charge, creating narrow, high-amplitude recharging current pulses---most prominently during initial startup when the uncharged capacitor climbs from $0\,\text{V}$.
+          \end{itemize}
+
     \item \textbf{Step 4:} Add a Zener diode as in Figure~\ref{lab2_ex9_step4} with the Zener voltage property set to $22\,\text{V}$, then simulate the circuit and comment or explain the result.
-        
 
-\labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step4.png}{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}{lab2_ex9_step4}
 
-        \textit{\textbf{Simulation result(s):}}
-        
+          \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step4.png}{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}{lab2_ex9_step4}
 
-\labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-4.png}{Simulation result of the rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}{lab2_ex_9-4}
+          \textit{\textbf{Simulation result(s):}}
 
-        \textbf{\textit{Any comments or explanations:}}
 
-        Since the rectified output voltage \texttt{V(c)} peaks at approximately $20.4\,\text{V}$---lower than the Zener breakdown voltage ($V_Z = 22\,\text{V}$)---the Zener diode \texttt{D5} remains reverse-biased and never enters its breakdown region. It therefore stays off and acts essentially as an open circuit, carrying only a negligible leakage current (\texttt{I(D5)} $\approx -20\,\text{pA}$ on the auto-scaled axis). As a result, \texttt{D5} provides no clamping or voltage regulation, leaving the output waveform unchanged.
+          \labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-4.png}{Simulation result of the rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $22\,\text{V}$)}{lab2_ex_9-4}
+
+          \textbf{\textit{Any comments or explanations:}}
+
+          Since the rectified output voltage \texttt{V(c)} peaks at approximately $20.4\,\text{V}$---lower than the Zener breakdown voltage ($V_Z = 22\,\text{V}$)---the Zener diode \texttt{D5} remains reverse-biased and never enters its breakdown region. It therefore stays off and acts essentially as an open circuit, carrying only a negligible leakage current (\texttt{I(D5)} $\approx -20\,\text{pA}$ on the auto-scaled axis). As a result, \texttt{D5} provides no clamping or voltage regulation, leaving the output waveform unchanged.
 
     \item \textbf{Step 5:} Change the Zener voltage property of the Zener diode to $20\,\text{V}$ (Figure~\ref{lab2_ex9_step5}) and then re-run the simulation. Comment and explain any changes in the result.
-        
-        
 
-\labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step5.png}{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}{lab2_ex9_step5}
-        
-        \textit{\textbf{Simulation result(s):}}
-        
 
-\labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-5.png}{Simulation result of the rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}{lab2_ex_9-5}
-        
-        \vspace{0.5cm}
-        \textbf{\textit{Any comments or explanations:}}
 
-        When the Zener breakdown voltage is lowered to $V_Z = 20\,\text{V}$, it falls below the unregulated peak output voltage from the bridge rectifier ($\approx 20.4\,\text{V}$). Consequently, \texttt{D5} enters reverse breakdown near each peak of \texttt{V(A,B)} (every $10\,\text{ms}$) and clamps the output voltage \texttt{V(c)} tightly around $20\,\text{V}$. During these brief conduction intervals, \texttt{I(D5)} exhibits sharp negative current pulses reaching approximately $-2.4\,\text{A}$ (negative due to the anode-to-cathode reference direction in LTspice), then returns to $0\,\text{A}$ once \texttt{V(c)} dips slightly below $20\,\text{V}$ between peaks. Notably, because no series current-limiting resistor is placed before \texttt{D5}, these large current spikes would overheat and damage a real Zener diode.
+          \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex9_step5.png}{Rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}{lab2_ex9_step5}
+
+          \textit{\textbf{Simulation result(s):}}
+
+
+          \labfig[0.26\textheight]{source/picture/lab_2/2_ex_9-5.png}{Simulation result of the rectified voltage regulated with a capacitor and a Zener diode (breakdown voltage of $20\,\text{V}$)}{lab2_ex_9-5}
+
+          \vspace{0.5cm}
+          \textbf{\textit{Any comments or explanations:}}
+
+          When the Zener breakdown voltage is lowered to $V_Z = 20\,\text{V}$, it falls below the unregulated peak output voltage from the bridge rectifier ($\approx 20.4\,\text{V}$). Consequently, \texttt{D5} enters reverse breakdown near each peak of \texttt{V(A,B)} (every $10\,\text{ms}$) and clamps the output voltage \texttt{V(c)} tightly around $20\,\text{V}$. During these brief conduction intervals, \texttt{I(D5)} exhibits sharp negative current pulses reaching approximately $-2.4\,\text{A}$ (negative due to the anode-to-cathode reference direction in LTspice), then returns to $0\,\text{A}$ once \texttt{V(c)} dips slightly below $20\,\text{V}$ between peaks. Notably, because no series current-limiting resistor is placed before \texttt{D5}, these large current spikes would overheat and damage a real Zener diode.
 \end{itemize}
 
 % AC/DC Power Circuit Application With LT1076-5
@@ -815,7 +815,7 @@ Figure~\ref{incomplete2596} describes an incomplete Analog Devices \texttt{LT107
 \begin{itemize}
     \item \textbf{Placing the LT1076-5 IC:} Press \textbf{P} (or click the \textit{Place Component} icon on the toolbar), search for \texttt{LT1076-5}, and place it on the schematic.
     \item \textbf{Adding the Schottky diode MBRS340:} Press \textbf{D} to place a diode, then right-click the diode $\rightarrow$ \textbf{Pick New Diode} and select \textbf{MBRS340} ($40\,\text{V}$, $3\,\text{A}$ built-in equivalent to \texttt{MBR340}).
-    \item \textbf{Simulation settings:} Press \textbf{A} (or \textbf{Simulate} $\rightarrow$ \textbf{Configure Analysis}), open the \textbf{Transient} tab, and set \textit{Stop time} to \texttt{60m}, \textit{Time to start saving data} to \texttt{0}, and leave \textit{Maximum Timestep} blank (producing \texttt{.tran 0 60m}). Keep the accuracy tolerances in \textbf{Tools} $\rightarrow$ \textbf{Settings} $\rightarrow$ \textbf{SPICE} at their defaults. 
+    \item \textbf{Simulation settings:} Press \textbf{A} (or \textbf{Simulate} $\rightarrow$ \textbf{Configure Analysis}), open the \textbf{Transient} tab, and set \textit{Stop time} to \texttt{60m}, \textit{Time to start saving data} to \texttt{0}, and leave \textit{Maximum Timestep} blank (producing \texttt{.tran 0 60m}). Keep the accuracy tolerances in \textbf{Tools} $\rightarrow$ \textbf{Settings} $\rightarrow$ \textbf{SPICE} at their defaults.
 \end{itemize}
 
 \textit{\textbf{Simulation result(s):}}
@@ -834,7 +834,7 @@ Although the Schottky diode \texttt{D5} is already in place, it stays inactive h
 Next, add a $33\,\mu\text{H}$ inductor to the circuit as shown in Figure~\ref{lab2_ex10_step2}, then re-run the simulation and explain any improvements.
 \labfig[0.25\textheight]{source/picture/lab_2/lab2_ex10_step2.png}{A $33\,\mu\text{H}$ inductor added to the circuit}{lab2_ex10_step2}
 
-\vspace{1cm} 
+\vspace{1cm}
 \textit{\textbf{Simulation result(s):}}
 \labfig[0.26\textheight]{source/picture/lab_2/2_ex_0-2.png}{Simulation result with a $33\,\mu\text{H}$ inductor added to the circuit}{lab2_ex_0-2}
 
@@ -879,10 +879,10 @@ In this exercise, students reuse the series circuit from Figure~\ref{bai2_pic01}
 \begin{itemize}
     \item Right-click diode \texttt{D1} $\rightarrow$ \textbf{Pick New Diode} $\rightarrow$ select \textbf{1N4148}, and label its anode as \texttt{A} (press \textbf{N}).
     \item \textbf{Using \texttt{.temp} and \texttt{.step temp} directives:} Click the \textbf{SPICE Directive} icon (\textbf{.t}) on the toolbar to place either:
-    \begin{itemize}
-        \item \texttt{.temp <T>} (e.g., \texttt{.temp 100}) to evaluate the circuit at a single fixed ambient temperature in $^\circ\text{C}$, or
-        \item \texttt{.step temp <Tstart> <Tstop> <Tstep>} (e.g., \texttt{.step temp 0 100 25}) to sweep the global circuit temperature linearly from \texttt{Tstart} to \texttt{Tstop} with step size \texttt{Tstep}.
-    \end{itemize}
+          \begin{itemize}
+              \item \texttt{.temp <T>} (e.g., \texttt{.temp 100}) to evaluate the circuit at a single fixed ambient temperature in $^\circ\text{C}$, or
+              \item \texttt{.step temp <Tstart> <Tstop> <Tstep>} (e.g., \texttt{.step temp 0 100 25}) to sweep the global circuit temperature linearly from \texttt{Tstart} to \texttt{Tstop} with step size \texttt{Tstep}.
+          \end{itemize}
 \end{itemize}
 
 \subsubsection{Theory calculation}
@@ -894,15 +894,15 @@ Assume $V_{D0} = 0.700\,\text{V}$ at $T_0 = 25^\circ\text{C}$ and $k_T = -2.0\,\
 Applying Kirchhoff's Voltage Law (KVL) and Ohm's Law around the series loop gives $I_D(T) = \dfrac{V_1 - V_D(T)}{R_1}$. Substituting $T_0 = 25^\circ\text{C}$, $V_{D0} = 0.700\,\text{V}$, and $k_T = -0.002\,\text{V}/^\circ\text{C}$ into~($*$):
 \begin{itemize}
     \item \textbf{Case 1} ($T = 25^\circ\text{C}$):
-    \begin{align*}
-        V_D &= 0.700 + (-0.002)(25 - 25) = 0.700\,\text{V} \\
-        I_D &= \frac{5 - 0.700}{1000} = 4.300\,\text{mA}
-    \end{align*}
+          \begin{align*}
+              V_D & = 0.700 + (-0.002)(25 - 25) = 0.700\,\text{V} \\
+              I_D & = \frac{5 - 0.700}{1000} = 4.300\,\text{mA}
+          \end{align*}
     \item \textbf{Case 2} ($T = 75^\circ\text{C}$):
-    \begin{align*}
-        V_D &= 0.700 + (-0.002)(75 - 25) = 0.600\,\text{V} \\
-        I_D &= \frac{5 - 0.600}{1000} = 4.400\,\text{mA}
-    \end{align*}
+          \begin{align*}
+              V_D & = 0.700 + (-0.002)(75 - 25) = 0.600\,\text{V} \\
+              I_D & = \frac{5 - 0.600}{1000} = 4.400\,\text{mA}
+          \end{align*}
 \end{itemize}
 
 \subsubsection{LTspice simulation}
@@ -928,11 +928,11 @@ Students are supposed to summarize the results from both theory calculations and
     \renewcommand{\arraystretch}{1.5}
     \small
     \begin{tabular}{|c|c|c|c|c|}
-    \cline{2-5}
-    \multicolumn{1}{c|}{} & \multicolumn{2}{c|}{\textbf{Theory}} & \multicolumn{2}{c|}{\textbf{LTspice}} \\ \cline{2-5}
-    \multicolumn{1}{c|}{} & $V_D$ & $I_D$ & $V_D$ & $I_D$ \\ \hline
-    $T = 25^\circ\text{C}$ & $0.700$ & $4.300$ & $0.657$ & $4.343$ \\ \hline
-    $T = 75^\circ\text{C}$ & $0.600$ & $4.400$ & $0.568$ & $4.432$ \\ \hline
+        \cline{2-5}
+        \multicolumn{1}{c|}{}  & \multicolumn{2}{c|}{\textbf{Theory}} & \multicolumn{2}{c|}{\textbf{LTspice}}                     \\ \cline{2-5}
+        \multicolumn{1}{c|}{}  & $V_D$                                & $I_D$                                 & $V_D$   & $I_D$   \\ \hline
+        $T = 25^\circ\text{C}$ & $0.700$                              & $4.300$                               & $0.657$ & $4.343$ \\ \hline
+        $T = 75^\circ\text{C}$ & $0.600$                              & $4.400$                               & $0.568$ & $4.432$ \\ \hline
     \end{tabular}\\[4pt]
     \textit{Note: All currents are in $\text{mA}$, and voltages are in $\text{V}$.}
 \end{center}
@@ -941,17 +941,17 @@ Students are supposed to summarize the results from both theory calculations and
 \textit{\textbf{Answer:}}
 \begin{enumerate}
     \item \textbf{Simulated average temperature coefficient:} From the LTspice operating points at $25^\circ\text{C}$ and $75^\circ\text{C}$, the average temperature coefficient of the \texttt{1N4148} diode is:
-    \[
-        k_{T,\text{sim}} = \frac{V_D(75^\circ\text{C}) - V_D(25^\circ\text{C})}{75^\circ\text{C} - 25^\circ\text{C}} = \frac{0.568 - 0.657}{50} = -0.00178\,\text{V}/^\circ\text{C} = -1.78\,\text{mV}/^\circ\text{C}
-    \]
+          \[
+              k_{T,\text{sim}} = \frac{V_D(75^\circ\text{C}) - V_D(25^\circ\text{C})}{75^\circ\text{C} - 25^\circ\text{C}} = \frac{0.568 - 0.657}{50} = -0.00178\,\text{V}/^\circ\text{C} = -1.78\,\text{mV}/^\circ\text{C}
+          \]
     \item \textbf{Temperature trend and physical mechanism:} As temperature rises from $25^\circ\text{C}$ to $75^\circ\text{C}$, the forward voltage $V_D$ decreases ($0.700\,\text{V} \rightarrow 0.600\,\text{V}$ in theory; $0.657\,\text{V} \rightarrow 0.568\,\text{V}$ in LTspice), which slightly increases the loop current $I_D = \dfrac{V_1 - V_D}{R_1}$ ($4.300\,\text{mA} \rightarrow 4.400\,\text{mA}$ in theory; $4.343\,\text{mA} \rightarrow 4.432\,\text{mA}$ in LTspice). Physically, higher temperature causes the reverse saturation current $I_S$ to grow exponentially, so a smaller forward voltage is required to sustain the same current, shifting the $V\text{--}I$ curve to the left in Figure~\ref{lab2_ex_11-3}.
     \item \textbf{Discrepancy between theory and simulation:} The theoretical values ($V_{D0} = 0.700\,\text{V}$, $k_T = -2.0\,\text{mV}/^\circ\text{C}$) differ slightly from LTspice ($V_D = 0.657\,\text{V}$ at $25^\circ\text{C}$, $k_{T,\text{sim}} = -1.78\,\text{mV}/^\circ\text{C}$) for two main reasons:
-    \begin{itemize}
-        \item \textit{Model difference:} Theory assumes a linearized model with a fixed room-temperature drop and constant slope, whereas LTspice evaluates the nonlinear Shockley equation using the empirical parameters of the \texttt{1N4148} diode ($I_S$, $N$, and $R_s$), and a default SPICE nominal temperature $T_{\text{nom}} = 27^\circ\text{C}$.
-        \item \textit{Biasing condition:} Because the diode is biased through resistor $R_1$ rather than an ideal constant-current source, the slight increase in $I_D$ at $75^\circ\text{C}$ partially counteracts the drop in $V_D$, slightly reducing the magnitude of the simulated slope.
-    \end{itemize}
+          \begin{itemize}
+              \item \textit{Model difference:} Theory assumes a linearized model with a fixed room-temperature drop and constant slope, whereas LTspice evaluates the nonlinear Shockley equation using the empirical parameters of the \texttt{1N4148} diode ($I_S$, $N$, and $R_s$), and a default SPICE nominal temperature $T_{\text{nom}} = 27^\circ\text{C}$.
+              \item \textit{Biasing condition:} Because the diode is biased through resistor $R_1$ rather than an ideal constant-current source, the slight increase in $I_D$ at $75^\circ\text{C}$ partially counteracts the drop in $V_D$, slightly reducing the magnitude of the simulated slope.
+          \end{itemize}
 \end{enumerate}
-  
+
 
 % Exercise 12: Rectifier Ripple Voltage
 \subsection{Rectifier Ripple Voltage}

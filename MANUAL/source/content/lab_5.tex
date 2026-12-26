@@ -39,7 +39,7 @@ In this simulation, more details for the I-V characteristics are obtained. Inste
 
 \textbf{\textit{LTspice Guide (New Technique -- Nested 2-Source DC Sweep):}} Open \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep}, configure \texttt{V2} under the \textit{1st Source} tab (\texttt{0} to \texttt{6}, increment \texttt{0.1}), then select the \textit{2nd Source} tab to step \texttt{V1} linearly from \texttt{0} to \texttt{-3} with increment \texttt{-0.5} (generating \texttt{.dc V2 0 6 0.1 V1 0 -3 -0.5}) so LTspice plots the full family of drain curves.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -253,7 +253,7 @@ Perform theoretical calculations for all four gate voltages, run the DC sweep si
 \vspace{4.2cm}
 
 \subsubsection{Comparison}
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Theory vs. LTspice Simulation comparison across $V_{GS} \in \{3\,\text{V}, 5\,\text{V}, 8\,\text{V}, 10\,\text{V}\}$}
     \label{lab6_adv1_compare}
@@ -294,7 +294,7 @@ Construct the Low-Side E-MOSFET Inductive Load Switch with Anti-Parallel Flywhee
     \item Net Labels: Label the Drain node between \texttt{R\_LOAD}, \texttt{D1} Anode, and \texttt{M1} Drain as \textbf{\texttt{D}} and Source node as \textbf{\texttt{S}}.
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.47\textwidth}
         \centering
@@ -339,7 +339,7 @@ Perform theoretical calculations for $\tau$, $I_{D(\text{peak})}$, $V_{DS(\text{
 \vspace{4.0cm}
 
 \subsubsection{Comparison}
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Theory vs. LTspice Simulation comparison for E-MOSFET Inductive Load Switching}
     \label{lab6_adv2_compare}

@@ -38,7 +38,7 @@ In this simulation, more details for the I-V characteristics are obtained. Inste
 
 \textbf{\textit{LTspice Guide (New Technique -- Nested 2-Source DC Sweep):}} Open \textit{Simulate $\to$ Configure Analysis $\to$ DC sweep}, configure \texttt{V2} under the \textit{1st Source} tab (\texttt{0} to \texttt{6}, increment \texttt{0.1}), then select the \textit{2nd Source} tab to step \texttt{V1} linearly from \texttt{0} to \texttt{-3} with increment \texttt{-0.5} (generating \texttt{.dc V2 0 6 0.1 V1 0 -3 -0.5}) so LTspice plots the full family of drain curves.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -63,7 +63,7 @@ This figure also confirms that $I_{DSS} = 400\,\mu\text{A}$ ($0.4\,\text{mA}$) a
 \subsection{JFET Self-Bias Configuration}
 This is the first biasing configuration for a JFET, where the Gate terminal is referenced to Ground through $R_G$. Students implement this circuit in LTspice using \texttt{JbreakN} and run an operating point (\texttt{.op}) simulation to observe and explain $I_D$ and $V_{GS}$:
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -120,7 +120,7 @@ This is the first biasing configuration for a JFET, where the Gate terminal is r
 \subsection{JFET Voltage-Divider Bias Configuration}
 Students implement this voltage-divider configuration in LTspice using \texttt{JbreakN} and run an operating point (\texttt{.op}) simulation to explain the values of $I_D$ and $V_{GS}$:
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.42\textwidth}
         \centering
@@ -203,7 +203,7 @@ From these simulation results, it is confirmed that $V_P = -4\text{ V}$ and $I_{
 \subsection{D-MOSFET Biasing (Zero-Bias / Self-Bias)}
 Students implement this self-bias DFET circuit in LTspice, capture the operating point (\texttt{.op}) simulation results with current and voltage labels, and explain these values through theoretical calculations:
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -287,7 +287,7 @@ Students implement both Drain-Feedback and Voltage-Divider bias configurations f
 \subsubsection{Drain-Feedback Bias Configuration}
 In this configuration, the gate terminal is connected to the drain through a large feedback resistor $R_G = 10\,\text{M}\Omega$ (with $R_D = 2\,\text{k}\Omega$ and $V_1 = 12\,\text{V}$). Because the MOSFET gate current is negligible ($I_G \approx 0$), there is no voltage drop across $R_G$, yielding $V_G = V_D$ ($V_{GS} = V_{DS}$).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -322,7 +322,7 @@ In this configuration, the gate terminal is connected to the drain through a lar
 \subsubsection{Voltage-Divider Bias Configuration}
 In this configuration, the gate terminal is biased by a resistive voltage divider formed by $R_1 = 3.3\,\text{M}\Omega$ and $R_2 = 2.2\,\text{M}\Omega$ from $V_2 = 12\,\text{V}$ (with $R_D = 2\,\text{k}\Omega$ and $V_1 = 12\,\text{V}$).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
@@ -541,7 +541,7 @@ rds_10v: V(D)/Id(M1)=0.62746714498 at 10
 \subsubsection{Comparison}
 The theoretical calculations and LTspice 26.1.1 measurements across all four bias levels are summarized in Table \ref{lab6_adv1_compare}:
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Theory vs. LTspice Simulation comparison across $V_{GS} \in \{3\,\text{V}, 5\,\text{V}, 8\,\text{V}, 10\,\text{V}\}$}
     \label{lab6_adv1_compare}
@@ -586,7 +586,7 @@ Construct the Low-Side E-MOSFET Inductive Load Switch with Anti-Parallel Flywhee
     \item Net Labels: Label the Drain node between \texttt{R\_LOAD}, \texttt{D1} Anode, and \texttt{M1} Drain as \textbf{\texttt{D}} and Source node as \textbf{\texttt{S}}.
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.47\textwidth}
         \centering
@@ -677,7 +677,7 @@ From Section 3.1, at gate drive $V_{GS} \approx 10\,\text{V}$ ($R_{GS} \gg R_G$)
 \subsubsection{Comparison}
 The theoretical calculations and verified LTspice 26.1.1 simulation measurements are compared in Table \ref{lab6_adv2_compare}:
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Theory vs. LTspice Simulation comparison for E-MOSFET Inductive Load Switching}
     \label{lab6_adv2_compare}
